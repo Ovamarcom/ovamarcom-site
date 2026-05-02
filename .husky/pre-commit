@@ -1,0 +1,10 @@
+#!/bin/sh
+export PATH="/tmp/node-v20.18.1-darwin-arm64/bin:$PATH"
+
+pnpm lint-staged
+
+# Enforce logical properties — no directional Tailwind classes
+if grep -r --include="*.tsx" --include="*.ts" -E "\b(ml-[0-9]|mr-[0-9]|pl-[0-9]|pr-[0-9]|text-left|text-right)\b" src/ 2>/dev/null; then
+  echo "ERROR: Use logical properties (ms-/me-/ps-/pe-/text-start/text-end) instead of directional ones"
+  exit 1
+fi

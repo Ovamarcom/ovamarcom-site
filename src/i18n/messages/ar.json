@@ -1,0 +1,33 @@
+{
+  "nav": {
+    "home": "الرئيسية",
+    "services": "الخدمات",
+    "store": "المتجر",
+    "about": "من نحن",
+    "contact": "تواصل معنا"
+  },
+  "cta": {
+    "primary": "ابدأ مشروعك",
+    "secondary": "تصفح المتجر",
+    "getMVP": "احصل على MVP"
+  },
+  "common": {
+    "loading": "جاري التحميل...",
+    "error": "حدث خطأ ما",
+    "tryAgain": "حاول مجدداً",
+    "skipToContent": "انتقل إلى المحتوى",
+    "openMenu": "فتح القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "switchLanguage": "تغيير اللغة"
+  },
+  "command": {
+    "placeholder": "ابحث أو انتقل إلى…",
+    "pages": "الصفحات",
+    "actions": "الإجراءات",
+    "external": "روابط خارجية"
+  },
+  "footer": {
+    "rights": "جميع الحقوق محفوظة.",
+    "company": "الشركة"
+  }
+}

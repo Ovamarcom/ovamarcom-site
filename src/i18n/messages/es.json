@@ -1,0 +1,33 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "services": "Servicios",
+    "store": "Tienda",
+    "about": "Nosotros",
+    "contact": "Contacto"
+  },
+  "cta": {
+    "primary": "Inicia tu proyecto",
+    "secondary": "Ver tienda",
+    "getMVP": "Obtener MVP"
+  },
+  "common": {
+    "loading": "Cargando...",
+    "error": "Algo salió mal",
+    "tryAgain": "Intentar de nuevo",
+    "skipToContent": "Saltar al contenido",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "switchLanguage": "Cambiar idioma"
+  },
+  "command": {
+    "placeholder": "Buscar o ir a…",
+    "pages": "Páginas",
+    "actions": "Acciones",
+    "external": "Externo"
+  },
+  "footer": {
+    "rights": "Todos los derechos reservados.",
+    "company": "Empresa"
+  }
+}

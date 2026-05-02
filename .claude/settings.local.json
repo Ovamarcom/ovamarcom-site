@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -fsSL https://nodejs.org/dist/v20.18.1/node-v20.18.1-darwin-arm64.tar.gz -o /tmp/node.tar.gz)",
+      "Read(//private/tmp/**)",
+      "Bash(tar -xzf node.tar.gz)",
+      "Bash(export PATH=\"/tmp/node-v20.18.1-darwin-arm64/bin:$PATH\")",
+      "Bash(npm --version)",
+      "Bash(npm install *)",
+      "Bash(pnpm --version)",
+      "Bash(pnpm dlx *)",
+      "Bash(pnpm add *)",
+      "Bash(pnpm dev *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000)",
+      "Bash(kill %1)",
+      "Bash(node -e \"const lucide = require\\('/Users/mac/Desktop/OVAMARCOM-WEB/node_modules/lucide-react'\\); const icons = Object.keys\\(lucide\\).filter\\(k => /twitter|github|linkedin|x$/i.test\\(k\\)\\); console.log\\(icons.join\\(', '\\)\\)\")",
+      "Bash(node -e \"require\\('tailwindcss'\\)\")",
+      "Bash(python3 -c \"import json,sys; p=json.load\\(sys.stdin\\); print\\('version:', p.get\\('version'\\)\\); print\\('peer:', json.dumps\\(p.get\\('peerDependencies', {}\\), indent=2\\)\\)\")",
+      "Bash(pnpm install *)",
+      "Bash(pnpm lint *)",
+      "Bash(node -e \"require\\('tailwindcss'\\); console.log\\('ok'\\)\")",
+      "Bash(node -e ' *)"
+    ]
+  }
+}

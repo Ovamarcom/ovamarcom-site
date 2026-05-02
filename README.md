@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ovamarcom Web
 
-## Getting Started
+Production-grade website for Ovamarcom — "Best in MENA" tier. Built with Next.js 14 App Router, next-intl, Tailwind CSS, and framer-motion.
 
-First, run the development server:
+## Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
+cp .env.example .env.local
+# Fill NEXT_PUBLIC_SITE_URL, optionally RESEND_API_KEY
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Scripts
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Script           | Description              |
+| ---------------- | ------------------------ |
+| `pnpm dev`       | Start development server |
+| `pnpm build`     | Production build         |
+| `pnpm start`     | Start production server  |
+| `pnpm lint`      | ESLint check             |
+| `pnpm typecheck` | TypeScript type check    |
+| `pnpm format`    | Prettier format          |
+| `pnpm test`      | Unit tests (Vitest)      |
+| `pnpm test:e2e`  | E2E tests (Playwright)   |
+| `pnpm size`      | Bundle size check        |
+| `pnpm analyze`   | Bundle analyzer          |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Structure
 
-## Learn More
+```
+src/
+├── app/[locale]/      # Next.js App Router pages
+├── components/
+│   ├── brand/         # Wordmark, SymbolMark, BrushDivider, Underline
+│   ├── layout/        # Header, Footer, Container, LanguageSwitcher, MobileNav
+│   ├── cursor/        # Custom cursor (desktop only)
+│   ├── command/       # ⌘K Command Palette
+│   ├── motion/        # MotionProvider (reduced-motion context)
+│   ├── three/         # R3F SceneShell (lazy-loaded, Prompt 2+)
+│   ├── forms/         # ContactForm + contactSchema
+│   └── ui/            # shadcn primitives
+├── i18n/              # next-intl config + messages (en, es, ar)
+├── lib/               # utils, constants, env, motion, seo, analytics
+├── hooks/             # useScrolled, useReducedMotion, useMediaQuery
+├── data/              # Type stubs (content added in Prompt 2+)
+├── styles/            # tokens.css (CSS variables)
+└── types/             # Shared TypeScript types
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Environment Variables
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Variable               | Required | Description                                       |
+| ---------------------- | -------- | ------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL` | Yes      | Full URL (`https://ovamarcom.tech`)               |
+| `RESEND_API_KEY`       | No       | Email sending from contact form                   |
+| `CONTACT_EMAIL_TO`     | No       | Destination email (default: hello@ovamarcom.tech) |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Decisions Log
 
-## Deploy on Vercel
+- **Fonts**: Geist Mono loaded as local font (not exported by next/font/google in Next.js 14)
+- **Social icons**: lucide-react v1 removed Twitter/Github brand icons; replaced with ExternalLink/Code2
+- **vitest**: Pinned to v2 (v4 requires rolldown native binary not available in this env)
+- **jsdom**: Pinned to v24 (v29 has ESM incompatibility with @exodus/bytes)
+- **eslint-plugin-tailwindcss**: Pinned to 3.17.5 (3.18.x has resolution bug in pnpm)
+- **shamefully-hoist**: Required for eslint-plugin-tailwindcss to resolve tailwindcss
+- **Tailwind classnames-order**: Disabled in ESLint (handled by prettier-plugin-tailwindcss)
+- **R3F**: @react-three/fiber@8 + @react-three/drei@9 (React 18 compatible builds)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Brand
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Primary: `#D74628` (vermilion — pixel-verified). Use sparingly: CTAs, stats, wordmark dot.
+- Dark only. No light mode in v1.
+- Logical CSS properties throughout: `ms-/me-/ps-/pe-/text-start/text-end`
+
+## i18n
+
+- `en` (default, no prefix) / `/es` / `/ar` (RTL, IBM Plex Sans Arabic)
+- All components tested in Arabic before declaring done.

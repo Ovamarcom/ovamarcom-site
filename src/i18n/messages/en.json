@@ -1,0 +1,33 @@
+{
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "store": "Store",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "cta": {
+    "primary": "Start your project",
+    "secondary": "View store",
+    "getMVP": "Get MVP"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "tryAgain": "Try again",
+    "skipToContent": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "switchLanguage": "Switch language"
+  },
+  "command": {
+    "placeholder": "Search or jump to…",
+    "pages": "Pages",
+    "actions": "Actions",
+    "external": "External"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "company": "Company"
+  }
+}

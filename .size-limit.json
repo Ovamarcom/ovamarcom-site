@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Homepage First Load JS",
+    "path": ".next/static/chunks/app/[locale]/page-*.js",
+    "limit": "85 KB"
+  },
+  {
+    "name": "Shared bundle",
+    "path": ".next/static/chunks/main-*.js",
+    "limit": "60 KB"
+  }
+]
