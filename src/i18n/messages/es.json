@@ -29,5 +29,102 @@
   "footer": {
     "rights": "Todos los derechos reservados.",
     "company": "Empresa"
+  },
+  "home": {
+    "hero": {
+      "headline": "Construimos sistemas SaaS y Web3.",
+      "subhead": "Limpios. Seguros. Escalables.",
+      "primaryCta": "Inicia tu proyecto",
+      "secondaryCta": "Ver tienda",
+      "scrollCue": "Desplázate para explorar"
+    },
+    "trust": {
+      "eyebrowPrefix": "La confianza de equipos que lanzan",
+      "eyebrowHighlight": "a escala real"
+    },
+    "what": {
+      "eyebrow": "Qué construimos",
+      "heading": "Un estudio. Tres espacios de problema.",
+      "subhead": "Nos especializamos en los sistemas que definirán la próxima década del software.",
+      "learnMore": "Saber más"
+    },
+    "process": {
+      "eyebrow": "Cómo trabajamos",
+      "heading": "Seis semanas del kickoff al producto en producción.",
+      "steps": {
+        "discovery": {
+          "title": "Descubrimiento",
+          "body": "Sesión de estrategia, alcance definido, métricas de éxito establecidas."
+        },
+        "architecture": {
+          "title": "Arquitectura",
+          "body": "Diseño de sistema, decisiones de stack técnico, mapeo de riesgos."
+        },
+        "build": {
+          "title": "Construcción",
+          "body": "Sprints de dos semanas, demos semanales, tú decides el rumbo."
+        },
+        "launch": {
+          "title": "Lanzamiento",
+          "body": "Lanzamiento, monitoreo, entrega — o continuamos iterando contigo."
+        }
+      }
+    },
+    "why": {
+      "eyebrow": "Por qué nosotros",
+      "heading": "Por qué los fundadores nos eligen",
+      "body": "Escribimos código que lanza rápido y escala sin reescrituras. Sin teatro de agencia. Sin sorpresas.",
+      "pillars": {
+        "speed": {
+          "title": "Lanzar rápido",
+          "body": "Paquetes con alcance fijo. Usuarios reales en seis semanas. Demos semanales para que siempre tengas el control."
+        },
+        "security": {
+          "title": "Seguridad primero",
+          "body": "Todo sistema Web3 auditado. Todo SaaS con auth, RBAC, rate limits y observabilidad desde el primer día."
+        },
+        "global": {
+          "title": "Construido para el mundo",
+          "body": "i18n primero, RTL listo, multi-moneda, multi-tenant. Lanza en cualquier mercado desde el día uno."
+        }
+      }
+    },
+    "stats": {
+      "projects": "Proyectos entregados",
+      "clients": "Clientes atendidos",
+      "years": "Años construyendo"
+    },
+    "testimonial": {
+      "cta": "Más historias de clientes próximamente."
+    },
+    "cta": {
+      "heading": "¿Listo para lanzar?",
+      "subhead": "Cuéntanos sobre tu proyecto. Respondemos en menos de 24 horas.",
+      "primaryCta": "Inicia tu proyecto",
+      "secondaryCta": "Ver tienda"
+    }
+  },
+  "services": {
+    "saas": {
+      "title": "Desarrollo SaaS",
+      "oneLiner": "Plataformas SaaS de nivel producción, listas para escalar.",
+      "b1": "Arquitectura multi-tenant desde el primer día",
+      "b2": "Billing, autenticación y paneles de administración",
+      "b3": "Next.js, Postgres, listo para edge"
+    },
+    "web3": {
+      "title": "Desarrollo Web3",
+      "oneLiner": "Contratos inteligentes y dApps en los que puedes confiar.",
+      "b1": "Contratos auditados (ERC-20, ERC-721, personalizados)",
+      "b2": "Integración de wallets, lógica on-chain, indexers",
+      "b3": "Solidity + viem + Foundry"
+    },
+    "mvp": {
+      "title": "Lanzamiento MVP",
+      "oneLiner": "De la idea al producto en producción en 6 semanas.",
+      "b1": "Paquetes MVP con alcance y precio fijo",
+      "b2": "Usuarios reales en el día 42",
+      "b3": "Diseñado para iterar, no para perfeccionar"
+    }
   }
 }

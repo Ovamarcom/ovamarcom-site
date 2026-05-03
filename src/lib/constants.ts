@@ -24,9 +24,9 @@ export const CONTACT = {
 } as const
 
 export const STATS = {
-  projects: '30+',
-  clients: '20+',
-  years: '3+',
+  projects: { value: 30, suffix: '+' },
+  clients: { value: 20, suffix: '+' },
+  years: { value: 3, suffix: '+' },
 } as const
 
 export const COLORS = {

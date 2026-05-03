@@ -29,5 +29,102 @@
   "footer": {
     "rights": "All rights reserved.",
     "company": "Company"
+  },
+  "home": {
+    "hero": {
+      "headline": "Building SaaS & Web3 systems.",
+      "subhead": "Clean. Secure. Scalable.",
+      "primaryCta": "Start your project",
+      "secondaryCta": "View store",
+      "scrollCue": "Scroll to explore"
+    },
+    "trust": {
+      "eyebrowPrefix": "Trusted by teams",
+      "eyebrowHighlight": "shipping at scale"
+    },
+    "what": {
+      "eyebrow": "What we build",
+      "heading": "One studio. Three problem spaces.",
+      "subhead": "We specialize in the systems that define the next decade of software.",
+      "learnMore": "Learn more"
+    },
+    "process": {
+      "eyebrow": "How we work",
+      "heading": "Six weeks from kickoff to shipped product.",
+      "steps": {
+        "discovery": {
+          "title": "Discovery",
+          "body": "Strategy session, scope lock, success metrics defined."
+        },
+        "architecture": {
+          "title": "Architecture",
+          "body": "System design, tech stack decisions, risk mapping."
+        },
+        "build": {
+          "title": "Build",
+          "body": "Two-week sprints, weekly demos, you steer."
+        },
+        "launch": {
+          "title": "Launch",
+          "body": "Ship, monitor, hand off — or stay for iteration."
+        }
+      }
+    },
+    "why": {
+      "eyebrow": "Why us",
+      "heading": "Why founders pick us",
+      "body": "We write code that ships fast and scales without rewrites. No agency theater. No surprises.",
+      "pillars": {
+        "speed": {
+          "title": "Ship fast",
+          "body": "Fixed-scope packages. Real users in six weeks. Weekly demos so you stay in control."
+        },
+        "security": {
+          "title": "Security-first",
+          "body": "Every Web3 system audited. Every SaaS built with auth, RBAC, rate limits, and observability from day one."
+        },
+        "global": {
+          "title": "Built for global",
+          "body": "i18n-first, RTL-ready, multi-currency, multi-tenant. Launch in any market from day one."
+        }
+      }
+    },
+    "stats": {
+      "projects": "Projects shipped",
+      "clients": "Clients served",
+      "years": "Years building"
+    },
+    "testimonial": {
+      "cta": "More client stories coming soon."
+    },
+    "cta": {
+      "heading": "Ready to ship?",
+      "subhead": "Tell us about your project. We respond within 24 hours.",
+      "primaryCta": "Start your project",
+      "secondaryCta": "View store"
+    }
+  },
+  "services": {
+    "saas": {
+      "title": "SaaS Development",
+      "oneLiner": "Production-grade SaaS platforms, built to scale.",
+      "b1": "Multi-tenant architecture from day one",
+      "b2": "Subscription billing, auth, and admin panels",
+      "b3": "Built on Next.js, Postgres, edge-ready"
+    },
+    "web3": {
+      "title": "Web3 Development",
+      "oneLiner": "Smart contracts and dApps you can trust.",
+      "b1": "Audited contracts (ERC-20, ERC-721, custom)",
+      "b2": "Wallet integration, on-chain logic, indexers",
+      "b3": "Solidity + viem + Foundry"
+    },
+    "mvp": {
+      "title": "MVP Launch",
+      "oneLiner": "From idea to shipping product in 6 weeks.",
+      "b1": "Scoped, fixed-price MVP packages",
+      "b2": "Real users on day 42",
+      "b3": "Designed for iteration, not perfection"
+    }
   }
 }

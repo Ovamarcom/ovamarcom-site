@@ -1,0 +1,74 @@
+'use client'
+
+import { useRef } from 'react'
+import { motion, useInView } from 'framer-motion'
+import { useTranslations } from 'next-intl'
+import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { useCountUp } from '@/hooks/useCountUp'
+import { fadeUp, stagger, defaultTransition } from '@/lib/motion'
+import { Container } from '@/components/layout/Container'
+import { STATS } from '@/lib/constants'
+
+type StatItemProps = {
+  value: number
+  suffix: string
+  label: string
+  active: boolean
+  reducedMotion: boolean
+}
+
+function StatItem({ value, suffix, label, active, reducedMotion }: StatItemProps) {
+  const count = useCountUp(value, 1500, active && !reducedMotion)
+
+  return (
+    <motion.div
+      className="flex flex-col items-center text-center"
+      variants={reducedMotion ? {} : fadeUp}
+      transition={defaultTransition}
+    >
+      <span className="text-5xl font-semibold tabular-nums text-foreground md:text-6xl">
+        {reducedMotion ? value : count}
+        <span className="text-accent">{suffix}</span>
+      </span>
+      <span className="mt-2 text-sm uppercase tracking-widest text-fg-muted">{label}</span>
+    </motion.div>
+  )
+}
+
+export function Stats() {
+  const t = useTranslations('home.stats')
+  const reducedMotion = useReducedMotion()
+  const ref = useRef<HTMLElement>(null)
+  const inView = useInView(ref, { once: true, margin: '-10%' })
+
+  const items = [
+    { ...STATS.projects, label: t('projects') },
+    { ...STATS.clients, label: t('clients') },
+    { ...STATS.years, label: t('years') },
+  ]
+
+  return (
+    <section id="stats" ref={ref} className="py-24">
+      <Container>
+        <motion.div
+          className="grid grid-cols-3 gap-8"
+          initial={reducedMotion ? false : 'hidden'}
+          animate={inView ? 'visible' : 'hidden'}
+          variants={reducedMotion ? {} : stagger}
+        >
+          {items.map((stat, i) => (
+            <div key={stat.label} className={i > 0 ? 'border-s border-border' : ''}>
+              <StatItem
+                value={stat.value}
+                suffix={stat.suffix}
+                label={stat.label}
+                active={inView}
+                reducedMotion={reducedMotion}
+              />
+            </div>
+          ))}
+        </motion.div>
+      </Container>
+    </section>
+  )
+}
