@@ -6,17 +6,22 @@ import { WhyUs } from '@/components/sections/WhyUs'
 import { Stats } from '@/components/sections/Stats'
 import { Testimonial } from '@/components/sections/Testimonial'
 import { FinalCTA } from '@/components/sections/FinalCTA'
+import { BrushDivider } from '@/components/brand/BrushDivider'
 
 export default function HomePage() {
   return (
     <main>
       <Hero />
+      <BrushDivider className="mx-auto max-w-2xl opacity-40" />
       <TrustStrip />
       <WhatWeBuild />
+      <BrushDivider className="mx-auto max-w-2xl opacity-40" />
       <Process />
       <WhyUs />
+      <BrushDivider className="mx-auto max-w-2xl opacity-40" />
       <Stats />
       <Testimonial />
+      <BrushDivider className="mx-auto max-w-2xl opacity-40" />
       <FinalCTA />
     </main>
   )

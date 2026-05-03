@@ -7,7 +7,6 @@ import { Link } from '@/i18n/navigation'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { fadeUp, defaultTransition } from '@/lib/motion'
 import { Container } from '@/components/layout/Container'
-import { BrushDivider } from '@/components/brand/BrushDivider'
 
 export function FinalCTA() {
   const t = useTranslations('home.cta')
@@ -17,8 +16,6 @@ export function FinalCTA() {
 
   return (
     <section id="cta" ref={ref} className="relative py-32 text-center">
-      <BrushDivider className="mb-16" />
-
       <Container>
         <motion.div
           initial={reducedMotion ? false : 'hidden'}
@@ -31,7 +28,7 @@ export function FinalCTA() {
           </h2>
           <p className="mx-auto mb-10 max-w-xl text-lg text-fg-muted">{t('subhead')}</p>
 
-          <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+          <div className="relative z-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
             <Link
               href="/contact"
               className="inline-flex h-12 items-center rounded-lg bg-accent px-8 font-semibold text-accent-fg transition-colors duration-fast hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"

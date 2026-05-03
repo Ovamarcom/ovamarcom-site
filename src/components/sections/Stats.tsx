@@ -28,7 +28,7 @@ function StatItem({ value, suffix, label, active, reducedMotion }: StatItemProps
     >
       <span className="text-5xl font-semibold tabular-nums text-foreground md:text-6xl">
         {reducedMotion ? value : count}
-        <span className="text-accent">{suffix}</span>
+        <span className="text-5xl text-accent md:text-6xl">{suffix}</span>
       </span>
       <span className="mt-2 text-sm uppercase tracking-widest text-fg-muted">{label}</span>
     </motion.div>

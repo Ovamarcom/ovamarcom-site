@@ -5,6 +5,7 @@ import { Container } from '@/components/layout/Container'
 
 export function TrustStrip() {
   const t = useTranslations('home.trust')
+  const displayedClients = clients.slice(0, 8)
 
   return (
     <section id="trust" className="py-16">
@@ -16,27 +17,34 @@ export function TrustStrip() {
           </span>
         </p>
 
-        {/* TODO: REPLACE WITH SVG LOGOS */}
-        <div className="grid grid-cols-4 gap-x-8 gap-y-6 sm:grid-cols-5 lg:grid-cols-6">
-          {clients.map((client) => (
-            <div key={client.name} className="flex items-center justify-center">
+        {/* TODO: REPLACE WITH SVG LOGOS — see public/logos/ */}
+        <div
+          className="grid grid-cols-4 gap-3"
+          style={{
+            maskImage: 'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
+            WebkitMaskImage:
+              'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
+          }}
+        >
+          {displayedClients.map((client) => (
+            <div
+              key={client.name}
+              className="flex items-center justify-center rounded-md border border-border px-4 py-3 text-center text-sm font-medium tracking-wide text-fg-muted transition-all hover:border-accent/40 hover:text-foreground"
+            >
               {client.logoSrc ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={client.logoSrc}
                   alt={client.name}
-                  className="h-8 max-w-[100px] object-contain opacity-50 transition-opacity duration-200 hover:opacity-100"
+                  className="h-8 max-w-[100px] object-contain"
                 />
               ) : client.logoSvg ? (
                 <span
-                  className="opacity-50 transition-opacity duration-200 hover:opacity-100"
                   dangerouslySetInnerHTML={{ __html: client.logoSvg }}
                   aria-label={client.name}
                 />
               ) : (
-                <span className="font-mono text-xs font-semibold uppercase tracking-wider text-fg-muted transition-colors duration-200 hover:text-foreground">
-                  {client.name}
-                </span>
+                client.name
               )}
             </div>
           ))}

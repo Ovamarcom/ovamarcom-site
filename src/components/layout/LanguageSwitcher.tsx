@@ -32,7 +32,9 @@ export function LanguageSwitcher() {
             onClick={() => handleChange(loc)}
             className={cn(
               'rounded px-1.5 py-0.5 font-mono text-xs transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
-              locale === loc ? 'text-accent' : 'text-fg-subtle hover:text-foreground',
+              locale === loc
+                ? 'font-semibold text-accent'
+                : 'text-fg-muted transition-colors hover:text-foreground',
             )}
             aria-current={locale === loc ? 'true' : undefined}
           >

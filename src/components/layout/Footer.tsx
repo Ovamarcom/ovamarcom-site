@@ -17,7 +17,7 @@ export function Footer() {
         <div className="grid gap-12 py-16 md:grid-cols-4">
           {/* Brand column */}
           <div className="flex flex-col gap-4">
-            <SymbolMark size={32} />
+            <SymbolMark size={40} />
             <p className="text-sm text-fg-muted">{BRAND.tagline}.</p>
             <p className="text-sm text-fg-muted">{BRAND.subTagline}</p>
           </div>

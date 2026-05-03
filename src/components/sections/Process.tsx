@@ -4,10 +4,12 @@ import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { useTranslations } from 'next-intl'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
-import { fadeUp, stagger, defaultTransition } from '@/lib/motion'
+import { fadeUp, stagger, defaultTransition, easings } from '@/lib/motion'
 import { Container } from '@/components/layout/Container'
 
 const STEP_KEYS = ['discovery', 'architecture', 'build', 'launch'] as const
+
+const CONNECTOR_PATH = 'M 4 6 C 80 2, 160 10, 300 6 C 440 2, 560 10, 700 6 C 800 2, 860 10, 896 6'
 
 export function Process() {
   const t = useTranslations('home.process')
@@ -37,11 +39,36 @@ export function Process() {
           animate={inView ? 'visible' : 'hidden'}
           variants={reducedMotion ? {} : stagger}
         >
-          {/* Connector line — desktop only */}
-          <div
-            className="absolute start-0 top-6 hidden h-px w-full bg-border md:block"
+          {/* Brushstroke connector — desktop only */}
+          <svg
+            viewBox="0 0 900 12"
+            fill="none"
+            className="absolute start-0 top-6 hidden h-3 w-full -translate-y-1/2 md:block"
+            preserveAspectRatio="none"
             aria-hidden="true"
-          />
+          >
+            {/* Track in border color */}
+            <path
+              d={CONNECTOR_PATH}
+              stroke="rgb(var(--color-border))"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+            {/* Animated accent draw-on */}
+            <motion.path
+              d={CONNECTOR_PATH}
+              stroke="rgb(var(--color-accent))"
+              strokeWidth="2"
+              strokeLinecap="round"
+              initial={{ pathLength: reducedMotion ? 1 : 0 }}
+              animate={{ pathLength: inView ? 1 : 0 }}
+              transition={
+                reducedMotion
+                  ? { duration: 0 }
+                  : { duration: 0.9, delay: 0.4, ease: easings.outExpo }
+              }
+            />
+          </svg>
 
           {STEP_KEYS.map((key, i) => (
             <motion.li
