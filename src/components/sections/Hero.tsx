@@ -9,6 +9,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { useScrolled } from '@/hooks/useScrolled'
 import { fadeUp, durations, easings } from '@/lib/motion'
 import { Container } from '@/components/layout/Container'
+import { cn } from '@/lib/utils'
 
 function HeroBrushstroke({ reducedMotion }: { reducedMotion: boolean }) {
   return (
@@ -81,7 +82,7 @@ export function Hero() {
               return (
                 <motion.span
                   key={i}
-                  className={`relative inline-block${isLast ? 'pb-4' : ''}`}
+                  className={cn('relative inline-block', isLast && 'pb-4')}
                   variants={reducedMotion ? {} : fadeUp}
                   transition={
                     reducedMotion
