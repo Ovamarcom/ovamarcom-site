@@ -8,9 +8,14 @@ import { durations, easings } from '@/lib/motion'
 interface BrushDividerProps {
   className?: string
   color?: string
+  opacity?: number
 }
 
-export function BrushDivider({ className, color = 'rgba(215,70,40,0.5)' }: BrushDividerProps) {
+export function BrushDivider({
+  className,
+  color = 'rgba(215,70,40,0.5)',
+  opacity,
+}: BrushDividerProps) {
   const ref = useRef<SVGSVGElement>(null)
   const isInView = useInView(ref, { once: true, margin: '-10%' })
 
@@ -21,6 +26,7 @@ export function BrushDivider({ className, color = 'rgba(215,70,40,0.5)' }: Brush
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={cn('w-full', className)}
+      style={opacity !== undefined ? { opacity } : undefined}
       aria-hidden="true"
     >
       {/* Hand-drawn brush stroke path */}
