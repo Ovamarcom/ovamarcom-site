@@ -1,5 +1,15 @@
-import { Container } from '@/components/layout/Container'
+import { getTranslations } from 'next-intl/server'
 import { buildMetadata } from '@/lib/seo'
+import { Container } from '@/components/layout/Container'
+import { BrushDivider } from '@/components/brand/BrushDivider'
+import { StoreHero } from '@/components/store/StoreHero'
+import { DappLaunchKit } from '@/components/store/packages/DappLaunchKit'
+import { SmartContractAudit } from '@/components/store/packages/SmartContractAudit'
+import { MvpSprint } from '@/components/store/packages/MvpSprint'
+import { BuildAiAgent } from '@/components/store/packages/BuildAiAgent'
+import { PackageComparison } from '@/components/store/PackageComparison'
+import { StoreFaq } from '@/components/store/StoreFaq'
+import { StoreClosingCta } from '@/components/store/StoreClosingCta'
 import type { Metadata } from 'next'
 
 export async function generateMetadata({
@@ -8,13 +18,47 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
-  return buildMetadata({ title: 'Store', locale, path: '/store' })
+  const t = await getTranslations({ locale, namespace: 'store.hero' })
+  return buildMetadata({
+    title: 'Store',
+    description: t('subhead'),
+    locale,
+    path: '/store',
+  })
 }
 
-export default function StorePage() {
+export default async function StorePage({ params }: { params: Promise<{ locale: string }> }) {
+  await params
+
   return (
-    <Container>
-      <h1 className="py-24 text-4xl font-semibold">Store</h1>
-    </Container>
+    <main id="main-content">
+      <StoreHero />
+
+      <Container>
+        <div id="packages" className="scroll-mt-24 space-y-32 pb-24">
+          <DappLaunchKit />
+
+          <BrushDivider className="opacity-20" />
+
+          <SmartContractAudit />
+
+          <BrushDivider className="opacity-20" />
+
+          <MvpSprint />
+
+          <BrushDivider className="opacity-20" />
+
+          <BuildAiAgent />
+
+          <BrushDivider className="opacity-30" />
+
+          <PackageComparison />
+
+          <StoreFaq />
+
+          <StoreClosingCta />
+        </div>
+      </Container>
+    </main>
   )
 }

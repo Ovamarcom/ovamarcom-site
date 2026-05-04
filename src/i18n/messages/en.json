@@ -383,5 +383,329 @@
   },
   "trustStrip": {
     "label": "Trusted by teams shipping at scale"
+  },
+  "store": {
+    "hero": {
+      "eyebrow": "Productized Packages",
+      "heading": "Ship faster. Pay once.",
+      "subhead": "Fixed scope. Fixed price. No retainers. Four packages built for founders who move fast.",
+      "cta": "See packages"
+    },
+    "packages": {
+      "dappLaunchKit": {
+        "tag": "WEB3",
+        "name": "Dapp Launch Kit",
+        "tagline": "From wallet connection to mainnet — fully deployed.",
+        "price": "$4,800",
+        "deliveryDays": "21 days",
+        "description": "Everything a Web3 product needs to go live: wallet integration, smart contract deployment, and a polished frontend. Built with Wagmi, Viem, and Hardhat.",
+        "includes": "What's included",
+        "items": [
+          "Wallet connect (MetaMask, WalletConnect, Coinbase)",
+          "1 smart contract — deploy to testnet + mainnet",
+          "Contract ABI frontend integration",
+          "Transaction status UI",
+          "Responsive Web3 frontend",
+          "Deployment guide + handoff"
+        ],
+        "visualStep1": "WALLET",
+        "visualStep2": "CONTRACT",
+        "visualStep3": "LIVE",
+        "cta": "Order this package",
+        "note": "Requires: project brief + contract spec"
+      },
+      "smartContractAudit": {
+        "tag": "WEB3",
+        "name": "Smart Contract Audit",
+        "tagline": "Line-by-line review before mainnet.",
+        "price": "$1,200",
+        "deliveryDays": "7 days",
+        "description": "Manual review of your Solidity contracts for reentrancy, overflow, access control, and logic flaws. Delivered as a structured report with fix recommendations.",
+        "includes": "What's included",
+        "items": [
+          "Full Solidity source review (up to 500 lines)",
+          "Critical / High / Medium / Low severity matrix",
+          "Reentrancy, overflow, access control checks",
+          "Gas optimization notes",
+          "Fix recommendations (not fixes — your team implements)",
+          "PDF audit report"
+        ],
+        "visualBadge": "Mainnet ready",
+        "cta": "Order this package",
+        "note": "Requires: Solidity source files + deploy context"
+      },
+      "mvpSprint": {
+        "tag": "SAAS",
+        "name": "MVP Sprint",
+        "tagline": "From zero to live SaaS in six weeks.",
+        "price": "$7,200",
+        "deliveryDays": "42 days",
+        "description": "A full-stack SaaS product: auth, database, payments, and a production-deployed frontend. Built with Next.js, Postgres, and Stripe. Ship something real.",
+        "includes": "What's included",
+        "items": [
+          "Next.js 14 App Router frontend",
+          "Auth (email + OAuth via NextAuth)",
+          "Postgres database (Supabase or Neon)",
+          "Stripe billing integration",
+          "Admin dashboard",
+          "Vercel deployment + custom domain"
+        ],
+        "week1": "Discovery",
+        "week2": "Auth + DB",
+        "week3": "Core UI",
+        "week4": "Payments",
+        "week5": "Polish",
+        "week6": "Deploy",
+        "cta": "Order this package",
+        "note": "Requires: product brief + 2 × 30min calls"
+      },
+      "buildAiAgent": {
+        "tag": "AI",
+        "name": "Build AI Agent",
+        "tagline": "A working AI agent in your stack.",
+        "price": "$3,600",
+        "deliveryDays": "14 days",
+        "description": "Custom AI agent built with LangChain or Claude API. Plugs into your existing product or ships as a standalone tool. Handles real workflows — not demos.",
+        "includes": "What's included",
+        "items": [
+          "Agent architecture design",
+          "Tool definition + function calling",
+          "Memory + context management",
+          "API integration (your data sources)",
+          "Streaming UI (React frontend)",
+          "Deployment + monitoring setup"
+        ],
+        "visualStep1": "OBSERVE",
+        "visualStep2": "THINK",
+        "visualStep3": "ACT",
+        "cta": "Order this package",
+        "note": "Requires: use-case brief + API access"
+      }
+    },
+    "comparison": {
+      "heading": "Compare packages",
+      "colPackage": "Package",
+      "colPrice": "Price",
+      "colDelivery": "Delivery",
+      "colStack": "Stack",
+      "colBestFor": "Best for",
+      "rows": [
+        {
+          "name": "Dapp Launch Kit",
+          "price": "$4,800",
+          "delivery": "21 days",
+          "stack": "Wagmi · Viem · Hardhat",
+          "bestFor": "Web3 founders needing a live Dapp"
+        },
+        {
+          "name": "Smart Contract Audit",
+          "price": "$1,200",
+          "delivery": "7 days",
+          "stack": "Solidity · Slither",
+          "bestFor": "Teams pre-mainnet launch"
+        },
+        {
+          "name": "MVP Sprint",
+          "price": "$7,200",
+          "delivery": "42 days",
+          "stack": "Next.js · Postgres · Stripe",
+          "bestFor": "Founders validating a SaaS idea"
+        },
+        {
+          "name": "Build AI Agent",
+          "price": "$3,600",
+          "delivery": "14 days",
+          "stack": "LangChain · Claude API",
+          "bestFor": "Teams adding AI to existing products"
+        }
+      ]
+    },
+    "faq": {
+      "heading": "Common questions",
+      "items": [
+        {
+          "q": "What do I need to provide before we start?",
+          "a": "Each package has a specific brief requirement listed. Generally: a written description of what you're building, any existing code or designs, and credentials for services we'll integrate (e.g. Stripe, Supabase). We'll send a checklist after you order."
+        },
+        {
+          "q": "Are revisions included?",
+          "a": "Yes — one round of revisions is included in every package. Revisions mean adjustments within the agreed scope, not new features. Scope changes are quoted separately."
+        },
+        {
+          "q": "What happens after delivery?",
+          "a": "You receive a full handoff: source code, deployment access, and a 30-minute walkthrough call. We don't lock you in. The code is yours."
+        },
+        {
+          "q": "Can I customize a package?",
+          "a": "Packages are fixed-scope by design — that's what keeps the price and timeline predictable. If you need something different, contact us and we'll scope a custom project."
+        },
+        {
+          "q": "Do you offer payment plans?",
+          "a": "50% upfront, 50% on delivery. For MVP Sprint (6 weeks), we offer a milestone-based split: 33% at start, 33% at Week 3, 34% at delivery."
+        }
+      ]
+    },
+    "closingCta": {
+      "heading": "Ready to ship?",
+      "subhead": "Pick a package or talk through a custom scope.",
+      "primaryCta": "Start a project",
+      "secondaryCta": "Ask a question"
+    }
+  },
+  "about": {
+    "hero": {
+      "eyebrow": "About Ovamarcom",
+      "heading": "We build software that ships.",
+      "subhead": "A five-person engineering studio based in London. No bloated teams. No account managers. You work directly with the engineers building your product."
+    },
+    "mission": {
+      "eyebrow": "Mission",
+      "heading": "Empower founders to ship.",
+      "body": "We exist to close the gap between idea and production. Too many good products die in scope creep, agency overhead, and slow iterations. We operate lean, move fast, and build things that last."
+    },
+    "vision": {
+      "eyebrow": "Vision",
+      "heading": "Software that outlives the sprint.",
+      "body": "We want every product we touch to still be running — and scaling — three years after handoff. That means no shortcuts on architecture, no throwaway code, no vanity features."
+    },
+    "team": {
+      "eyebrow": "The team",
+      "heading": "Five people. Full stack.",
+      "members": [
+        {
+          "name": "Mr. Ghali",
+          "role": "Chief Executive Officer",
+          "bio": "Founder. Sets direction, closes deals, and keeps the studio accountable to quality."
+        },
+        {
+          "name": "Abdenour",
+          "role": "VP of Operations",
+          "bio": "Keeps every project on track. Owns delivery, client communication, and studio process."
+        },
+        {
+          "name": "Sayed",
+          "role": "Chief Technology Officer",
+          "bio": "Architecture, infrastructure, and technical standards. Reviews every system before it ships."
+        },
+        {
+          "name": "Med Amine Brighal",
+          "role": "Engineering",
+          "bio": "Full-stack engineer. Builds the frontend and backend systems that power client products."
+        },
+        {
+          "name": "Rama",
+          "role": "Content & Brand",
+          "bio": "Voice, copy, and visual consistency. Keeps the brand honest across every touchpoint."
+        }
+      ]
+    },
+    "stats": {
+      "eyebrow": "By the numbers",
+      "items": [
+        { "value": "19+", "label": "Clients served" },
+        { "value": "3", "label": "Core disciplines" },
+        { "value": "6", "label": "Productized services" },
+        { "value": "5", "label": "Engineers on staff" }
+      ]
+    },
+    "clients": {
+      "eyebrow": "Clients",
+      "heading": "Teams we've worked with",
+      "names": [
+        "Mohamed Shamery",
+        "Ibrahim Saleh",
+        "Mustafa Assayed",
+        "Yacine Rahmani",
+        "Karim Mansouri",
+        "Fatima Zahra",
+        "Omar Benali",
+        "Amir Khalil",
+        "Nadia Ouali",
+        "Sofiane Cherif",
+        "Rania Mrad",
+        "Tarek Bouali",
+        "Lamine Sid",
+        "Selma Hadjadj",
+        "Bilal Menad",
+        "Yasmine Ferhat",
+        "Rachid Touil",
+        "Amira Bensalem",
+        "Houssam Keddari"
+      ]
+    },
+    "why": {
+      "eyebrow": "Why Ovamarcom",
+      "heading": "Four things that make us different.",
+      "reasons": [
+        {
+          "title": "Engineers, not account managers",
+          "body": "You work directly with the person writing your code. No layers, no miscommunication, no retelling the brief."
+        },
+        {
+          "title": "Fixed scope, fixed price",
+          "body": "Our packages have clear deliverables and clear prices. You know what you're getting before the invoice arrives."
+        },
+        {
+          "title": "Web3 + AI native",
+          "body": "We built on-chain before it was mainstream and shipped AI agents before they were a product category."
+        },
+        {
+          "title": "You own everything",
+          "body": "Source code, repos, deployments — all transferred at handoff. No lock-in, no ongoing dependency on us."
+        }
+      ]
+    },
+    "closingCta": {
+      "heading": "Work with us.",
+      "subhead": "A short brief is enough to get started.",
+      "primaryCta": "Start a project",
+      "secondaryCta": "View packages"
+    }
+  },
+  "contact": {
+    "hero": {
+      "eyebrow": "Contact",
+      "heading": "Let's talk about your project.",
+      "subhead": "Send a message or reach out directly. We respond within one business day."
+    },
+    "form": {
+      "heading": "Send a message",
+      "namePlaceholder": "Your name",
+      "emailPlaceholder": "your@email.com",
+      "companyPlaceholder": "Company (optional)",
+      "projectTypeLabel": "Project type",
+      "projectTypeSaas": "SaaS product",
+      "projectTypeWeb3": "Web3 / Dapp",
+      "projectTypeMvp": "MVP",
+      "projectTypeAi": "AI agent",
+      "projectTypeIt": "IT services",
+      "projectTypeOther": "Other",
+      "budgetLabel": "Budget",
+      "budget5k": "Under $5k",
+      "budget5k15k": "$5k – $15k",
+      "budget15k50k": "$15k – $50k",
+      "budget50k": "$50k+",
+      "budgetUnsure": "Not sure yet",
+      "timelineLabel": "Timeline",
+      "timelineAsap": "ASAP",
+      "timeline1m": "Within 1 month",
+      "timeline3m": "1 – 3 months",
+      "timeline6m": "3 – 6 months",
+      "timelineFlexible": "Flexible",
+      "messagePlaceholder": "Describe your project in a few sentences.",
+      "submitLabel": "Send message",
+      "successMessage": "Message sent. We'll reply within one business day.",
+      "errorMessage": "Something went wrong. Try again or email us directly."
+    },
+    "channels": {
+      "heading": "Or reach out directly",
+      "telegram": "Telegram (CEO)",
+      "telegramHandle": "t.me/MRGHALI",
+      "email": "Email",
+      "emailNote": "Replies within 1 business day",
+      "communityHeading": "Community channels",
+      "cryptoNews": "OVA Crypto News",
+      "signal": "OVA Signal"
+    }
   }
 }
