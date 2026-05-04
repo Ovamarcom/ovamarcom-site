@@ -66,6 +66,7 @@ Email: ${data.email}
 Company: ${data.company ?? 'N/A'}
 Project type: ${data.projectType}
 Budget: ${data.budget}
+Timeline: ${data.timeline}
 Message:
 ${data.message}
       `.trim(),
@@ -76,6 +77,7 @@ ${data.message}
       email: data.email,
       projectType: data.projectType,
       budget: data.budget,
+      timeline: data.timeline,
     })
   }
 

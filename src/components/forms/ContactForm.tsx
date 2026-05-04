@@ -123,9 +123,11 @@ export function ContactForm() {
             className={fieldClass}
           >
             <option value="">Select type…</option>
-            <option value="saas">SaaS</option>
-            <option value="web3">Web3</option>
+            <option value="saas">SaaS product</option>
+            <option value="web3">Web3 / Dapp</option>
             <option value="mvp">MVP</option>
+            <option value="ai">AI agent</option>
+            <option value="it">IT services</option>
             <option value="other">Other</option>
           </select>
           {errors.projectType && <p className="text-xs text-error">{errors.projectType.message}</p>}
@@ -148,6 +150,24 @@ export function ContactForm() {
           </select>
           {errors.budget && <p className="text-xs text-error">{errors.budget.message}</p>}
         </div>
+      </div>
+
+      <div className="flex flex-col gap-1.5">
+        <Label htmlFor="timeline">Timeline *</Label>
+        <select
+          id="timeline"
+          aria-invalid={!!errors.timeline}
+          {...register('timeline')}
+          className={fieldClass}
+        >
+          <option value="">Select timeline…</option>
+          <option value="asap">ASAP</option>
+          <option value="1m">Within 1 month</option>
+          <option value="3m">1 – 3 months</option>
+          <option value="6m">3 – 6 months</option>
+          <option value="flexible">Flexible</option>
+        </select>
+        {errors.timeline && <p className="text-xs text-error">{errors.timeline.message}</p>}
       </div>
 
       <div className="flex flex-col gap-1.5">

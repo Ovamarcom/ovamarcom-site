@@ -1,6 +1,9 @@
-import { Container } from '@/components/layout/Container'
-import { ContactForm } from '@/components/forms/ContactForm'
+import { getTranslations } from 'next-intl/server'
 import { buildMetadata } from '@/lib/seo'
+import { Container } from '@/components/layout/Container'
+import { ContactHero } from '@/components/contact/ContactHero'
+import { DirectChannels } from '@/components/contact/DirectChannels'
+import { ContactForm } from '@/components/forms/ContactForm'
 import type { Metadata } from 'next'
 
 export async function generateMetadata({
@@ -9,21 +12,39 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
-  return buildMetadata({ title: 'Contact', locale, path: '/contact' })
+  const t = await getTranslations({ locale, namespace: 'contact.hero' })
+  return buildMetadata({
+    title: 'Contact',
+    description: t('subhead'),
+    locale,
+    path: '/contact',
+  })
 }
 
-export default function ContactPage() {
+export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
+  await params
+
   return (
-    <Container>
-      <div className="py-24">
-        <h1 className="mb-4 text-4xl font-semibold">Start your project</h1>
-        <p className="mb-12 max-w-xl text-lg text-fg-muted">
-          Tell us about what you&apos;re building. We&apos;ll get back within 24 hours.
-        </p>
-        <div className="max-w-2xl">
-          <ContactForm />
+    <main id="main-content">
+      <Container>
+        <ContactHero />
+
+        <div className="grid gap-16 pb-32 md:grid-cols-[1fr_380px] md:gap-24 lg:grid-cols-[1fr_420px]">
+          {/* Left: form */}
+          <section aria-labelledby="form-heading">
+            <p
+              id="form-heading"
+              className="mb-8 font-mono text-xs uppercase tracking-widest text-fg-subtle"
+            >
+              Send a message
+            </p>
+            <ContactForm />
+          </section>
+
+          {/* Right: direct channels */}
+          <DirectChannels />
         </div>
-      </div>
-    </Container>
+      </Container>
+    </main>
   )
 }
