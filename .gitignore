@@ -31,6 +31,12 @@ yarn-error.log*
 # vercel
 .vercel
 
+# turborepo
+.turbo
+
+# logs
+/tmp/*.log
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

@@ -31,6 +31,12 @@ export async function ServicesClosingCTA() {
                 aria-hidden="true"
               />
             </Link>
+            <Link
+              href="/store"
+              className="inline-flex items-center gap-2 rounded-lg border border-border px-6 py-3 font-medium text-foreground transition-colors hover:bg-bg-hover"
+            >
+              {tl('viewPackages')}
+            </Link>
           </div>
         </div>
       </Container>

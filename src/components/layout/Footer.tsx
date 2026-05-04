@@ -193,7 +193,8 @@ export function Footer() {
 
         <div className="border-t border-border py-6">
           <p className="text-center text-sm text-fg-subtle">
-            © {year} {COMPANY.name}. {tf('rights')}
+            © {year} {COMPANY.name} · Co. No. {COMPANY.number} · {COMPANY.location.split(',')[0]}.{' '}
+            {tf('rights')}
           </p>
         </div>
       </Container>
