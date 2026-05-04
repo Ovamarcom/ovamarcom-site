@@ -1,55 +1,61 @@
+'use client'
+
 import { useTranslations } from 'next-intl'
-import { Underline } from '@/components/brand/Underline'
-import { clients } from '@/data/clients'
 import { Container } from '@/components/layout/Container'
 
+const CLIENTS = [
+  'LBANK',
+  'BTTC',
+  'Solidproof',
+  'PALM PAY',
+  'Trust AI',
+  'DTC Group',
+  'Cadillacs',
+  'Crystal Case',
+  'WTE',
+  'UMMA Life',
+  'Branaverse',
+  'Meta3',
+  'Richbook',
+  'Fox Europe',
+  'MATAR',
+  'MOKA',
+  'GILF',
+  'CLS',
+  'Uptrend',
+] as const
+
 export function TrustStrip() {
-  const t = useTranslations('home.trust')
-  const displayedClients = clients.slice(0, 8)
+  const t = useTranslations('trustStrip')
 
   return (
-    <section id="trust" className="py-16">
+    <section className="overflow-hidden py-16 md:py-20" aria-label={t('label')}>
       <Container>
-        <p className="mb-10 text-center text-sm uppercase tracking-widest text-fg-subtle">
-          {t('eyebrowPrefix')}{' '}
-          <span className="relative inline-block">
-            <Underline>{t('eyebrowHighlight')}</Underline>
-          </span>
-        </p>
+        <h2 className="mb-12 text-center font-mono text-xs uppercase tracking-widest text-fg-muted md:text-sm">
+          {t('label')}
+        </h2>
+      </Container>
 
-        {/* TODO: REPLACE WITH SVG LOGOS — see public/logos/ */}
-        <div
-          className="grid grid-cols-4 gap-3"
-          style={{
-            maskImage: 'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
-            WebkitMaskImage:
-              'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
-          }}
-        >
-          {displayedClients.map((client) => (
-            <div
-              key={client.name}
-              className="flex items-center justify-center rounded-md border border-border px-4 py-3 text-center text-sm font-medium tracking-wide text-fg-muted transition-all hover:border-accent/40 hover:text-foreground"
+      <div
+        className="relative w-full"
+        style={{
+          maskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)',
+          WebkitMaskImage:
+            'linear-gradient(to right, transparent, black 10%, black 90%, transparent)',
+        }}
+      >
+        <div className="animate-marquee flex gap-12 whitespace-nowrap py-4 hover:[animation-play-state:paused] md:gap-16">
+          {[...CLIENTS, ...CLIENTS].map((client, i) => (
+            <span
+              key={i}
+              className="shrink-0 font-mono text-base tracking-wide text-fg-muted transition-colors hover:text-foreground md:text-lg"
+              aria-hidden={i >= CLIENTS.length}
             >
-              {client.logoSrc ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={client.logoSrc}
-                  alt={client.name}
-                  className="h-8 max-w-[100px] object-contain"
-                />
-              ) : client.logoSvg ? (
-                <span
-                  dangerouslySetInnerHTML={{ __html: client.logoSvg }}
-                  aria-label={client.name}
-                />
-              ) : (
-                client.name
-              )}
-            </div>
+              {client}
+            </span>
           ))}
         </div>
-      </Container>
+      </div>
     </section>
   )
 }

@@ -157,7 +157,7 @@ export function CommandPalette() {
                   >
                     {[
                       { href: CONTACT.twitter, label: 'Twitter / X', icon: ExternalLink },
-                      { href: CONTACT.telegram, label: 'Telegram', icon: MessageCircle },
+                      { href: CONTACT.telegramCEO, label: 'Telegram', icon: MessageCircle },
                       { href: CONTACT.github, label: 'GitHub', icon: Code2 },
                     ].map(({ href, label, icon: Icon }) => (
                       <Command.Item

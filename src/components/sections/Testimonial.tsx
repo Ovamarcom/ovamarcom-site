@@ -1,65 +1,86 @@
 'use client'
 
-import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
-import { useTranslations } from 'next-intl'
+import { useState, useEffect } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import { Quote } from 'lucide-react'
-import { useReducedMotion } from '@/hooks/useReducedMotion'
-import { scaleIn, defaultTransition } from '@/lib/motion'
+import { useTranslations } from 'next-intl'
+import { cn } from '@/lib/utils'
 import { Container } from '@/components/layout/Container'
-import { testimonials } from '@/data/testimonials'
+import { useReducedMotion } from '@/hooks/useReducedMotion'
+
+const TESTIMONIAL_COUNT = 4
+const ROTATION_MS = 6000
 
 export function Testimonial() {
-  const t = useTranslations('home.testimonial')
+  const t = useTranslations('testimonial')
   const reducedMotion = useReducedMotion()
-  const ref = useRef<HTMLElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-10%' })
+  const [index, setIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
 
-  const featured = testimonials[0]
-  if (!featured) return null
+  useEffect(() => {
+    if (paused) return
+    const interval = setInterval(() => {
+      setIndex((i) => (i + 1) % TESTIMONIAL_COUNT)
+    }, ROTATION_MS)
+    return () => clearInterval(interval)
+  }, [paused])
 
   return (
-    <section id="testimonial" ref={ref} className="py-24">
+    <section
+      id="testimonial"
+      className="py-24 md:py-32"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      aria-label="Client testimonials"
+    >
       <Container>
-        <motion.figure
-          className="mx-auto max-w-3xl rounded-2xl border border-border bg-bg-elevated p-10 text-center"
-          initial={reducedMotion ? false : 'hidden'}
-          animate={inView ? 'visible' : 'hidden'}
-          variants={reducedMotion ? {} : scaleIn}
-          transition={defaultTransition}
-        >
-          <Quote size={32} className="mx-auto mb-6 text-accent" aria-hidden="true" />
+        <div className="mx-auto max-w-3xl">
+          <div className="mb-8 flex justify-center text-accent">
+            <Quote className="size-8" aria-hidden="true" />
+          </div>
 
-          <blockquote className="mb-8 text-xl font-medium leading-relaxed text-foreground md:text-2xl">
-            &ldquo;{featured.quote}&rdquo;
-          </blockquote>
+          <div className="relative min-h-[200px] md:min-h-[240px]">
+            <AnimatePresence mode="wait">
+              <motion.blockquote
+                key={index}
+                initial={{ opacity: 0, y: reducedMotion ? 0 : 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: reducedMotion ? 0 : -12 }}
+                transition={{ duration: reducedMotion ? 0 : 0.5, ease: 'easeOut' }}
+                className="text-center"
+              >
+                <p className="text-xl font-medium italic leading-relaxed text-foreground md:text-2xl">
+                  &ldquo;{t(`items.${index}.quote` as `items.0.quote`)}&rdquo;
+                </p>
+                <footer className="mt-8 not-italic">
+                  <cite className="font-medium not-italic text-foreground">
+                    — {t(`items.${index}.author` as `items.0.author`)}
+                  </cite>
+                </footer>
+              </motion.blockquote>
+            </AnimatePresence>
+          </div>
 
-          <figcaption className="flex flex-col items-center gap-1">
-            {featured.avatarUrl && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={featured.avatarUrl}
-                alt={featured.name}
-                className="mb-3 h-10 w-10 rounded-full object-cover"
+          <div
+            className="mt-12 flex justify-center gap-2"
+            role="tablist"
+            aria-label="Select testimonial"
+          >
+            {Array.from({ length: TESTIMONIAL_COUNT }).map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setIndex(i)}
+                className={cn(
+                  'h-2 rounded-full transition-all duration-300',
+                  index === i ? 'w-6 bg-accent' : 'w-2 bg-border hover:bg-fg-muted',
+                )}
+                aria-label={`Show testimonial ${i + 1}`}
+                aria-selected={index === i}
+                role="tab"
               />
-            )}
-            <span className="font-semibold text-foreground">{featured.name}</span>
-            <span className="text-sm text-fg-muted">
-              {featured.role}
-              {featured.company && (
-                <>
-                  {' '}
-                  &mdash; <span className="text-fg-subtle">{featured.company}</span>
-                </>
-              )}
-            </span>
-          </figcaption>
-        </motion.figure>
-
-        {/* TODO: REPLACE WITH REAL TESTIMONIALS — add carousel when >1 testimonial */}
-        {testimonials.length === 1 && (
-          <p className="mt-6 text-center text-sm text-fg-subtle">{t('cta')}</p>
-        )}
+            ))}
+          </div>
+        </div>
       </Container>
     </section>
   )

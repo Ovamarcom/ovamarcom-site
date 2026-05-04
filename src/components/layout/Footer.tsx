@@ -2,14 +2,17 @@ import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
 import { SymbolMark } from '@/components/brand/SymbolMark'
 import { Container } from './Container'
-import { BRAND, COMPANY, CONTACT } from '@/lib/constants'
-import { ExternalLink, MessageCircle, Code2 } from 'lucide-react'
+import { BRAND, COMPANY, CONTACT, CHANNELS } from '@/lib/constants'
+import { Send, Mail, ExternalLink } from 'lucide-react'
 
 export function Footer() {
   const t = useTranslations('nav')
   const tf = useTranslations('footer')
 
   const year = new Date().getFullYear()
+
+  const linkClass =
+    'group flex items-center gap-2 text-sm text-fg-muted transition-colors duration-fast hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'
 
   return (
     <footer className="border-t border-border bg-background">
@@ -74,31 +77,117 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Social */}
-          <div className="flex flex-col gap-3">
-            <p className="text-xs font-semibold uppercase tracking-widest text-fg-subtle">
-              Connect
-            </p>
-            <ul className="flex flex-col gap-3">
-              {[
-                { href: CONTACT.twitter, label: 'Twitter / X', icon: ExternalLink },
-                { href: CONTACT.telegram, label: 'Telegram', icon: MessageCircle },
-                { href: CONTACT.github, label: 'GitHub', icon: Code2 },
-                { href: CONTACT.linkedin, label: 'LinkedIn', icon: Code2 },
-              ].map(({ href, label, icon: Icon }) => (
-                <li key={href}>
+          {/* Connect + Channels */}
+          <div className="space-y-8">
+            {/* Connect group */}
+            <div>
+              <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-fg-subtle">
+                {tf('connectLabel')}
+              </p>
+              <ul className="flex flex-col gap-3">
+                <li>
                   <a
-                    href={href}
+                    href={CONTACT.telegramCEO}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-sm text-fg-muted transition-colors duration-fast hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    className={linkClass}
                   >
-                    <Icon size={14} aria-hidden="true" />
-                    {label}
+                    <Send
+                      size={14}
+                      className="opacity-70 transition-opacity group-hover:opacity-100"
+                      aria-hidden="true"
+                    />
+                    Telegram
                   </a>
                 </li>
-              ))}
-            </ul>
+                <li>
+                  <a
+                    href={CONTACT.twitter}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                  >
+                    <ExternalLink
+                      size={14}
+                      className="opacity-70 transition-opacity group-hover:opacity-100"
+                      aria-hidden="true"
+                    />
+                    Twitter / X
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={CONTACT.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                  >
+                    <ExternalLink
+                      size={14}
+                      className="opacity-70 transition-opacity group-hover:opacity-100"
+                      aria-hidden="true"
+                    />
+                    LinkedIn
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={CONTACT.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                  >
+                    <ExternalLink
+                      size={14}
+                      className="opacity-70 transition-opacity group-hover:opacity-100"
+                      aria-hidden="true"
+                    />
+                    GitHub
+                  </a>
+                </li>
+                <li>
+                  <a href={`mailto:${CONTACT.email}`} className={linkClass}>
+                    <Mail
+                      size={14}
+                      className="opacity-70 transition-opacity group-hover:opacity-100"
+                      aria-hidden="true"
+                    />
+                    {CONTACT.email}
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Channels sub-group */}
+            <div>
+              <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-fg-subtle">
+                {tf('channelsLabel')}
+              </p>
+              <ul className="flex flex-col gap-3">
+                <li>
+                  <a
+                    href={CHANNELS.cryptoNews}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                  >
+                    OVA Crypto News
+                    <ExternalLink size={12} className="opacity-60" aria-hidden="true" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={CHANNELS.signal}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={linkClass}
+                  >
+                    OVA Signal
+                    <ExternalLink size={12} className="opacity-60" aria-hidden="true" />
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 

@@ -16,16 +16,21 @@ export const COMPANY = {
 } as const
 
 export const CONTACT = {
-  email: 'hello@ovamarcom.tech',
-  telegram: 'https://t.me/ovamarcom',
+  email: 'contact@ovamarcom.tech',
+  telegramCEO: 'https://t.me/MRGHALI',
   twitter: 'https://x.com/ovamarcom',
   linkedin: 'https://linkedin.com/company/ovamarcom',
   github: 'https://github.com/Ovamarcom',
 } as const
 
+export const CHANNELS = {
+  cryptoNews: 'https://t.me/ovacrypto',
+  signal: 'https://t.me/ovasignal',
+} as const
+
 export const STATS = {
   projects: { value: 30, suffix: '+' },
-  clients: { value: 20, suffix: '+' },
+  clients: { value: 19, suffix: '+' },
   years: { value: 3, suffix: '+' },
 } as const
 

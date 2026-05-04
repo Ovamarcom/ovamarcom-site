@@ -28,7 +28,9 @@
   },
   "footer": {
     "rights": "All rights reserved.",
-    "company": "Company"
+    "company": "Company",
+    "connectLabel": "CONNECT",
+    "channelsLabel": "CHANNELS"
   },
   "home": {
     "hero": {
@@ -224,5 +226,28 @@
       "ctaPrimary": "Get MVP",
       "stack": "Next.js · Postgres · Stripe · Auth.js · Resend · Vercel · PostHog · Linear"
     }
+  },
+  "testimonial": {
+    "items": [
+      {
+        "quote": "Working with Ova Agency was a pleasure! Their attention to detail and proactive communication made the project seamless from start to finish.",
+        "author": "Abu Hachem"
+      },
+      {
+        "quote": "Incredible work by Ova Agency! They transformed our vision into reality with their exceptional skills and dedication.",
+        "author": "Mohamed Shamery"
+      },
+      {
+        "quote": "Highly impressed with the professionalism and expertise of Ova Agency. They delivered beyond our expectations and helped us achieve outstanding results.",
+        "author": "Ibrahim Saleh"
+      },
+      {
+        "quote": "Kudos to Ova Agency for their innovative solutions and unwavering support throughout the project. They are definitely our go-to agency for future endeavors.",
+        "author": "Mustafa Assayed"
+      }
+    ]
+  },
+  "trustStrip": {
+    "label": "Trusted by teams shipping at scale"
   }
 }
