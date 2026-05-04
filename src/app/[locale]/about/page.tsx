@@ -1,5 +1,14 @@
-import { Container } from '@/components/layout/Container'
+import { getTranslations } from 'next-intl/server'
 import { buildMetadata } from '@/lib/seo'
+import { Container } from '@/components/layout/Container'
+import { BrushDivider } from '@/components/brand/BrushDivider'
+import { AboutHero } from '@/components/about/AboutHero'
+import { MissionVision } from '@/components/about/MissionVision'
+import { TeamGrid } from '@/components/about/TeamGrid'
+import { AboutStats } from '@/components/about/AboutStats'
+import { ClientShowcase } from '@/components/about/ClientShowcase'
+import { WhyOvamarcom } from '@/components/about/WhyOvamarcom'
+import { AboutClosingCta } from '@/components/about/AboutClosingCta'
 import type { Metadata } from 'next'
 
 export async function generateMetadata({
@@ -8,13 +17,45 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
-  return buildMetadata({ title: 'About', locale, path: '/about' })
+  const t = await getTranslations({ locale, namespace: 'about.hero' })
+  return buildMetadata({
+    title: 'About',
+    description: t('subhead'),
+    locale,
+    path: '/about',
+  })
 }
 
-export default function AboutPage() {
+export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
+  await params
+
   return (
-    <Container>
-      <h1 className="py-24 text-4xl font-semibold">About</h1>
-    </Container>
+    <main id="main-content">
+      <AboutHero />
+
+      <Container>
+        <div className="space-y-32 pb-32">
+          <MissionVision />
+
+          <BrushDivider className="opacity-20" />
+
+          <TeamGrid />
+
+          <BrushDivider className="opacity-20" />
+
+          <AboutStats />
+
+          <BrushDivider className="opacity-20" />
+
+          <ClientShowcase />
+
+          <BrushDivider className="opacity-20" />
+
+          <WhyOvamarcom />
+
+          <AboutClosingCta />
+        </div>
+      </Container>
+    </main>
   )
 }
