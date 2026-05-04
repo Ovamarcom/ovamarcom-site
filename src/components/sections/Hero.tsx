@@ -107,17 +107,11 @@ export function Hero() {
           transition={reducedMotion ? { duration: 0 } : { duration: 0.5, delay: 1.4 }}
         >
           {t('subhead')
-            .split('. ')
-            .filter(Boolean)
-            .map((segment, i, arr) => (
+            .split(' · ')
+            .map((part, i, arr) => (
               <span key={i}>
-                {segment}
-                {i < arr.length - 1 && (
-                  <>
-                    <span className="text-accent">.</span>{' '}
-                  </>
-                )}
-                {i === arr.length - 1 && <span className="text-accent">.</span>}
+                {part}
+                {i < arr.length - 1 && <span className="text-accent"> · </span>}
               </span>
             ))}
         </motion.p>

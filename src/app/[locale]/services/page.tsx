@@ -1,10 +1,15 @@
 import { buildMetadata } from '@/lib/seo'
+import { getTranslations } from 'next-intl/server'
 import type { Metadata } from 'next'
 import { BrushDivider } from '@/components/brand/BrushDivider'
 import { ServicesHero } from '@/components/sections/services/ServicesHero'
-import { SaaSSection } from '@/components/sections/services/SaaSSection'
-import { Web3Section } from '@/components/sections/services/Web3Section'
-import { MVPSection } from '@/components/sections/services/MVPSection'
+import { CategoryHeader } from '@/components/sections/services/CategoryHeader'
+import { SmartContractSection } from '@/components/sections/services/SmartContractSection'
+import { DappSection } from '@/components/sections/services/DappSection'
+import { SaasProductSection } from '@/components/sections/services/SaasProductSection'
+import { MvpLaunchSection } from '@/components/sections/services/MvpLaunchSection'
+import { UiuxSection } from '@/components/sections/services/UiuxSection'
+import { MobileSection } from '@/components/sections/services/MobileSection'
 import { ServicesClosingCTA } from '@/components/sections/services/ServicesClosingCTA'
 
 export async function generateMetadata({
@@ -13,20 +18,38 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
-  return buildMetadata({ title: 'Services', locale, path: '/services' })
+  return buildMetadata({
+    title: 'Services',
+    locale,
+    path: '/services',
+    description:
+      'Smart contracts, dApps, SaaS products, MVPs, UI/UX, and mobile apps. Six disciplines, one studio.',
+  })
 }
 
-export default function ServicesPage() {
+export default async function ServicesPage({ params }: { params: Promise<{ locale: string }> }) {
+  await params
+  const tl = await getTranslations('services.labels')
+
   return (
     <>
       <ServicesHero />
+      <BrushDivider opacity={0.2} />
+      <CategoryHeader label="WEB3" tagline={tl('categoryWeb3Tagline')} count="01–02" />
+      <SmartContractSection />
       <BrushDivider opacity={0.3} />
-      <SaaSSection />
+      <DappSection />
       <BrushDivider opacity={0.4} />
-      <Web3Section />
+      <CategoryHeader label="SAAS" tagline={tl('categorySaasTagline')} count="03–04" />
+      <SaasProductSection />
       <BrushDivider opacity={0.5} />
-      <MVPSection />
+      <MvpLaunchSection />
+      <BrushDivider opacity={0.55} />
+      <CategoryHeader label="IT SERVICES" tagline={tl('categoryItTagline')} count="05–06" />
+      <UiuxSection />
       <BrushDivider opacity={0.6} />
+      <MobileSection />
+      <BrushDivider opacity={0.65} />
       <ServicesClosingCTA />
     </>
   )

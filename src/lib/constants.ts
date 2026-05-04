@@ -2,10 +2,10 @@ export const BRAND = {
   agency: 'Ovamarcom',
   store: 'Ovastore Ltd',
   wordmark: 'ovamarcom',
-  tagline: 'Building SaaS & Web3 systems',
-  subTagline: 'Clean. Secure. Scalable.',
+  tagline: 'Building software that scales',
+  subTagline: 'Web3 · SaaS · IT Services',
   description:
-    'Ovamarcom builds scalable SaaS and secure Web3 systems for startup founders and Web3 teams.',
+    'Web3, SaaS, and the systems behind them. Engineering studio for founders shipping at scale.',
 } as const
 
 export const COMPANY = {

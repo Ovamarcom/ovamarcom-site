@@ -3,14 +3,13 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { useTranslations } from 'next-intl'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { fadeUp, fadeIn, defaultTransition, easings, durations } from '@/lib/motion'
-import { Underline } from '@/components/brand/Underline'
 import { Container } from '@/components/layout/Container'
 
-interface IndexRowProps {
-  number: string
+interface ServiceRowProps {
+  index: string
   href: string
   label: string
   meta: string
@@ -18,30 +17,23 @@ interface IndexRowProps {
   delay: number
 }
 
-function IndexRow({ number, href, label, meta, reducedMotion, delay }: IndexRowProps) {
+function ServiceRow({ index, href, label, meta, reducedMotion, delay }: ServiceRowProps) {
   return (
     <motion.a
       href={href}
-      className="group -mx-4 flex items-center gap-4 rounded-md border-b border-border px-4 py-6 transition-colors hover:bg-bg-elevated/30 md:gap-6 md:py-8"
-      initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+      className="group flex items-center gap-3 border-b border-border py-4 transition-colors hover:text-accent"
+      initial={reducedMotion ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={
         reducedMotion ? { duration: 0 } : { duration: durations.base, delay, ease: easings.outExpo }
       }
     >
-      <span className="w-8 shrink-0 font-mono text-sm text-fg-muted md:w-10 md:text-base">
-        {number}
-      </span>
-      <span className="hidden text-fg-subtle md:block" aria-hidden="true">
-        ──
-      </span>
-      <span className="flex-1 text-2xl font-semibold tracking-tight transition-colors group-hover:text-accent md:text-4xl lg:text-5xl">
-        {label}
-      </span>
-      <span className="hidden font-mono text-sm text-fg-muted md:block">{meta}</span>
+      <span className="w-6 shrink-0 font-mono text-xs text-fg-subtle">{index}</span>
+      <span className="flex-1 font-medium transition-colors group-hover:text-accent">{label}</span>
+      <span className="hidden font-mono text-xs text-fg-subtle md:block">{meta}</span>
       <ArrowRight
-        size={20}
-        className="shrink-0 text-fg-muted transition-all group-hover:translate-x-1 group-hover:text-accent md:size-6"
+        size={14}
+        className="shrink-0 text-fg-subtle transition-all group-hover:translate-x-0.5 group-hover:text-accent"
         aria-hidden="true"
       />
     </motion.a>
@@ -54,22 +46,47 @@ export function ServicesHero() {
   const ref = useRef<HTMLElement>(null)
   const inView = useInView(ref, { once: true, margin: '-5%' })
 
-  const line3 = t('h1Line3')
-  const highlightWord = t('h1Line3HighlightWord')
-  const line3Parts = line3.split(highlightWord)
-  const line3Pre = line3Parts[0] ?? ''
-  const line3Post = line3Parts[1] ?? ''
-
-  const rows = [
-    { number: '01', href: '#saas', label: t('rowSaas'), meta: t('rowSaasMeta') },
-    { number: '02', href: '#web3', label: t('rowWeb3'), meta: t('rowWeb3Meta') },
-    { number: '03', href: '#mvp', label: t('rowMvp'), meta: t('rowMvpMeta') },
+  const columns = [
+    {
+      labelKey: 'web3Label' as const,
+      rows: [
+        {
+          index: '01',
+          href: '#smart-contracts',
+          rowKey: 'row01' as const,
+          metaKey: 'row01Meta' as const,
+        },
+        { index: '02', href: '#dapp', rowKey: 'row02' as const, metaKey: 'row02Meta' as const },
+      ],
+      colDelay: 0.4,
+    },
+    {
+      labelKey: 'saasLabel' as const,
+      rows: [
+        {
+          index: '03',
+          href: '#saas-product',
+          rowKey: 'row03' as const,
+          metaKey: 'row03Meta' as const,
+        },
+        { index: '04', href: '#mvp', rowKey: 'row04' as const, metaKey: 'row04Meta' as const },
+      ],
+      colDelay: 0.5,
+    },
+    {
+      labelKey: 'itLabel' as const,
+      rows: [
+        { index: '05', href: '#uiux', rowKey: 'row05' as const, metaKey: 'row05Meta' as const },
+        { index: '06', href: '#mobile', rowKey: 'row06' as const, metaKey: 'row06Meta' as const },
+      ],
+      colDelay: 0.6,
+    },
   ]
 
   return (
     <header
       ref={ref}
-      className="relative flex min-h-[90vh] flex-col justify-center overflow-hidden pb-16 pt-24"
+      className="relative flex min-h-[85vh] flex-col justify-center overflow-hidden pb-16 pt-24"
     >
       <Container>
         {/* Eyebrow */}
@@ -109,71 +126,58 @@ export function ServicesHero() {
           >
             {t('h1Line2')}
           </motion.span>
-          <motion.span
-            className="flex flex-wrap items-baseline gap-x-4"
-            initial={reducedMotion ? false : { opacity: 0, y: 32 }}
-            animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}
-            transition={
-              reducedMotion
-                ? { duration: 0 }
-                : { duration: durations.base, delay: 0.3, ease: easings.outExpo }
-            }
-          >
-            {line3Pre}
-            <Underline>{highlightWord}</Underline>
-            {line3Post}
-            <ArrowUpRight
-              className="ms-2 inline-block self-center opacity-40"
-              size={48}
-              aria-hidden="true"
-            />
-          </motion.span>
         </h1>
-
-        {/* Top divider */}
-        <div className="relative mt-12 md:mt-16">
-          <motion.div
-            className="origin-start h-px w-full bg-border"
-            initial={reducedMotion ? false : { scaleX: 0 }}
-            animate={inView ? { scaleX: 1 } : { scaleX: 0 }}
-            transition={
-              reducedMotion ? { duration: 0 } : { duration: 0.6, delay: 0.4, ease: 'easeOut' }
-            }
-          />
-        </div>
-
-        {/* Index rows */}
-        <nav aria-label="Services index">
-          <div className="border-t-0">
-            {rows.map((row, i) => (
-              <IndexRow
-                key={row.href}
-                {...row}
-                reducedMotion={reducedMotion}
-                delay={0.5 + i * 0.1}
-              />
-            ))}
-          </div>
-        </nav>
-
-        {/* Bottom divider */}
-        <motion.div
-          className="origin-start h-px w-full bg-border"
-          initial={reducedMotion ? false : { opacity: 0 }}
-          animate={inView ? { opacity: 1 } : { opacity: 0 }}
-          transition={reducedMotion ? { duration: 0 } : { duration: 0.4, delay: 0.9 }}
-        />
 
         {/* Subline */}
         <motion.p
-          className="mt-12 text-lg text-fg-muted md:text-xl"
+          className="mt-6 text-lg text-fg-muted md:text-xl"
           initial={reducedMotion ? false : 'hidden'}
           animate={inView ? 'visible' : 'hidden'}
           variants={reducedMotion ? {} : fadeUp}
-          transition={{ ...defaultTransition, delay: 0.9 }}
+          transition={{ ...defaultTransition, delay: 0.3 }}
         >
           {t('subline')}
         </motion.p>
+
+        {/* Divider */}
+        <motion.div
+          className="origin-start my-12 h-px w-full bg-border"
+          initial={reducedMotion ? false : { scaleX: 0 }}
+          animate={inView ? { scaleX: 1 } : { scaleX: 0 }}
+          transition={
+            reducedMotion ? { duration: 0 } : { duration: 0.6, delay: 0.35, ease: 'easeOut' }
+          }
+        />
+
+        {/* 3-column service index */}
+        <nav aria-label="Services index">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-12">
+            {columns.map((col) => (
+              <motion.div
+                key={col.labelKey}
+                initial={reducedMotion ? false : 'hidden'}
+                animate={inView ? 'visible' : 'hidden'}
+                variants={reducedMotion ? {} : fadeIn}
+                transition={{ ...defaultTransition, delay: col.colDelay }}
+              >
+                <p className="mb-4 font-mono text-xs uppercase tracking-widest text-accent">
+                  {t(col.labelKey)}
+                </p>
+                {col.rows.map((row, i) => (
+                  <ServiceRow
+                    key={row.rowKey}
+                    index={row.index}
+                    href={row.href}
+                    label={t(row.rowKey)}
+                    meta={t(row.metaKey)}
+                    reducedMotion={reducedMotion}
+                    delay={col.colDelay + 0.05 + i * 0.06}
+                  />
+                ))}
+              </motion.div>
+            ))}
+          </div>
+        </nav>
       </Container>
 
       {/* Decorative gradient */}

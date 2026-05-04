@@ -37,7 +37,7 @@ function TimelineNode({ week, title, sub, inView, reducedMotion }: TimelineNodeP
   )
 }
 
-export function MVPSection() {
+export function MvpLaunchSection() {
   const t = useTranslations('services')
   const tl = useTranslations('services.labels')
   const tm = useTranslations('services.mvp')
@@ -54,7 +54,7 @@ export function MVPSection() {
   }))
 
   return (
-    <ServiceSectionShell id="mvp" index="03" total="03" tag={t('mvp.title')}>
+    <ServiceSectionShell id="mvp" index="04" total="06" tag={t('mvp.title')}>
       <div ref={ref} className="space-y-20">
         {/* Problem */}
         <motion.div
