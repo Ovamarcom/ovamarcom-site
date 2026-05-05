@@ -30,7 +30,7 @@ export function WhyOvamarcom() {
         {reasons.map((reason, i) => (
           <motion.div
             key={i}
-            className="space-y-3 rounded-xl border border-border/50 bg-bg-elevated/30 p-6"
+            className="card-hover space-y-3 rounded-xl border border-border/50 bg-bg-elevated/30 p-6"
             initial={reducedMotion ? false : 'hidden'}
             animate={inView ? 'visible' : 'hidden'}
             variants={reducedMotion ? {} : fadeUp}

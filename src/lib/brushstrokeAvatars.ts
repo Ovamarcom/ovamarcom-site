@@ -1,8 +1,88 @@
-export const BRUSHSTROKE_PATHS: Record<string, string> = {
-  'Mr. Ghali': 'M 10 80 C 30 20, 80 10, 140 50 C 190 85, 220 120, 260 90 C 300 60, 330 30, 380 55',
-  Abdenour: 'M 10 70 C 50 30, 100 15, 160 60 C 210 95, 240 110, 290 75 C 330 45, 360 25, 380 60',
-  Sayed: 'M 10 90 C 40 40, 90 20, 150 65 C 200 100, 230 115, 280 80 C 320 50, 355 30, 380 65',
-  'Med Amine Brighal':
-    'M 10 75 C 35 25, 85 12, 145 55 C 195 88, 225 108, 275 72 C 318 42, 352 22, 380 58',
-  Rama: 'M 10 85 C 45 35, 95 18, 155 62 C 205 96, 235 112, 285 78 C 325 48, 358 28, 380 62',
+/**
+ * Unique brushstroke SVG path data for each team member.
+ * viewBox="0 0 160 100" — fills ~70% of the card's visual area.
+ *
+ * Distinct personalities:
+ *  Mr. Ghali      — Bold, single dominating sweep. CEO confidence.
+ *  Abdenour       — Two close parallel strokes. Organised, methodical VP.
+ *  Sayed          — Angular precision strokes. CTO technical exactness.
+ *  Med Amine      — Fast diagonal, energetic. Engineering momentum.
+ *  Rama           — Flowing calligraphic wave. Content grace.
+ */
+
+export interface BrushstrokeDef {
+  paths: Array<{
+    d: string
+    strokeWidth: number
+    opacity: number
+  }>
 }
+
+export const BRUSHSTROKE_DEFS: Record<string, BrushstrokeDef> = {
+  'Mr. Ghali': {
+    paths: [
+      {
+        d: 'M 8 62 C 40 20, 90 10, 152 48',
+        strokeWidth: 14,
+        opacity: 1,
+      },
+    ],
+  },
+
+  Abdenour: {
+    paths: [
+      {
+        d: 'M 8 45 C 50 30, 110 28, 152 40',
+        strokeWidth: 6,
+        opacity: 0.9,
+      },
+      {
+        d: 'M 14 62 C 55 52, 112 50, 150 58',
+        strokeWidth: 5,
+        opacity: 0.65,
+      },
+    ],
+  },
+
+  Sayed: {
+    paths: [
+      {
+        d: 'M 8 72 L 55 28 L 95 60 L 152 18',
+        strokeWidth: 7,
+        opacity: 1,
+      },
+      {
+        d: 'M 60 28 L 60 72',
+        strokeWidth: 4,
+        opacity: 0.4,
+      },
+    ],
+  },
+
+  'Med Amine Brighal': {
+    paths: [
+      {
+        d: 'M 6 70 C 30 55, 58 20, 90 35 C 115 48, 128 68, 154 30',
+        strokeWidth: 8,
+        opacity: 1,
+      },
+    ],
+  },
+
+  Rama: {
+    paths: [
+      {
+        d: 'M 6 55 C 28 30, 52 80, 80 45 C 108 18, 132 72, 154 42',
+        strokeWidth: 6,
+        opacity: 1,
+      },
+      {
+        d: 'M 6 68 C 30 58, 60 72, 90 60',
+        strokeWidth: 3,
+        opacity: 0.35,
+      },
+    ],
+  },
+}
+
+export const FALLBACK_BRUSHSTROKE = BRUSHSTROKE_DEFS['Rama']
