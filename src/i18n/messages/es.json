@@ -70,20 +70,20 @@
       "heading": "Seis semanas del kickoff al producto en producción.",
       "steps": {
         "discovery": {
-          "title": "Descubrimiento",
-          "body": "Sesión de estrategia, alcance definido, métricas de éxito establecidas."
+          "title": "Bloqueo estratégico",
+          "body": "Alineamos el alcance, las métricas de éxito — y lo que NO construiremos. Una llamada, un documento, listo."
         },
         "architecture": {
-          "title": "Arquitectura",
-          "body": "Diseño de sistema, decisiones de stack técnico, mapeo de riesgos."
+          "title": "Diseño de sistema",
+          "body": "Decisiones técnicas, esquema, límites de borde y objetivos de rendimiento. Escrito antes de una línea de código."
         },
         "build": {
-          "title": "Construcción",
-          "body": "Sprints de dos semanas, demos semanales, tú decides el rumbo."
+          "title": "Ciclos de sprint",
+          "body": "Sprints de dos semanas. Demos cada semana. Ves el producto funcionando cada viernes."
         },
         "launch": {
-          "title": "Lanzamiento",
-          "body": "Lanzamiento, monitoreo, entrega — o continuamos iterando contigo."
+          "title": "Deploy en producción",
+          "body": "Lanzamos, observamos, entregamos. O continuamos en el siguiente ciclo — tú decides."
         }
       }
     },
@@ -170,7 +170,13 @@
       "closingSub": "Llamada estratégica de 30 minutos. Sin teatro de ventas.",
       "categoryWeb3Tagline": "Dos servicios. Una disciplina.",
       "categorySaasTagline": "Dos servicios. Una plataforma.",
-      "categoryItTagline": "Dos servicios. Un oficio."
+      "categoryItTagline": "Dos servicios. Un oficio.",
+      "ctaSmartContracts": "¿Necesitas un contrato en el que confiarías en mainnet?",
+      "ctaDapp": "¿Construyendo una dApp donde Web3 desaparece en la UX?",
+      "ctaSaas": "¿Arquitectura para 100K usuarios desde el primer día?",
+      "ctaMvp": "Seis semanas. Usuarios reales. Alcance fijo.",
+      "ctaUiux": "¿Necesitas un producto que se sienta considerado?",
+      "ctaMobile": "¿Las dos tiendas para el próximo trimestre?"
     },
     "saas": {
       "title": "Desarrollo SaaS",

@@ -70,20 +70,20 @@
       "heading": "Six weeks from kickoff to shipped product.",
       "steps": {
         "discovery": {
-          "title": "Discovery",
-          "body": "Strategy session, scope lock, success metrics defined."
+          "title": "Strategy lock",
+          "body": "We align on scope, success metrics — and what we will not build. One call, one doc, done."
         },
         "architecture": {
-          "title": "Architecture",
-          "body": "System design, tech stack decisions, risk mapping."
+          "title": "System design",
+          "body": "Tech decisions, schema, edge boundaries, and performance targets. Written before a line of code."
         },
         "build": {
-          "title": "Build",
-          "body": "Two-week sprints, weekly demos, you steer."
+          "title": "Sprint cycles",
+          "body": "Two-week sprints. Weekly demos. You see the product running every Friday."
         },
         "launch": {
-          "title": "Launch",
-          "body": "Ship, monitor, hand off — or stay for iteration."
+          "title": "Production deploy",
+          "body": "Ship, observe, hand off. Or stay for the next cycle — your call."
         }
       }
     },
@@ -170,7 +170,13 @@
       "closingSub": "30-minute strategy call. No sales theater.",
       "categoryWeb3Tagline": "Two services. One discipline.",
       "categorySaasTagline": "Two services. One platform.",
-      "categoryItTagline": "Two services. One craft."
+      "categoryItTagline": "Two services. One craft.",
+      "ctaSmartContracts": "Need a contract you'd trust on mainnet?",
+      "ctaDapp": "Building a dApp where Web3 disappears into UX?",
+      "ctaSaas": "Architect for 100K users from day one?",
+      "ctaMvp": "Six weeks. Real users. Fixed scope.",
+      "ctaUiux": "Need a product that feels considered?",
+      "ctaMobile": "Both stores by next quarter?"
     },
     "saas": {
       "title": "SaaS Development",
