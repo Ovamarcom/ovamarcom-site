@@ -184,7 +184,7 @@ export function UiuxSection() {
             href="/contact?service=uiux"
             className="group inline-flex items-center gap-2 font-medium text-accent hover:text-accent-hover"
           >
-            {tl('talkToUs')}
+            {tl('ctaUiux')}
             <ArrowRight
               size={16}
               className="transition-transform group-hover:translate-x-1"

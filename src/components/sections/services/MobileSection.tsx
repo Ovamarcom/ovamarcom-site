@@ -192,7 +192,7 @@ export function MobileSection() {
             href="/contact?service=mobile"
             className="group inline-flex items-center gap-2 font-medium text-accent hover:text-accent-hover"
           >
-            {tl('talkToUs')}
+            {tl('ctaMobile')}
             <ArrowRight
               size={16}
               className="transition-transform group-hover:translate-x-1"

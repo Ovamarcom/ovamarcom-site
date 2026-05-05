@@ -185,7 +185,7 @@ export function MvpLaunchSection() {
             href="/contact?service=mvp"
             className="group inline-flex items-center gap-2 font-medium text-accent hover:text-accent-hover"
           >
-            {tl('getMvp')}
+            {tl('ctaMvp')}
             <ArrowRight
               size={16}
               className="transition-transform group-hover:translate-x-1"

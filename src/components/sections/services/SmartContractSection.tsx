@@ -160,7 +160,7 @@ export function SmartContractSection() {
             href="/contact?service=smart-contracts"
             className="group inline-flex items-center gap-2 font-medium text-accent hover:text-accent-hover"
           >
-            {tl('talkToUs')}
+            {tl('ctaSmartContracts')}
             <ArrowRight
               size={16}
               className="transition-transform group-hover:translate-x-1"

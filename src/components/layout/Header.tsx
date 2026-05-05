@@ -1,7 +1,8 @@
-'use client' // uses scroll state + mobile nav state
+'use client'
 
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
+import { usePathname } from 'next/navigation'
 import { Link } from '@/i18n/navigation'
 import { Wordmark } from '@/components/brand/Wordmark'
 import { LanguageSwitcher } from './LanguageSwitcher'
@@ -15,6 +16,7 @@ export function Header() {
   const t = useTranslations('nav')
   const tc = useTranslations('common')
   const scrolled = useScrolled()
+  const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
 
   const navLinks = [
@@ -23,6 +25,13 @@ export function Header() {
     { href: '/about' as const, label: t('about') },
     { href: '/contact' as const, label: t('contact') },
   ]
+
+  function isActive(href: string) {
+    // Strip locale prefix (/es, /ar) then compare
+    const stripped = pathname.replace(/^\/(es|ar)/, '') || '/'
+    if (href === '/') return stripped === '/'
+    return stripped.startsWith(href)
+  }
 
   return (
     <>
@@ -43,15 +52,30 @@ export function Header() {
             </Link>
 
             <nav aria-label={t('home')} className="hidden items-center gap-8 md:flex">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="text-sm font-medium text-fg-muted transition-colors duration-fast hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                >
-                  {link.label}
-                </Link>
-              ))}
+              {navLinks.map((link) => {
+                const active = isActive(link.href)
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    aria-current={active ? 'page' : undefined}
+                    className={cn(
+                      'relative text-sm font-medium transition-colors duration-fast',
+                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+                      active ? 'text-foreground' : 'text-fg-muted hover:text-foreground',
+                    )}
+                  >
+                    {link.label}
+                    {/* Vermilion active underline */}
+                    {active && (
+                      <span
+                        className="absolute inset-x-0 -bottom-1 h-px bg-accent"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </Link>
+                )
+              })}
             </nav>
 
             <div className="flex items-center gap-4">

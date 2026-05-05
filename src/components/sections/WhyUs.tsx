@@ -48,7 +48,7 @@ export function WhyUs() {
             {PILLARS.map(({ key, Icon }) => (
               <motion.li
                 key={key}
-                className="flex gap-5 rounded-2xl border border-border bg-bg-elevated p-6"
+                className="card-hover flex gap-5 rounded-2xl border border-border bg-bg-elevated p-6"
                 variants={reducedMotion ? {} : fadeUp}
                 transition={defaultTransition}
               >
