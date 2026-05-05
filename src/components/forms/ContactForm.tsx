@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { motion } from 'framer-motion'
 import { contactSchema, type ContactInput } from './contactSchema'
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
@@ -49,16 +50,64 @@ export function ContactForm() {
 
   if (status === 'success') {
     return (
-      <div className="rounded-xl border border-border bg-bg-elevated p-8 text-center">
-        <p className="text-lg font-semibold text-foreground">Message sent</p>
-        <p className="mt-2 text-sm text-fg-muted">We&apos;ll get back to you within 24 hours.</p>
-        <button
-          onClick={() => setStatus('idle')}
-          className="mt-6 text-sm text-accent hover:underline"
+      <motion.div
+        className="flex flex-col items-center rounded-xl border border-accent/20 bg-bg-elevated p-12 text-center"
+        initial={{ opacity: 0, scale: 0.97 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+      >
+        {/* Animated checkmark */}
+        <svg viewBox="0 0 48 48" fill="none" className="mb-6 h-12 w-12" aria-hidden="true">
+          {/* Circle */}
+          <motion.circle
+            cx="24"
+            cy="24"
+            r="22"
+            stroke="#D74628"
+            strokeWidth="2"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 1 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          />
+          {/* Check */}
+          <motion.path
+            d="M 14 24 L 21 31 L 34 17"
+            stroke="#D74628"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 1 }}
+            transition={{ duration: 0.4, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          />
+        </svg>
+
+        <motion.p
+          className="text-xl font-semibold text-foreground"
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.6 }}
         >
-          Send another
-        </button>
-      </div>
+          Message sent.
+        </motion.p>
+        <motion.p
+          className="mt-2 text-sm text-fg-muted"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.4, delay: 0.75 }}
+        >
+          We&apos;ll reply within one business day.
+        </motion.p>
+        <motion.button
+          onClick={() => setStatus('idle')}
+          className="mt-8 font-mono text-xs uppercase tracking-widest text-fg-subtle transition-colors hover:text-accent"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.4, delay: 0.9 }}
+        >
+          Send another →
+        </motion.button>
+      </motion.div>
     )
   }
 
@@ -194,9 +243,36 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === 'loading'}
-        className="inline-flex h-11 items-center justify-center rounded-lg bg-accent px-6 font-medium text-accent-fg transition-colors duration-fast hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50"
+        className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-accent px-6 font-medium text-accent-fg transition-colors duration-fast hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {status === 'loading' ? 'Sending…' : 'Send message'}
+        {status === 'loading' ? (
+          <>
+            <svg
+              className="h-4 w-4 animate-spin"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeOpacity="0.25"
+              />
+              <path
+                d="M 12 2 A 10 10 0 0 1 22 12"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+            </svg>
+            Sending…
+          </>
+        ) : (
+          'Send message'
+        )}
       </button>
     </form>
   )
