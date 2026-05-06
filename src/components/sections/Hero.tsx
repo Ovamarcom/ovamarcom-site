@@ -28,15 +28,49 @@ export function Hero() {
       id="hero"
       className="relative flex min-h-[92vh] flex-col items-center justify-center overflow-hidden pt-20"
     >
-      {/* ── Brand mark: signs the page ── */}
-      {/* It draws itself while the headline is reading. Not a background effect.
-          The mark IS the animation: it writes a single continuous stroke, then rests.
-          Opacity kept low so text reads cleanly over it. */}
+      {/* Radial warmth — brand color bleeds subtly from center */}
       <div
-        className="pointer-events-none absolute inset-0 flex items-center justify-center"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 60% 50% at 50% 50%, rgba(215,70,40,0.04) 0%, transparent 100%)',
+        }}
+        aria-hidden="true"
+      />
+
+      {/* ── Brand mark: signs the page ── */}
+      {/* The wrapper handles slow breathing opacity (CSS animation).
+          The SVG itself does a single settle pulse after the dot appears.
+          Opacity lives on the wrapper — CSS variable so mobile can tune it. */}
+      <div
+        className="hero-mark-wrapper pointer-events-none absolute inset-0 flex items-center justify-center"
         aria-hidden="true"
       >
-        <svg viewBox="0 0 180 120" fill="none" className="hero-mark" role="presentation">
+        <motion.svg
+          viewBox="0 0 180 120"
+          fill="none"
+          className="hero-mark"
+          role="presentation"
+          initial={{ scale: 1 }}
+          animate={rm ? {} : { scale: [1, 1.02, 1] }}
+          transition={
+            rm
+              ? { duration: 0 }
+              : {
+                  delay: 1.35,
+                  duration: 0.5,
+                  ease: [0.34, 1.56, 0.64, 1],
+                  times: [0, 0.6, 1],
+                }
+          }
+        >
+          <defs>
+            <filter id="hero-glow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+            </filter>
+          </defs>
+
+          {/* Glow layer — blurred duplicate, drawn in sync with main stroke */}
           <motion.path
             d={MARK_PATH}
             stroke="rgb(215 70 40)"
@@ -44,7 +78,24 @@ export function Hero() {
             strokeLinecap="round"
             strokeLinejoin="round"
             vectorEffect="non-scaling-stroke"
-            style={{ strokeWidth: 'var(--hero-mark-stroke, 8px)' }}
+            style={{ strokeWidth: 'var(--hero-mark-stroke, 10px)', opacity: 0.3 }}
+            filter="url(#hero-glow)"
+            initial={rm ? { pathLength: 1 } : { pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={
+              rm ? { duration: 0 } : { pathLength: { duration: 1.2, ease: [0.16, 1, 0.3, 1] } }
+            }
+          />
+
+          {/* Main stroke — easeOutExpo for calligraphic draw feel */}
+          <motion.path
+            d={MARK_PATH}
+            stroke="rgb(215 70 40)"
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+            style={{ strokeWidth: 'var(--hero-mark-stroke, 10px)' }}
             initial={rm ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }}
             animate={{ pathLength: 1, opacity: 1 }}
             transition={
@@ -53,12 +104,13 @@ export function Hero() {
                 : {
                     pathLength: {
                       duration: 1.2,
-                      ease: [0.4, 0, 0.2, 1],
+                      ease: [0.16, 1, 0.3, 1],
                     },
                     opacity: { duration: 0.05 },
                   }
             }
           />
+
           {/* Accent dot — appears last, like the period of a signature */}
           <motion.circle
             cx="137"
@@ -78,7 +130,7 @@ export function Hero() {
             }
             style={{ transformOrigin: '137px 76px' }}
           />
-        </svg>
+        </motion.svg>
       </div>
 
       {/* ── Content ── */}

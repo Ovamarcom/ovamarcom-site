@@ -18,7 +18,7 @@ function FlowArc({ inView, reducedMotion }: { inView: boolean; reducedMotion: bo
   ]
 
   return (
-    <div className="rounded-xl border border-border bg-bg-elevated/40 p-8">
+    <div className="rounded-xl border border-border bg-bg-elevated/40 p-4 sm:p-8">
       <div className="flex items-center justify-center gap-0">
         {steps.map((step, i) => (
           <div key={step.key} className="flex items-center">
@@ -33,7 +33,7 @@ function FlowArc({ inView, reducedMotion }: { inView: boolean; reducedMotion: bo
               }
             >
               <div
-                className={`flex h-16 w-16 items-center justify-center rounded-full border font-mono text-xs font-semibold tracking-widest ${
+                className={`flex h-10 w-10 items-center justify-center rounded-full border font-mono text-xs font-semibold tracking-widest sm:h-16 sm:w-16 ${
                   step.accent
                     ? 'border-accent bg-accent/10 text-accent'
                     : 'border-border bg-bg-elevated text-fg-muted'
@@ -44,7 +44,7 @@ function FlowArc({ inView, reducedMotion }: { inView: boolean; reducedMotion: bo
             </motion.div>
             {i < steps.length - 1 && (
               <motion.div
-                className="mx-3 h-px w-12 bg-gradient-to-r from-border to-accent/40"
+                className="mx-1 h-px w-6 bg-gradient-to-r from-border to-accent/40 sm:mx-3 sm:w-12"
                 initial={reducedMotion ? false : { scaleX: 0, originX: 0 }}
                 animate={inView || reducedMotion ? { scaleX: 1 } : { scaleX: 0 }}
                 transition={

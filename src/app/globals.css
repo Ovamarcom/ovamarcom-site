@@ -7,11 +7,14 @@
   --vermilion-rgb: 215, 70, 40;
 
   /* Hero — brand mark signature */
-  --hero-mark-opacity: 0.08; /* mark visibility — raise if too subtle */
-  --hero-mark-stroke: 8px; /* rendered stroke width (non-scaling) */
+  --hero-mark-opacity: 0.14; /* intentional presence — not a watermark */
+  --hero-mark-stroke: 10px; /* rendered stroke width (non-scaling) */
   --hero-mark-dot-size: 7px; /* accent dot radius */
   --hero-mark-draw-duration: 1.2s; /* path draw time */
   --hero-mark-dot-delay: 1.1s; /* when dot appears */
+  --hero-mark-glow-blur: 4px; /* blur radius of the glow duplicate layer */
+  --hero-mark-glow-opacity: 0.3; /* opacity of the glow layer */
+  --hero-mark-breathe-duration: 4s; /* slow breathing cycle post-draw */
 
   /* Hero — headline cascade */
   --hero-headline-delay: 0.25s;
@@ -33,8 +36,8 @@
 
 @media (max-width: 640px) {
   :root {
-    --hero-mark-opacity: 0.06; /* dimmer on mobile for readability */
-    --hero-mark-stroke: 6px;
+    --hero-mark-opacity: 0.09; /* intentional on mobile — dimmer but still reads */
+    --hero-mark-stroke: 7px;
   }
 }
 
@@ -235,12 +238,30 @@
 }
 
 /* ── Hero brand mark ── */
+/* Opacity lives on .hero-mark-wrapper so CSS vars control it per breakpoint */
+.hero-mark-wrapper {
+  opacity: var(--hero-mark-opacity);
+  animation: hero-breathe var(--hero-mark-breathe-duration, 4s) ease-in-out infinite;
+  animation-delay: 1.5s;
+  animation-fill-mode: backwards;
+  will-change: opacity;
+}
+
+@keyframes hero-breathe {
+  0%,
+  100% {
+    opacity: var(--hero-mark-opacity);
+  }
+  50% {
+    opacity: calc(var(--hero-mark-opacity) * 1.3);
+  }
+}
+
 .hero-mark {
   width: 60vw;
   max-width: 720px;
   min-width: 280px;
-  opacity: var(--hero-mark-opacity);
-  will-change: opacity;
+  will-change: transform;
 }
 
 /* ── Custom cursor ── */

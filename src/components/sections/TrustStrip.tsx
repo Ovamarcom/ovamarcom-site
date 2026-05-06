@@ -37,7 +37,7 @@ export function TrustStrip() {
       </Container>
 
       <div
-        className="relative w-full"
+        className="relative w-full overflow-hidden"
         style={{
           maskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)',
           WebkitMaskImage:

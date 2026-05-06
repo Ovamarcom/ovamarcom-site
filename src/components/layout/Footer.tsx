@@ -17,7 +17,7 @@ export function Footer() {
   return (
     <footer className="border-t border-border bg-background">
       <Container>
-        <div className="grid gap-12 py-16 md:grid-cols-4">
+        <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand column */}
           <div className="flex flex-col gap-4">
             <Logo size="sm" />
