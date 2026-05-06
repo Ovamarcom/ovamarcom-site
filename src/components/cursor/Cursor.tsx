@@ -1,16 +1,16 @@
-'use client' // needs browser APIs: mouse events, matchMedia
+'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import { useMediaQuery } from '@/hooks/useMediaQuery'
+import { useEffect, useRef } from 'react'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { useMediaQuery } from '@/hooks/useMediaQuery'
 
 export function Cursor() {
-  const cursorRef = useRef<HTMLDivElement>(null)
+  const dotRef = useRef<HTMLDivElement>(null)
   const posRef = useRef({ x: -100, y: -100 })
+  const targetRef = useRef({ x: -100, y: -100 })
   const rafRef = useRef<number | null>(null)
-  const [hovered, setHovered] = useState(false)
-  const isTouch = useMediaQuery('(pointer: coarse)')
   const reducedMotion = useReducedMotion()
+  const isTouch = useMediaQuery('(pointer: coarse)')
 
   const active = !isTouch && !reducedMotion
 
@@ -18,53 +18,51 @@ export function Cursor() {
     if (!active) return
 
     const onMove = (e: MouseEvent) => {
-      posRef.current = { x: e.clientX, y: e.clientY }
+      targetRef.current = { x: e.clientX, y: e.clientY }
     }
 
-    const onHoverIn = (e: MouseEvent) => {
+    const onOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement
-      if (target.closest('a, button, [data-cursor="hover"]')) {
-        setHovered(true)
+      if (target.closest('a, button, [role="button"], [data-cursor="hover"]')) {
+        dotRef.current?.classList.add('cursor-hovering')
       }
     }
 
-    const onHoverOut = () => setHovered(false)
+    const onOut = () => {
+      dotRef.current?.classList.remove('cursor-hovering')
+    }
 
-    window.addEventListener('mousemove', onMove)
-    document.addEventListener('mouseover', onHoverIn)
-    document.addEventListener('mouseout', onHoverOut)
+    window.addEventListener('mousemove', onMove, { passive: true })
+    document.addEventListener('mouseover', onOver, { passive: true })
+    document.addEventListener('mouseout', onOut, { passive: true })
 
+    const LERP = 0.18
     const tick = () => {
-      if (cursorRef.current) {
-        cursorRef.current.style.transform = `translate(${posRef.current.x}px, ${posRef.current.y}px)`
+      const dx = targetRef.current.x - posRef.current.x
+      const dy = targetRef.current.y - posRef.current.y
+      posRef.current.x += dx * LERP
+      posRef.current.y += dy * LERP
+
+      if (dotRef.current) {
+        const x = posRef.current.x
+        const y = posRef.current.y
+        dotRef.current.style.transform = `translate(calc(${x}px - 50%), calc(${y}px - 50%))`
       }
+
       rafRef.current = requestAnimationFrame(tick)
     }
+
     rafRef.current = requestAnimationFrame(tick)
 
     return () => {
       window.removeEventListener('mousemove', onMove)
-      document.removeEventListener('mouseover', onHoverIn)
-      document.removeEventListener('mouseout', onHoverOut)
+      document.removeEventListener('mouseover', onOver)
+      document.removeEventListener('mouseout', onOut)
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current)
     }
   }, [active])
 
   if (!active) return null
 
-  return (
-    <>
-      <style>{`body { cursor: none; }`}</style>
-      <div
-        ref={cursorRef}
-        aria-hidden="true"
-        className="pointer-events-none fixed start-0 top-0 z-[9999] -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground/60 transition-[width,height] duration-fast will-change-transform"
-        style={{
-          width: hovered ? 32 : 8,
-          height: hovered ? 32 : 8,
-          transitionTimingFunction: 'var(--ease-out-expo)',
-        }}
-      />
-    </>
-  )
+  return <div ref={dotRef} className="cursor-dot" aria-hidden="true" />
 }

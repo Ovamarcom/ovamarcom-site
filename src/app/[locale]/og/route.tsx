@@ -30,23 +30,15 @@ export async function GET(req: NextRequest) {
           marginBottom: 'auto',
         }}
       >
-        <svg width="48" height="48" viewBox="0 0 32 32" fill="none">
-          <circle cx="11" cy="16" r="8.5" stroke="white" strokeWidth="2" />
+        <svg width="90" height="60" viewBox="0 0 180 120" fill="none">
           <path
-            d="M 19 24 L 23.5 9 L 28 24"
+            d="M 5 76 C 0 112, 48 118, 88 112 C 128 106, 144 38, 148 4 L 178 76"
             stroke="#D74628"
-            strokeWidth="2.5"
+            strokeWidth="11"
             strokeLinecap="round"
-            fill="none"
+            strokeLinejoin="round"
           />
-          <path
-            d="M 20.5 18.5 L 26.5 18.5"
-            stroke="#D74628"
-            strokeWidth="2"
-            strokeLinecap="round"
-            fill="none"
-          />
-          <circle cx="23.5" cy="26.5" r="1.5" fill="#D74628" />
+          <circle cx="137" cy="76" r="7" fill="#D74628" />
         </svg>
         <span style={{ color: '#FAFAFA', fontSize: 20, fontWeight: 600, marginLeft: 12 }}>
           ovamarcom

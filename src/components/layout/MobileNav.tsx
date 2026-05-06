@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
-import { Wordmark } from '@/components/brand/Wordmark'
+import { Logo } from '@/components/brand/Logo'
 import { X } from 'lucide-react'
 import { fadeIn, durations, easings } from '@/lib/motion'
 
@@ -61,7 +61,7 @@ export function MobileNav({ open, onClose, links }: MobileNavProps) {
             transition={{ duration: durations.base, ease: easings.outExpo }}
           >
             <div className="flex items-center justify-between border-b border-border p-4">
-              <Wordmark size="sm" />
+              <Logo size="sm" />
               <button
                 onClick={onClose}
                 aria-label={t('closeMenu')}

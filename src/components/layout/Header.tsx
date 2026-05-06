@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { usePathname } from 'next/navigation'
 import { Link } from '@/i18n/navigation'
-import { Wordmark } from '@/components/brand/Wordmark'
+import { Logo } from '@/components/brand/Logo'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { MobileNav } from './MobileNav'
 import { Container } from './Container'
@@ -48,7 +48,7 @@ export function Header() {
               aria-label="Ovamarcom home"
               className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              <Wordmark />
+              <Logo size="sm" priority />
             </Link>
 
             <nav aria-label={t('home')} className="hidden items-center gap-8 md:flex">

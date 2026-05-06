@@ -30,7 +30,10 @@ function StatItem({ value, suffix, label, active, reducedMotion }: StatItemProps
         {reducedMotion ? value : count}
         <span className="text-5xl text-accent md:text-6xl">{suffix}</span>
       </span>
-      <span className="mt-2 text-sm uppercase tracking-widest text-fg-muted">{label}</span>
+      <span className="mt-2 font-mono text-xs uppercase tracking-widest text-fg-muted">
+        <span className="text-accent opacity-60">$ </span>
+        {label}
+      </span>
     </motion.div>
   )
 }

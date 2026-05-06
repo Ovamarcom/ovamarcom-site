@@ -10,10 +10,12 @@ import { routing } from '@/i18n/routing'
 import { RTL_LOCALES } from '@/lib/constants'
 import { buildMetadata } from '@/lib/seo'
 import { MotionProvider } from '@/components/motion/MotionProvider'
+import { ConsoleEgg } from '@/components/brand/ConsoleEgg'
 import { CommandPalette } from '@/components/command/CommandPalette'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { Cursor } from '@/components/cursor/Cursor'
+import { PageShell } from '@/components/motion/PageShell'
 import '../globals.css'
 
 const inter = Inter({
@@ -47,7 +49,18 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params
-  return buildMetadata({ locale })
+  return {
+    ...buildMetadata({ locale }),
+    icons: {
+      icon: [
+        { url: '/favicon.ico', sizes: '48x48' },
+        { url: '/icon.svg', type: 'image/svg+xml' },
+        { url: '/icon.png', sizes: '512x512', type: 'image/png' },
+      ],
+      apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
+      shortcut: '/favicon.ico',
+    },
+  }
 }
 
 export default async function LocaleLayout({ children, params }: Props) {
@@ -77,6 +90,15 @@ export default async function LocaleLayout({ children, params }: Props) {
       >
         <NextIntlClientProvider messages={messages}>
           <MotionProvider>
+            <ConsoleEgg />
+            <span
+              aria-hidden="true"
+              style={{ display: 'none' }}
+              dangerouslySetInnerHTML={{
+                __html:
+                  '<!-- ovamarcom.tech | Built with care from London | Web3 · SaaS · IT Services | Hiring builders → careers@ovamarcom.tech | Stack: Next.js · TypeScript · Tailwind · Resend -->',
+              }}
+            />
             <a
               href="#main"
               className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-fg focus:outline-none"
@@ -86,7 +108,9 @@ export default async function LocaleLayout({ children, params }: Props) {
             <Cursor />
             <CommandPalette />
             <Header />
-            <main id="main">{children}</main>
+            <main id="main">
+              <PageShell>{children}</PageShell>
+            </main>
             <Footer />
           </MotionProvider>
         </NextIntlClientProvider>
