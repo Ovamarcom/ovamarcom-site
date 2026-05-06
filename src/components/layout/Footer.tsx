@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
-import { SymbolMark } from '@/components/brand/SymbolMark'
+import { Logo } from '@/components/brand/Logo'
 import { Container } from './Container'
 import { BRAND, COMPANY, CONTACT, CHANNELS } from '@/lib/constants'
 import { Send, Mail, ExternalLink } from 'lucide-react'
@@ -20,9 +20,11 @@ export function Footer() {
         <div className="grid gap-12 py-16 md:grid-cols-4">
           {/* Brand column */}
           <div className="flex flex-col gap-4">
-            <SymbolMark size={40} />
+            <Logo size="sm" />
             <p className="text-sm text-fg-muted">{BRAND.tagline}.</p>
-            <p className="text-sm text-fg-muted">{BRAND.subTagline}</p>
+            <p className="font-mono text-xs uppercase tracking-widest text-fg-subtle">
+              {BRAND.subTagline}
+            </p>
           </div>
 
           {/* Pages */}

@@ -13,12 +13,14 @@ type StatItemProps = {
   value: number
   suffix: string
   label: string
+  prefix: string
   active: boolean
   reducedMotion: boolean
 }
 
-function StatItem({ value, suffix, label, active, reducedMotion }: StatItemProps) {
+function StatItem({ value, suffix, label, prefix, active, reducedMotion }: StatItemProps) {
   const count = useCountUp(value, 1500, active && !reducedMotion)
+  const displayed = reducedMotion ? value : count
 
   return (
     <motion.div
@@ -27,12 +29,15 @@ function StatItem({ value, suffix, label, active, reducedMotion }: StatItemProps
       transition={defaultTransition}
     >
       <span className="text-5xl font-semibold tabular-nums text-foreground md:text-6xl">
-        {reducedMotion ? value : count}
+        {displayed}
         <span className="text-5xl text-accent md:text-6xl">{suffix}</span>
       </span>
-      <span className="mt-2 font-mono text-xs uppercase tracking-widest text-fg-muted">
-        <span className="text-accent opacity-60">$ </span>
-        {label}
+      <span className="mt-3 font-mono text-xs text-fg-subtle">
+        <span className="text-accent/50">[</span>
+        <span className="text-accent/70">{prefix}</span>
+        {displayed}
+        <span className="ms-0.5 text-fg-muted">{label}</span>
+        <span className="text-accent/50">]</span>
       </span>
     </motion.div>
   )
@@ -45,9 +50,9 @@ export function Stats() {
   const inView = useInView(ref, { once: true, margin: '-10%' })
 
   const items = [
-    { ...STATS.projects, label: t('projects') },
-    { ...STATS.clients, label: t('clients') },
-    { ...STATS.years, label: t('years') },
+    { ...STATS.projects, label: ` ${t('projects')}`, prefix: '+' },
+    { ...STATS.clients, label: ` ${t('clients')}`, prefix: '@' },
+    { ...STATS.years, label: `+ ${t('years')}`, prefix: 'v' },
   ]
 
   return (
@@ -65,6 +70,7 @@ export function Stats() {
                 value={stat.value}
                 suffix={stat.suffix}
                 label={stat.label}
+                prefix={stat.prefix}
                 active={inView}
                 reducedMotion={reducedMotion}
               />
