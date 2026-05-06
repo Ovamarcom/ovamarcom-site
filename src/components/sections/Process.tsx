@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { fadeUp, stagger, defaultTransition, easings } from '@/lib/motion'
 import { Container } from '@/components/layout/Container'
+import { CodeSnippetDecor } from '@/components/decor/CodeSnippetDecor'
 
 const STEP_KEYS = ['discovery', 'architecture', 'build', 'launch'] as const
 
@@ -18,7 +19,8 @@ export function Process() {
   const inView = useInView(ref, { once: true, margin: '-10%' })
 
   return (
-    <section id="process" ref={ref} className="py-24">
+    <section id="process" ref={ref} className="relative py-24">
+      <CodeSnippetDecor variant="typescript" position="top-left" />
       <Container>
         <motion.div
           className="mb-16 text-center"

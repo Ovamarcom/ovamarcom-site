@@ -1,5 +1,54 @@
 @import '../styles/tokens.css';
 
+/* ── Tunable design tokens ── */
+:root {
+  /* Brand */
+  --vermilion: #d74628;
+  --vermilion-rgb: 215, 70, 40;
+
+  /* Hero — background grid */
+  --hero-grid-opacity: 0.04;
+  --hero-grid-size: 64px;
+
+  /* Hero — ambient code */
+  --hero-code-opacity: 0.1;
+  --hero-code-keyword-opacity: 0.2;
+  --hero-code-font-size: 13px;
+  --hero-code-line-height: 1.7;
+  --hero-code-scroll-duration: 50s;
+
+  /* Hero — logo reveal */
+  --hero-logo-reveal-duration: 500ms;
+  --hero-logo-blur-from: 6px;
+  --hero-logo-scale-from: 0.92;
+
+  /* Cursor */
+  --cursor-dot-size: 8px;
+  --cursor-hover-size: 24px;
+
+  /* Card hover */
+  --card-hover-lift: 4px;
+
+  /* Decor */
+  --decor-opacity: 0.06;
+  --decor-font-size: 11px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --hero-code-opacity: 0.06;
+    --hero-code-font-size: 11px;
+    --hero-code-scroll-duration: 70s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --hero-code-scroll-duration: 0s;
+    --hero-logo-reveal-duration: 0ms;
+  }
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -185,46 +234,41 @@
   border-color: rgba(215, 70, 40, 0.25);
 }
 
-/* ── Custom cursor ── */
-@media (hover: hover) and (pointer: fine) {
-  html {
-    cursor: none;
-  }
-  a,
-  button,
-  [role='button'],
-  [data-cursor='hover'] {
-    cursor: none;
-  }
+/* ── Hero grid background ── */
+.hero-grid-bg {
+  background-image:
+    linear-gradient(rgba(var(--vermilion-rgb), var(--hero-grid-opacity)) 1px, transparent 1px),
+    linear-gradient(
+      90deg,
+      rgba(var(--vermilion-rgb), var(--hero-grid-opacity)) 1px,
+      transparent 1px
+    );
+  background-size: var(--hero-grid-size) var(--hero-grid-size);
+  background-position: -1px -1px;
 }
 
-.cursor-dot {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: var(--cursor-size, 8px);
-  height: var(--cursor-size, 8px);
-  border-radius: 9999px;
-  background: rgb(var(--color-fg));
-  pointer-events: none;
-  z-index: 9999;
+/* ── Ambient code flow ── */
+.ambient-code-track {
+  font-family: var(--font-mono, monospace);
+  font-size: var(--hero-code-font-size);
+  line-height: var(--hero-code-line-height);
+  color: rgba(var(--vermilion-rgb), var(--hero-code-opacity));
+  white-space: pre;
+  padding-left: 2rem;
+  animation: ambient-scroll var(--hero-code-scroll-duration) linear infinite;
   will-change: transform;
-  transition:
-    width 200ms var(--ease-out-expo),
-    height 200ms var(--ease-out-expo),
-    background 200ms ease,
-    border 200ms ease;
 }
 
-.cursor-dot.cursor-hovering {
-  width: var(--cursor-hover-size, 24px);
-  height: var(--cursor-hover-size, 24px);
-  background: transparent;
-  border: 1.5px solid rgb(var(--color-accent));
+.ambient-code-line {
+  margin: 0;
 }
 
-/* ── Ambient code flow scroll ── */
-@keyframes code-scroll {
+.ambient-keyword {
+  color: rgba(var(--vermilion-rgb), var(--hero-code-keyword-opacity));
+  font-weight: 500;
+}
+
+@keyframes ambient-scroll {
   from {
     transform: translateY(0);
   }
@@ -233,13 +277,51 @@
   }
 }
 
-.code-flow-col {
-  animation: code-scroll var(--code-flow-speed, 28s) linear infinite;
+/* ── Custom cursor ── */
+@media (hover: hover) and (pointer: fine) {
+  html {
+    cursor: none;
+  }
+}
+
+.cursor-dot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: var(--cursor-dot-size);
+  height: var(--cursor-dot-size);
+  margin-left: calc(var(--cursor-dot-size) * -0.5);
+  margin-top: calc(var(--cursor-dot-size) * -0.5);
+  border-radius: 9999px;
+  background: var(--vermilion);
+  pointer-events: none;
+  z-index: 9999;
   will-change: transform;
+  transition:
+    width 200ms var(--ease-out-expo),
+    height 200ms var(--ease-out-expo),
+    margin 200ms var(--ease-out-expo),
+    background 200ms ease,
+    border 200ms ease;
+}
+
+.cursor-dot.cursor-hovering {
+  width: var(--cursor-hover-size);
+  height: var(--cursor-hover-size);
+  margin-left: calc(var(--cursor-hover-size) * -0.5);
+  margin-top: calc(var(--cursor-hover-size) * -0.5);
+  background: transparent;
+  border: 1.5px solid var(--vermilion);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .code-flow-col {
-    animation: none;
+  .cursor-dot {
+    display: none;
+  }
+}
+
+@media not all and (hover: hover) and (pointer: fine) {
+  .cursor-dot {
+    display: none;
   }
 }

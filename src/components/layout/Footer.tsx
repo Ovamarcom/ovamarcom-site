@@ -191,11 +191,25 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-border py-6">
+        <div className="flex flex-col items-center gap-3 border-t border-border py-6">
           <p className="text-center text-sm text-fg-subtle">
             © {year} {COMPANY.name} · Co. No. {COMPANY.number} · {COMPANY.location.split(',')[0]}.{' '}
             {tf('rights')}
           </p>
+          <a
+            href="https://github.com/Ovamarcom"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2 font-mono text-xs text-foreground/40 transition-colors hover:text-foreground/70"
+            title="Custom AI engineering OS"
+          >
+            <span
+              className="inline-block size-1.5 animate-pulse rounded-full"
+              style={{ backgroundColor: 'var(--vermilion)' }}
+              aria-hidden="true"
+            />
+            BUILT WITH OS MANIFEST
+          </a>
         </div>
       </Container>
     </footer>

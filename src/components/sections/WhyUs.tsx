@@ -7,6 +7,7 @@ import { ShieldCheck, Zap, Globe } from 'lucide-react'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { fadeUp, stagger, defaultTransition } from '@/lib/motion'
 import { Container } from '@/components/layout/Container'
+import { CodeSnippetDecor } from '@/components/decor/CodeSnippetDecor'
 
 const PILLARS = [
   { key: 'speed', Icon: Zap },
@@ -21,7 +22,8 @@ export function WhyUs() {
   const inView = useInView(ref, { once: true, margin: '-10%' })
 
   return (
-    <section id="why" ref={ref} className="py-24">
+    <section id="why" ref={ref} className="relative py-24">
+      <CodeSnippetDecor variant="react" position="bottom-left" />
       <Container>
         <div className="grid items-center gap-16 md:grid-cols-2">
           {/* Left — heading block */}

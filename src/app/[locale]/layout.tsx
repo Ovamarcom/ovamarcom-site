@@ -10,12 +10,11 @@ import { routing } from '@/i18n/routing'
 import { RTL_LOCALES } from '@/lib/constants'
 import { buildMetadata } from '@/lib/seo'
 import { MotionProvider } from '@/components/motion/MotionProvider'
-import { ConsoleEgg } from '@/components/brand/ConsoleEgg'
+import { BrandConsole } from '@/components/BrandConsole'
 import { CommandPalette } from '@/components/command/CommandPalette'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
-import { Cursor } from '@/components/cursor/Cursor'
-import { PageShell } from '@/components/motion/PageShell'
+import { CustomCursor } from '@/components/CustomCursor'
 import '../globals.css'
 
 const inter = Inter({
@@ -53,12 +52,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ...buildMetadata({ locale }),
     icons: {
       icon: [
-        { url: '/favicon.ico', sizes: '48x48' },
-        { url: '/icon.svg', type: 'image/svg+xml' },
+        { url: '/favicon.ico', sizes: '32x32' },
         { url: '/icon.png', sizes: '512x512', type: 'image/png' },
       ],
-      apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
-      shortcut: '/favicon.ico',
+      apple: { url: '/apple-icon.png', sizes: '180x180', type: 'image/png' },
     },
   }
 }
@@ -90,7 +87,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       >
         <NextIntlClientProvider messages={messages}>
           <MotionProvider>
-            <ConsoleEgg />
+            <BrandConsole />
             <span
               aria-hidden="true"
               style={{ display: 'none' }}
@@ -105,12 +102,10 @@ export default async function LocaleLayout({ children, params }: Props) {
             >
               {tCommon('skipToContent')}
             </a>
-            <Cursor />
+            <CustomCursor />
             <CommandPalette />
             <Header />
-            <main id="main">
-              <PageShell>{children}</PageShell>
-            </main>
+            <main id="main">{children}</main>
             <Footer />
           </MotionProvider>
         </NextIntlClientProvider>

@@ -8,6 +8,7 @@ import { Link } from '@/i18n/navigation'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 import { fadeUp, defaultTransition, staggerFast } from '@/lib/motion'
 import { Container } from '@/components/layout/Container'
+import { CodeSnippetDecor } from '@/components/decor/CodeSnippetDecor'
 
 const SERVICES = [
   {
@@ -37,7 +38,8 @@ export function WhatWeBuild() {
   const inView = useInView(ref, { once: true, margin: '-8%' })
 
   return (
-    <section id="what" ref={ref} className="py-24">
+    <section id="what" ref={ref} className="relative py-24">
+      <CodeSnippetDecor variant="solidity" position="bottom-right" />
       <Container>
         {/* Heading row */}
         <motion.div

@@ -14,8 +14,11 @@ const SIZE_MAP = {
   xl: 120,
 } as const
 
-// logo.png: 1260×360 → aspect ratio 3.5
-const ASPECT_RATIO = 3.5
+// Real source: https://ovamarcom.tech/wp-content/uploads/2024/03/MARCOMV1.png
+// Dimensions: 360×90 → aspect ratio 4.0
+const REAL_WIDTH = 360
+const REAL_HEIGHT = 90
+const ASPECT_RATIO = REAL_WIDTH / REAL_HEIGHT // 4.0
 
 export function Logo({ size = 'md', className, priority = false }: LogoProps) {
   const height = SIZE_MAP[size]
