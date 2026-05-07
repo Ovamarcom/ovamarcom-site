@@ -31,7 +31,7 @@ export function LanguageSwitcher() {
             key={loc}
             onClick={() => handleChange(loc)}
             className={cn(
-              'rounded px-1.5 py-0.5 font-mono text-xs transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
+              'inline-flex min-h-[36px] items-center rounded px-2 font-mono text-xs transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
               locale === loc
                 ? 'font-semibold text-accent'
                 : 'text-fg-muted transition-colors hover:text-foreground',

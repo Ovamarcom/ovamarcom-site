@@ -116,7 +116,7 @@ export function WhatWeBuild() {
         >
           <Link
             href="/services"
-            className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-fg-subtle transition-colors duration-200 hover:text-accent"
+            className="group inline-flex items-center gap-2 py-2 font-mono text-xs uppercase tracking-widest text-fg-subtle transition-colors duration-200 hover:text-accent"
           >
             View all services
             <ArrowRight

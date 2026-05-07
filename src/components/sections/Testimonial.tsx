@@ -70,14 +70,18 @@ export function Testimonial() {
               <button
                 key={i}
                 onClick={() => setIndex(i)}
-                className={cn(
-                  'h-2 rounded-full transition-all duration-300',
-                  index === i ? 'w-6 bg-accent' : 'w-2 bg-border hover:bg-fg-muted',
-                )}
+                className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 aria-label={`Show testimonial ${i + 1}`}
                 aria-selected={index === i}
                 role="tab"
-              />
+              >
+                <span
+                  className={cn(
+                    'h-2 rounded-full transition-all duration-300',
+                    index === i ? 'w-6 bg-accent' : 'w-2 bg-border hover:bg-fg-muted',
+                  )}
+                />
+              </button>
             ))}
           </div>
         </div>
