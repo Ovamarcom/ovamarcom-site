@@ -224,6 +224,21 @@
   animation-direction: reverse;
 }
 
+/* Mirror directional arrow/chevron icons in RTL — uses CSS `scale` property
+   so it composes cleanly with Tailwind's `transform`-based hover utilities */
+[dir='rtl'] .lucide-arrow-right,
+[dir='rtl'] .lucide-arrow-left,
+[dir='rtl'] .lucide-chevron-right,
+[dir='rtl'] .lucide-chevron-left {
+  scale: -1 1;
+}
+
+/* Reverse hover nudge direction for arrow icons inside RTL groups */
+[dir='rtl'] .group:hover .lucide-arrow-right,
+[dir='rtl'] .group:hover .lucide-chevron-right {
+  translate: -0.25rem 0;
+}
+
 /* ── Card hover glow (vermilion tint) ── */
 .card-hover {
   transition:

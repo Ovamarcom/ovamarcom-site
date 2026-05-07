@@ -56,6 +56,61 @@ src/
 | `RESEND_API_KEY`       | No       | Email sending from contact form                   |
 | `CONTACT_EMAIL_TO`     | No       | Destination email (default: hello@ovamarcom.tech) |
 
+## Post-Launch Setup
+
+Complete these steps after first deploy to Vercel.
+
+### 1. Set environment variables
+
+```bash
+# Contact form email delivery
+vercel env add RESEND_API_KEY production
+# → paste your key from resend.com/api-keys
+
+vercel env add CONTACT_EMAIL_TO production
+# → contact@ovamarcom.tech
+
+vercel env add NEXT_PUBLIC_SITE_URL production
+# → https://ovamarcom.tech
+```
+
+### 2. Upgrade rate limiter (important for multi-instance)
+
+The contact form uses an in-memory rate limiter (`src/app/api/contact/route.ts:4`).
+Under Vercel's serverless model each cold-start gets its own Map — the limit is ineffective across instances.
+
+Replace with [Upstash Redis](https://upstash.com) for production reliability:
+
+```bash
+pnpm add @upstash/ratelimit @upstash/redis
+vercel env add UPSTASH_REDIS_REST_URL production
+vercel env add UPSTASH_REDIS_REST_TOKEN production
+```
+
+Then update `route.ts` following the TODO comment at line 4.
+
+### 3. Connect domain in Vercel
+
+1. Vercel Dashboard → Project → Settings → Domains → Add `ovamarcom.tech`
+2. Add DNS records at your registrar:
+
+| Type  | Name | Value                  |
+| ----- | ---- | ---------------------- |
+| A     | @    | `76.76.21.21`          |
+| CNAME | www  | `cname.vercel-dns.com` |
+
+3. Wait for propagation (~5 min), Vercel auto-provisions TLS.
+
+### 4. Verify after deploy
+
+```bash
+curl -I https://ovamarcom.tech          # 200
+curl -I https://ovamarcom.tech/ar       # 200, dir=rtl
+curl -I https://ovamarcom.tech/api/contact  # 405 (GET not allowed — correct)
+```
+
+---
+
 ## Decisions Log
 
 - **Fonts**: Geist Mono loaded as local font (not exported by next/font/google in Next.js 14)
