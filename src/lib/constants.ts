@@ -35,9 +35,10 @@ export const STATS = {
 } as const
 
 export const COLORS = {
-  accent: '#D74628',
-  bg: '#0A0A0A',
-  fg: '#FAFAFA',
+  // Doctrine OV—001 · flame is the sole accent
+  accent: '#FF5B29',
+  bg: '#0A0A0A', // --ink-000 (never #000)
+  fg: '#E8E5DD', // --ink-900 (never #FFF)
 } as const
 
 export const LOCALES = ['en', 'es', 'ar'] as const

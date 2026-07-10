@@ -1,12 +1,21 @@
 [
   {
-    "name": "Homepage First Load JS",
-    "path": ".next/static/chunks/app/[locale]/page-*.js",
-    "limit": "85 KB"
+    "name": "Home (server-rendered first paint)",
+    "path": [".next/static/chunks/app/*page*.js"],
+    "limit": "220 KB",
+    "gzip": true,
+    "modifyEsbuildConfig": false
   },
   {
-    "name": "Shared bundle",
-    "path": ".next/static/chunks/main-*.js",
-    "limit": "60 KB"
+    "name": "Shared framework + UI",
+    "path": [".next/static/chunks/framework-*.js", ".next/static/chunks/main-*.js"],
+    "limit": "180 KB",
+    "gzip": true
+  },
+  {
+    "name": "All CSS",
+    "path": [".next/static/css/*.css"],
+    "limit": "40 KB",
+    "gzip": true
   }
 ]

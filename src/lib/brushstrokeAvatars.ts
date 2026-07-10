@@ -85,4 +85,4 @@ export const BRUSHSTROKE_DEFS: Record<string, BrushstrokeDef> = {
   },
 }
 
-export const FALLBACK_BRUSHSTROKE = BRUSHSTROKE_DEFS['Rama']
+export const FALLBACK_BRUSHSTROKE: BrushstrokeDef = BRUSHSTROKE_DEFS['Rama']!

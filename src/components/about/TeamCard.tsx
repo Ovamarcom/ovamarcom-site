@@ -13,8 +13,20 @@ interface TeamCardProps {
   inView: boolean
 }
 
+/**
+ * Builder card — Doctrine treatment.
+ * Each member sits inside a portrait surface (B&W placeholder until photos),
+ * the role is mono-uppercase prefixed with `// `, the bio is one sentence.
+ * On hover: subtle scale + flame square reveal in the corner.
+ */
 export function TeamCard({ name, role, bio, index, inView }: TeamCardProps) {
   const reducedMotion = useReducedMotion()
+  const initials = name
+    .split(/\s+/)
+    .map((p) => p[0] ?? '')
+    .join('')
+    .toUpperCase()
+    .slice(0, 2)
 
   return (
     <motion.article
@@ -22,17 +34,32 @@ export function TeamCard({ name, role, bio, index, inView }: TeamCardProps) {
       initial={reducedMotion ? false : 'hidden'}
       animate={inView ? 'visible' : 'hidden'}
       variants={reducedMotion ? {} : fadeUp}
-      transition={{ ...defaultTransition, delay: index * 0.09 }}
+      transition={{ ...defaultTransition, delay: index * 0.08 }}
     >
-      {/* Pure brushstroke — the avatar IS the mark */}
-      <div className="mb-6 flex h-16 items-end">
-        <BrushstrokeAvatar name={name} width={140} />
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-bg-elevated transition-transform duration-base ease-out-ova group-hover:scale-[1.01]">
+        <div className="absolute inset-0 flex items-center justify-center">
+          <BrushstrokeAvatar name={name} width={140} />
+        </div>
+        {/* Flame square corner — SIG-02 */}
+        <span
+          aria-hidden
+          className="absolute start-3 top-3 inline-block bg-flame opacity-0 transition-opacity duration-base ease-out-ova group-hover:opacity-100"
+          style={{ width: 8, height: 8 }}
+        />
+        {/* Mono index badge */}
+        <span className="absolute end-3 top-3 font-mono text-meta uppercase tracking-meta text-fg-faint">
+          {String(index + 1).padStart(2, '0')}
+        </span>
+        {/* Initials fallback overlay (subtle) */}
+        <span className="pointer-events-none absolute bottom-3 end-3 font-display text-meta uppercase text-fg-subtle/40">
+          {initials}
+        </span>
       </div>
 
-      <div className="space-y-1">
-        <p className="font-semibold leading-snug">{name}</p>
-        <p className="font-mono text-[11px] uppercase tracking-widest text-accent">{role}</p>
-        <p className="mt-3 text-sm leading-relaxed text-fg-muted">{bio}</p>
+      <div className="mt-s3 space-y-1">
+        <p className="font-mono text-eyebrow uppercase tracking-meta text-flame">// {role}</p>
+        <p className="font-display text-h6 font-bold tracking-tightest text-foreground">{name}</p>
+        <p className="mt-2 text-body leading-relaxed text-fg-muted">{bio}</p>
       </div>
     </motion.article>
   )

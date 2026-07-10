@@ -10,6 +10,14 @@ interface BuildMetadataOptions {
   path?: string
 }
 
+/**
+ * Build per-page Metadata.
+ *
+ * Hreflang rule (Poka-Yoke): `localePrefix: 'as-needed'` means English routes
+ * live at the bare URL (no `/en` prefix). The hreflang `en` URL therefore
+ * MUST omit `/en` — otherwise Google crawls a 404. The previous shape was
+ * `${BASE_URL}/en${path}` and was actively harmful.
+ */
 export function buildMetadata({
   title,
   description = BRAND.description,
@@ -18,7 +26,12 @@ export function buildMetadata({
 }: BuildMetadataOptions = {}): Metadata {
   const fullTitle = title ? `${title} — ${BRAND.agency}` : `${BRAND.agency} · ${BRAND.subTagline}`
 
-  const url = `${BASE_URL}${path}`
+  const cleanPath = path.startsWith('/') ? path : `/${path}`.replace(/\/$/, '')
+  const enUrl = `${BASE_URL}${cleanPath || ''}`
+  const esUrl = `${BASE_URL}/es${cleanPath || ''}`
+  const arUrl = `${BASE_URL}/ar${cleanPath || ''}`
+  const canonical = locale === 'es' ? esUrl : locale === 'ar' ? arUrl : enUrl
+
   const ogUrl = `${BASE_URL}/${locale}/og?title=${encodeURIComponent(fullTitle)}&subtitle=${encodeURIComponent(description)}&locale=${locale}`
 
   return {
@@ -26,17 +39,19 @@ export function buildMetadata({
     description,
     metadataBase: new URL(BASE_URL),
     alternates: {
-      canonical: url,
+      canonical,
       languages: {
-        en: `${BASE_URL}/en${path}`,
-        es: `${BASE_URL}/es${path}`,
-        ar: `${BASE_URL}/ar${path}`,
+        // English routes have NO locale prefix (localePrefix: 'as-needed').
+        en: enUrl,
+        es: esUrl,
+        ar: arUrl,
+        'x-default': enUrl,
       },
     },
     openGraph: {
       title: fullTitle,
       description,
-      url,
+      url: canonical,
       siteName: BRAND.agency,
       locale,
       type: 'website',
@@ -52,7 +67,9 @@ export function buildMetadata({
     robots: {
       index: true,
       follow: true,
+      googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
     },
     authors: [{ name: BRAND.agency, url: CONTACT.github }],
+    formatDetection: { email: false, telephone: false, address: false },
   }
 }

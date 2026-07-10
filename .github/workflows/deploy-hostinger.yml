@@ -1,0 +1,57 @@
+name: Deploy · Hostinger VPS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and ship to Hostinger
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 9 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: pnpm }
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Gate (CI gauntlet)
+        run: pnpm typecheck && pnpm lint --max-warnings 0 && pnpm test && pnpm build
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL }}
+
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.HOSTINGER_HOST }}
+          username: ${{ secrets.HOSTINGER_USER }}
+          key: ${{ secrets.HOSTINGER_SSH_KEY }}
+          port: ${{ secrets.HOSTINGER_PORT }}
+          script: |
+            set -euo pipefail
+            cd /var/www/ovamarcom
+            # Snapshot current build for rollback safety
+            [ -d .next ] && rm -rf .next.backup && cp -a .next .next.backup || true
+            git fetch --all --prune
+            git reset --hard origin/main
+            pnpm install --frozen-lockfile --prod=false
+            NEXT_PUBLIC_SITE_URL="${{ secrets.NEXT_PUBLIC_SITE_URL }}" pnpm build
+            pm2 reload ecosystem.config.cjs --update-env
+            pm2 save
+            # Verify via healthz
+            sleep 2
+            curl -fsS https://ovamarcom.tech/api/healthz > /dev/null
+
+      - name: Verify production
+        run: |
+          curl -fsS https://ovamarcom.tech/api/healthz | tee healthz.json
+          test "$(jq -r .ok healthz.json)" = "true"

@@ -6,27 +6,71 @@ const withBundleAnalyzer = withBundleAnalyzerFactory({
   enabled: process.env.ANALYZE === 'true',
 })
 
+/**
+ * Content Security Policy — Doctrine P—03 (POKA-YOKE).
+ * The CSP is the structural guard. If an attacker (or a careless dependency)
+ * tries to inject a script, the browser refuses to execute it.
+ *
+ * Notes:
+ *   - `'unsafe-inline'` / `'unsafe-eval'` on script-src remain temporarily
+ *     because Next.js 14 inlines runtime hydration scripts and framer-motion
+ *     evaluates style strings. They will be removed once we migrate to
+ *     strict-dynamic + nonce-based scripts (Next 15 has first-class support).
+ *   - Vercel Analytics + Speed Insights need `va.vercel-scripts.com` and
+ *     `vitals.vercel-insights.com`. Drop them when we move off Vercel.
+ *   - `frame-ancestors 'none'` is the structural equivalent of X-Frame-Options DENY.
+ */
+const ContentSecurityPolicy = `
+  default-src 'self';
+  base-uri 'self';
+  form-action 'self';
+  frame-ancestors 'none';
+  object-src 'none';
+  script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com https://vitals.vercel-insights.com;
+  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+  img-src 'self' data: blob: https:;
+  font-src 'self' data: https://fonts.gstatic.com;
+  connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com;
+  upgrade-insecure-requests;
+`
+  .replace(/\s{2,}/g, ' ')
+  .trim()
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  reactStrictMode: true,
+  poweredByHeader: false,
+  compress: true,
+  productionBrowserSourceMaps: false,
   experimental: {
+    optimizePackageImports: ['framer-motion', 'lucide-react'],
     // TODO: ENABLE WHEN STABLE — view transitions API
+  },
+  images: {
+    formats: ['image/avif', 'image/webp'],
+    minimumCacheTTL: 60 * 60 * 24 * 30,
   },
   async headers() {
     return [
       {
         source: '/:path*',
         headers: [
+          { key: 'Content-Security-Policy', value: ContentSecurityPolicy },
+          {
+            key: 'Strict-Transport-Security',
+            value: 'max-age=63072000; includeSubDomains; preload',
+          },
           { key: 'X-Frame-Options', value: 'DENY' },
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           {
             key: 'Permissions-Policy',
-            value: 'camera=(), microphone=(), geolocation=()',
+            value:
+              'camera=(), microphone=(), geolocation=(), interest-cohort=(), payment=(), usb=()',
           },
-          {
-            key: 'Strict-Transport-Security',
-            value: 'max-age=63072000; includeSubDomains; preload',
-          },
+          { key: 'X-DNS-Prefetch-Control', value: 'on' },
+          { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+          { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
         ],
       },
     ]

@@ -30,11 +30,24 @@
     "rights": "جميع الحقوق محفوظة.",
     "company": "الشركة",
     "connectLabel": "تواصل",
-    "channelsLabel": "القنوات"
+    "channelsLabel": "القنوات",
+    "studio": "الاستوديو",
+    "manifesto": "البيان",
+    "doctrine": "العقيدة",
+    "doctrineLine": "العقيدة الهندسية",
+    "manifestoPre": "نبني",
+    "manifestoEmphasis": "البنية التحتية",
+    "manifestoPost": "للاقتصاد الرقمي.",
+    "systemsNominal": "الأنظمة مستقرة",
+    "builtWith": "بُنِيَ مع OS Manifest",
+    "privacy": "الخصوصية",
+    "terms": "الشروط"
   },
   "home": {
     "hero": {
-      "headline": "نبني برمجيات قابلة للتوسع",
+      "headline": "نبني [برمجيات] قابلة للتوسع.",
+      "acceptingBriefs": "نستقبل المشاريع",
+      "eyebrow": "العقيدة الهندسية",
       "subhead": "Web3 · SaaS · خدمات تقنية",
       "primaryCta": "ابدأ مشروعك",
       "secondaryCta": "تصفح المتجر",
@@ -575,8 +588,15 @@
       "body": "نريد لكل منتج نلمسه أن يظل يعمل — ويتوسع — بعد ثلاث سنوات من التسليم. هذا يعني عدم التسرع في المعمارية، وعدم كتابة كود مؤقت، وعدم إضافة ميزات زائفة."
     },
     "team": {
-      "eyebrow": "الفريق",
-      "heading": "خمسة أشخاص. Full stack.",
+      "eyebrow": "المُنشِئون",
+      "heading": "مهندسون ومعماريون. لا مستشارون.",
+      "supporting": "نكتب كود إنتاجي. كل نظام له مؤلف.",
+      "hiring": {
+        "eyebrow": "نوظِّف",
+        "title": "نحن نبني. انضم إلينا.",
+        "body": "مهندسون أوائل، معماريون متعاقدون، مختصو تدقيق.",
+        "cta": "قدّم"
+      },
       "members": [
         {
           "name": "Mr. Ghali",

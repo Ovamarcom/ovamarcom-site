@@ -1,12 +1,13 @@
-'use client' // needs animation + state
+'use client'
 
 import { useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useTranslations } from 'next-intl'
 import { Link } from '@/i18n/navigation'
-import { Logo } from '@/components/brand/Logo'
+import { Wordmark } from '@/components/brand/Wordmark'
+import { CONTACT, COMPANY } from '@/lib/constants'
 import { X } from 'lucide-react'
-import { fadeIn, durations, easings } from '@/lib/motion'
+import { durations, easings } from '@/lib/motion'
 
 interface MobileNavProps {
   open: boolean
@@ -14,6 +15,15 @@ interface MobileNavProps {
   links: { href: string; label: string }[]
 }
 
+/**
+ * Mobile navigation — full-screen overlay, Doctrine treatment.
+ *   • Slides in from the inline-end, takes the full viewport
+ *   • Type scale: Syne 32px (large enough for thumb tap)
+ *   • Stagger reveal on links (40ms between)
+ *   • Meta strip at bottom — EN · GB · MMXXVI + contact email
+ *   • Closes on Escape, swipe-down gesture, or backdrop click (handled by overlay)
+ *   • Locks body scroll while open (Poka-Yoke against background scroll bleed)
+ */
 export function MobileNav({ open, onClose, links }: MobileNavProps) {
   const t = useTranslations('common')
 
@@ -38,53 +48,64 @@ export function MobileNav({ open, onClose, links }: MobileNavProps) {
 
   return (
     <AnimatePresence>
-      {open && (
-        <>
-          <motion.div
-            className="fixed inset-0 z-40 bg-background/80 backdrop-blur-md"
-            variants={fadeIn}
-            initial="hidden"
-            animate="visible"
-            exit="hidden"
-            transition={{ duration: durations.fast }}
-            onClick={onClose}
-            aria-hidden="true"
-          />
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Navigation menu"
-            className="fixed inset-y-0 end-0 z-50 flex w-72 flex-col bg-bg-elevated"
-            initial={{ x: '100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '100%' }}
-            transition={{ duration: durations.base, ease: easings.outExpo }}
+      {open ? (
+        <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation menu"
+          className="fixed inset-0 z-50 flex flex-col bg-background"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: durations.fast, ease: easings.outExpo }}
+        >
+          <div className="flex items-center justify-between border-b border-border px-6 py-4">
+            <Wordmark />
+            <button
+              onClick={onClose}
+              aria-label={t('closeMenu')}
+              className="flex h-11 w-11 items-center justify-center rounded-sharp text-fg-muted transition-colors duration-fast hover:bg-bg-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <X size={20} aria-hidden />
+            </button>
+          </div>
+          <nav
+            className="flex flex-1 flex-col justify-center gap-s2 px-6 pb-s7"
+            aria-label="Mobile navigation"
           >
-            <div className="flex items-center justify-between border-b border-border p-4">
-              <Logo size="sm" />
-              <button
-                onClick={onClose}
-                aria-label={t('closeMenu')}
-                className="flex size-9 items-center justify-center rounded-md text-fg-muted transition-colors duration-fast hover:bg-bg-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            {links.map((link, i) => (
+              <motion.div
+                key={link.href}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: 0.05 + i * 0.04, ease: easings.outExpo }}
               >
-                <X size={18} />
-              </button>
-            </div>
-            <nav className="flex flex-col gap-1 p-4" aria-label="Mobile navigation">
-              {links.map((link) => (
                 <Link
-                  key={link.href}
                   href={link.href as Parameters<typeof Link>[0]['href']}
                   onClick={onClose}
-                  className="rounded-md px-3 py-2.5 text-sm font-medium text-fg-muted transition-colors duration-fast hover:bg-bg-hover hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="block min-h-[44px] py-2 font-display text-h4 font-bold tracking-tightest text-foreground transition-colors duration-fast hover:text-flame focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   {link.label}
                 </Link>
-              ))}
-            </nav>
-          </motion.div>
-        </>
-      )}
+              </motion.div>
+            ))}
+          </nav>
+          <div className="border-t border-border px-6 py-s3">
+            <p className="font-mono text-eyebrow uppercase text-fg-faint">
+              // EN · GB · MMXXVI
+            </p>
+            <a
+              href={`mailto:${CONTACT.email}`}
+              className="mt-2 block font-mono text-eyebrow uppercase text-fg-muted hover:text-flame"
+            >
+              {CONTACT.email}
+            </a>
+            <p className="mt-3 font-mono text-meta uppercase text-fg-faint">
+              {COMPANY.name} · No. {COMPANY.number}
+            </p>
+          </div>
+        </motion.div>
+      ) : null}
     </AnimatePresence>
   )
 }

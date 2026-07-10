@@ -40,3 +40,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local backups & duplicate project copies
+/_backup_*
+/Ovamarcom
+
+# test artifacts
+/playwright-report
+/test-results

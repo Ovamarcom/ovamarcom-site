@@ -29,16 +29,29 @@
   "footer": {
     "rights": "All rights reserved.",
     "company": "Company",
-    "connectLabel": "CONNECT",
-    "channelsLabel": "CHANNELS"
+    "connectLabel": "Connect",
+    "channelsLabel": "Channels",
+    "studio": "Studio",
+    "manifesto": "Manifesto",
+    "doctrine": "Doctrine",
+    "doctrineLine": "Engineering Doctrine",
+    "manifestoPre": "We build the",
+    "manifestoEmphasis": "infrastructure",
+    "manifestoPost": "of the digital economy.",
+    "systemsNominal": "Systems nominal",
+    "builtWith": "Built with OS Manifest",
+    "privacy": "Privacy",
+    "terms": "Terms"
   },
   "home": {
     "hero": {
-      "headline": "Building software that scales",
+      "headline": "Building [software] that scales.",
       "subhead": "Web3 · SaaS · IT Services",
       "primaryCta": "Start your project",
       "secondaryCta": "View store",
-      "scrollCue": "Scroll to explore"
+      "scrollCue": "Scroll to explore",
+      "acceptingBriefs": "Accepting briefs",
+      "eyebrow": "Engineering Doctrine"
     },
     "trust": {
       "eyebrowPrefix": "Trusted by teams",
@@ -575,8 +588,15 @@
       "body": "We want every product we touch to still be running — and scaling — three years after handoff. That means no shortcuts on architecture, no throwaway code, no vanity features."
     },
     "team": {
-      "eyebrow": "The team",
-      "heading": "Five people. Full stack.",
+      "eyebrow": "The Builders",
+      "heading": "Engineers and architects. Not consultants.",
+      "supporting": "We write production code. Every system has an author.",
+      "hiring": {
+        "eyebrow": "Hiring",
+        "title": "We're Building. Join us.",
+        "body": "Senior engineers, contract architects, audit specialists.",
+        "cta": "Apply"
+      },
       "members": [
         {
           "name": "Mr. Ghali",

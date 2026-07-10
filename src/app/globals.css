@@ -1,42 +1,37 @@
 @import '../styles/tokens.css';
 
-/* ── Tunable design tokens ── */
+/* ── Hero + cursor tunables — kept as legacy vars; tokens.css owns the rest ── */
 :root {
-  /* Brand */
-  --vermilion: #d74628;
-  --vermilion-rgb: 215, 70, 40;
+  /* Brand legacy alias — points at the canonical flame */
+  --vermilion: rgb(255 91 41);
+  --vermilion-rgb: 255, 91, 41;
 
   /* Hero — brand mark signature */
-  --hero-mark-opacity: 0.14; /* intentional presence — not a watermark */
-  --hero-mark-stroke: 10px; /* rendered stroke width (non-scaling) */
-  --hero-mark-dot-size: 7px; /* accent dot radius */
-  --hero-mark-draw-duration: 1.2s; /* path draw time */
-  --hero-mark-dot-delay: 1.1s; /* when dot appears */
-  --hero-mark-glow-blur: 4px; /* blur radius of the glow duplicate layer */
-  --hero-mark-glow-opacity: 0.3; /* opacity of the glow layer */
-  --hero-mark-breathe-duration: 4s; /* slow breathing cycle post-draw */
+  --hero-mark-opacity: 0.14;
+  --hero-mark-stroke: 10px;
+  --hero-mark-dot-size: 7px;
+  --hero-mark-draw-duration: 1.2s;
+  --hero-mark-dot-delay: 1.1s;
+  --hero-mark-glow-blur: 4px;
+  --hero-mark-glow-opacity: 0.3;
+  --hero-mark-breathe-duration: 4s;
 
-  /* Hero — headline cascade */
   --hero-headline-delay: 0.25s;
   --hero-headline-duration: 0.55s;
   --hero-subhead-delay: 0.65s;
   --hero-cta-delay: 0.85s;
 
-  /* Cursor */
-  --cursor-dot-size: 8px;
-  --cursor-hover-size: 24px;
+  --cursor-dot-size: var(--cursor-size, 10px);
 
-  /* Card hover */
   --card-hover-lift: 4px;
 
-  /* Decor */
   --decor-opacity: 0.06;
   --decor-font-size: 11px;
 }
 
 @media (max-width: 640px) {
   :root {
-    --hero-mark-opacity: 0.09; /* intentional on mobile — dimmer but still reads */
+    --hero-mark-opacity: 0.09;
     --hero-mark-stroke: 7px;
   }
 }
@@ -56,6 +51,7 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ─── Base layer ─── */
 @layer base {
   *,
   *::before,
@@ -74,10 +70,11 @@
     font-feature-settings:
       'kern' 1,
       'liga' 1,
-      'calt' 1;
+      'calt' 1,
+      'ss01' 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    /* Subtle noise texture adds depth to the dark surface */
+    /* Subtle noise — Doctrine material; 3% overlay reads as paper, not glitter. */
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
     background-repeat: repeat;
     background-size: 200px 200px;
@@ -90,7 +87,8 @@
   h4,
   h5,
   h6 {
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
 
@@ -99,7 +97,6 @@
     text-wrap: pretty;
   }
 
-  /* Display text tight leading */
   .text-7xl,
   .text-8xl {
     line-height: 1.02;
@@ -120,58 +117,54 @@
     line-height: 1.28;
   }
 
-  /* Prose rhythm */
   .prose-body {
     line-height: 1.65;
     max-width: 65ch;
   }
 
-  /* Tabular numbers on all numeric stats */
   .tabular {
     font-variant-numeric: tabular-nums;
   }
 
-  /* ── Custom text selection ── */
+  /* ── Selection — flame, ink text ── */
   ::selection {
-    background-color: rgba(215, 70, 40, 0.28);
-    color: rgb(250, 250, 250);
+    background-color: rgba(255, 91, 41, 0.32);
+    color: rgb(232, 229, 221);
   }
   ::-moz-selection {
-    background-color: rgba(215, 70, 40, 0.28);
-    color: rgb(250, 250, 250);
+    background-color: rgba(255, 91, 41, 0.32);
+    color: rgb(232, 229, 221);
   }
 
-  /* ── Custom scrollbar (Webkit) ── */
+  /* ── Scrollbar — hairline, flame on hover ── */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: rgb(10, 10, 10);
+    background: rgb(var(--color-bg));
   }
   ::-webkit-scrollbar-thumb {
-    background: rgb(31, 31, 31);
-    border-radius: 9999px;
+    background: rgb(var(--color-border-strong));
+    border-radius: 0;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgb(215, 70, 40);
+    background: rgb(var(--color-accent));
   }
 
-  /* ── Focus visible — vermilion ring ── */
+  /* ── Focus — flame ring, sharp ── */
   :focus-visible {
     outline: 2px solid rgb(var(--color-accent));
     outline-offset: 3px;
-    border-radius: 3px;
+    border-radius: 0;
   }
 
-  /* ── View transitions ── */
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation-duration: 300ms;
     animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  /* ── Link underline animation helper ── */
   .link-underline {
     position: relative;
     text-decoration: none;
@@ -192,7 +185,47 @@
   }
 }
 
-/* ── Marquee animation ── */
+/* ─── Component layer — Doctrine signature helpers ─── */
+@layer components {
+  /* SIG composite — italic editorial accent for display headlines */
+  .italic-accent {
+    font-family: var(--font-editorial);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  /* Tight tracking utility for display type */
+  .tracking-tightest {
+    letter-spacing: -0.04em;
+  }
+
+  /* Hairline border helpers */
+  .hairline-t {
+    border-top: 1px solid rgb(var(--color-border));
+  }
+  .hairline-b {
+    border-bottom: 1px solid rgb(var(--color-border));
+  }
+  .hairline-y {
+    border-top: 1px solid rgb(var(--color-border));
+    border-bottom: 1px solid rgb(var(--color-border));
+  }
+
+  /* Wordmark watermark — pinned, never selectable */
+  .ova-watermark {
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: rgb(var(--watermark-color));
+    line-height: 0.85;
+    font-size: clamp(120px, 22vw, 360px);
+  }
+}
+
+/* ─── Animations ─── */
 @keyframes marquee {
   from {
     transform: translateX(0);
@@ -211,8 +244,6 @@
   .animate-marquee {
     animation: none;
   }
-
-  /* Kill all transform/opacity transitions */
   * {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
@@ -224,22 +255,19 @@
   animation-direction: reverse;
 }
 
-/* Mirror directional arrow/chevron icons in RTL — uses CSS `scale` property
-   so it composes cleanly with Tailwind's `transform`-based hover utilities */
+/* RTL icon mirroring */
 [dir='rtl'] .lucide-arrow-right,
 [dir='rtl'] .lucide-arrow-left,
 [dir='rtl'] .lucide-chevron-right,
 [dir='rtl'] .lucide-chevron-left {
   scale: -1 1;
 }
-
-/* Reverse hover nudge direction for arrow icons inside RTL groups */
 [dir='rtl'] .group:hover .lucide-arrow-right,
 [dir='rtl'] .group:hover .lucide-chevron-right {
   translate: -0.25rem 0;
 }
 
-/* ── Card hover glow (vermilion tint) ── */
+/* ─── Card hover — flame tint ─── */
 .card-hover {
   transition:
     transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
@@ -248,12 +276,11 @@
 }
 .card-hover:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 32px rgba(215, 70, 40, 0.08);
-  border-color: rgba(215, 70, 40, 0.25);
+  box-shadow: 0 8px 32px rgba(255, 91, 41, 0.1);
+  border-color: rgba(255, 91, 41, 0.28);
 }
 
-/* ── Hero brand mark ── */
-/* Opacity lives on .hero-mark-wrapper so CSS vars control it per breakpoint */
+/* ─── Hero brand mark ─── */
 .hero-mark-wrapper {
   opacity: var(--hero-mark-opacity);
   animation: hero-breathe var(--hero-mark-breathe-duration, 4s) ease-in-out infinite;
@@ -279,10 +306,11 @@
   will-change: transform;
 }
 
-/* ── Custom cursor ── */
+/* ─── Custom cursor — flame, magnetic ─── */
 @media (hover: hover) and (pointer: fine) {
-  html {
-    cursor: none;
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
   }
 }
 
@@ -290,21 +318,23 @@
   position: fixed;
   left: 0;
   top: 0;
-  width: var(--cursor-dot-size);
-  height: var(--cursor-dot-size);
-  margin-left: calc(var(--cursor-dot-size) * -0.5);
-  margin-top: calc(var(--cursor-dot-size) * -0.5);
+  width: var(--cursor-size);
+  height: var(--cursor-size);
+  margin-left: calc(var(--cursor-size) * -0.5);
+  margin-top: calc(var(--cursor-size) * -0.5);
   border-radius: 9999px;
-  background: var(--vermilion);
+  background: rgb(var(--color-accent));
   pointer-events: none;
   z-index: 9999;
+  mix-blend-mode: difference;
   will-change: transform;
   transition:
     width 200ms var(--ease-out-expo),
     height 200ms var(--ease-out-expo),
     margin 200ms var(--ease-out-expo),
     background 200ms ease,
-    border 200ms ease;
+    border 200ms ease,
+    border-radius 200ms ease;
 }
 
 .cursor-dot.cursor-hovering {
@@ -313,7 +343,8 @@
   margin-left: calc(var(--cursor-hover-size) * -0.5);
   margin-top: calc(var(--cursor-hover-size) * -0.5);
   background: transparent;
-  border: 1.5px solid var(--vermilion);
+  border: 1.5px solid rgb(var(--color-accent));
+  border-radius: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

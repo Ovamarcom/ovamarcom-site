@@ -29,12 +29,25 @@
   "footer": {
     "rights": "Todos los derechos reservados.",
     "company": "Empresa",
-    "connectLabel": "CONTACTO",
-    "channelsLabel": "CANALES"
+    "connectLabel": "Contacto",
+    "channelsLabel": "Canales",
+    "studio": "Estudio",
+    "manifesto": "Manifiesto",
+    "doctrine": "Doctrina",
+    "doctrineLine": "Doctrina de Ingeniería",
+    "manifestoPre": "Construimos la",
+    "manifestoEmphasis": "infraestructura",
+    "manifestoPost": "de la economía digital.",
+    "systemsNominal": "Sistemas operativos",
+    "builtWith": "Construido con OS Manifest",
+    "privacy": "Privacidad",
+    "terms": "Términos"
   },
   "home": {
     "hero": {
-      "headline": "Software que escala",
+      "headline": "[Software] que escala.",
+      "acceptingBriefs": "Aceptando proyectos",
+      "eyebrow": "Doctrina de Ingeniería",
       "subhead": "Web3 · SaaS · Servicios IT",
       "primaryCta": "Inicia tu proyecto",
       "secondaryCta": "Ver tienda",
@@ -575,8 +588,15 @@
       "body": "Queremos que cada producto que tocamos siga funcionando — y escalando — tres años después del handoff. Eso significa no tomar atajos en la arquitectura, no escribir código desechable, no añadir funcionalidades de vanidad."
     },
     "team": {
-      "eyebrow": "El equipo",
-      "heading": "Cinco personas. Full stack.",
+      "eyebrow": "Los Constructores",
+      "heading": "Ingenieros y arquitectos. No consultores.",
+      "supporting": "Escribimos código de producción. Cada sistema tiene un autor.",
+      "hiring": {
+        "eyebrow": "Contratando",
+        "title": "Estamos construyendo. Únete.",
+        "body": "Ingenieros senior, arquitectos contratistas, especialistas en auditoría.",
+        "cta": "Aplica"
+      },
       "members": [
         {
           "name": "Mr. Ghali",

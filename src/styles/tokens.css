@@ -1,65 +1,134 @@
+/**
+ * OVAMARCOM design tokens — OV—001 · Engineering Doctrine · London · MMXXVI
+ * Single source of truth for colour, type, motion, spacing.
+ * Every component reads from here through Tailwind or CSS vars.
+ * Rule: never declare a colour, size, or radius outside this file.
+ */
+
 :root {
-  /* === Surfaces === */
-  --color-bg: 10 10 10;
-  --color-bg-elevated: 15 15 15;
-  --color-bg-hover: 23 23 23;
-  --color-border: 31 31 31;
-  --color-border-strong: 51 51 51;
+  /* === Surfaces — ink scale ===
+     Background is --ink-000 (not #000). Body text is --ink-900 (not #fff).
+     Pure black/white reads as cheap; doctrine forbids both. */
+  --color-bg: 10 10 10; /* #0A0A0A */
+  --color-bg-elevated: 20 20 20; /* #141414 */
+  --color-bg-hover: 31 31 31; /* #1F1F1F */
+  --color-border: 42 42 42; /* #2A2A2A */
+  --color-border-strong: 61 61 61; /* #3D3D3D */
 
-  /* === Text === */
-  --color-fg: 250 250 250;
-  --color-fg-muted: 161 161 170;
-  --color-fg-subtle: 113 113 122;
+  /* === Text — off-white off-black scale === */
+  --color-fg: 232 229 221; /* #E8E5DD — body, not pure white */
+  --color-fg-muted: 197 194 186; /* #C5C2BA */
+  --color-fg-subtle: 156 156 156; /* #9C9C9C */
+  --color-fg-faint: 122 122 122; /* #7A7A7A */
 
-  /* === Brand Accent (use sparingly) === */
-  --color-accent: 215 70 40;
-  --color-accent-hover: 233 89 59;
-  --color-accent-active: 173 56 32;
-  --color-accent-fg: 250 250 250;
-  --color-accent-glow: 215 70 40;
+  /* === Brand Accent — flame, used as a blade ===
+     Per Doctrine P—02 (RESTRAINT): the flame is the only colour the eye should
+     stop on. Use sparingly. Anything that wants to feel "branded" is wrong. */
+  --color-accent: 255 91 41; /* #FF5B29 — flame */
+  --color-accent-hover: 224 72 27; /* #E0481B */
+  --color-accent-active: 192 60 22; /* #C03C16 */
+  --color-accent-fg: 10 10 10; /* on flame, ink */
+  --color-accent-glow: 255 91 41;
 
-  /* === Semantic === */
-  --color-success: 34 197 94;
-  --color-error: 239 68 68;
-  --color-warning: 234 179 8;
+  /* === Signal colours — state only, never decoration === */
+  --color-success: 74 222 128; /* #4ADE80 */
+  --color-error: 248 113 113; /* #F87171 */
+  --color-warning: 251 191 36; /* #FBBF24 */
+  --color-info: 96 165 250; /* #60A5FA */
 
-  /* === Spacing === */
-  --space-section: 6rem;
+  /* === Legacy aliases — kept so old call-sites don't break ===
+     New code must use the canonical names above. */
+  --vermilion: rgb(255 91 41);
+  --vermilion-rgb: 255, 91, 41;
+
+  /* === Spacing — 8px baseline grid ===
+     The doctrine s-tokens (s1..s11) and section spacing live together.
+     Component code should reach for s-tokens; pages reach for section. */
+  --space-s1: 8px;
+  --space-s2: 16px;
+  --space-s3: 24px;
+  --space-s4: 32px;
+  --space-s5: 48px;
+  --space-s6: 64px;
+  --space-s7: 96px;
+  --space-s8: 128px;
+  --space-s9: 160px;
+  --space-s10: 192px;
+  --space-s11: 240px;
+  --space-section: 6rem; /* desktop */
   --space-section-mobile: 4rem;
 
-  /* === Radii === */
-  --radius-sm: 0.375rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
-  --radius-2xl: 1.5rem;
+  /* === Radii — sharp by mandate ===
+     Doctrine P—01: soft rounded corners signal consumer apps, not engineering.
+     0 or 2px maximum. The shadcn primitives are remapped to the sharp scale. */
+  --radius-sm: 0;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-2xl: 2px;
 
-  /* === Motion (documented language) === */
+  /* === Type — four families, fixed roles ===
+     Loaded once in [locale]/layout.tsx through next/font.
+     Display: Syne 600/700/800. Editorial: Instrument Serif (italic accent).
+     Body: Inter 300/400/500. Mono: JetBrains Mono / Geist Mono (eyebrow + metadata).
+     Arabic: IBM Plex Sans Arabic — applied via [dir="rtl"]. */
+  --font-display: var(--font-syne, 'Syne'), system-ui, sans-serif;
+  --font-editorial: var(--font-instrument-serif, 'Instrument Serif'), Georgia, serif;
+  --font-sans: var(--font-inter, 'Inter'), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono, 'JetBrains Mono'), ui-monospace, monospace;
+  --font-arabic: var(--font-arabic, 'IBM Plex Sans Arabic'), system-ui, sans-serif;
+
+  /* === Motion — documented language ===
+     Doctrine P—04: every animation must carry intent. Reach for these tokens;
+     never inline a duration or ease without checking the table first. */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-ova: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
   --duration-instant: 100ms;
   --duration-fast: 200ms;
   --duration-base: 400ms;
   --duration-slow: 800ms;
   --duration-hero: 1200ms;
+  --duration-cinema: 1400ms;
 
   /* === Hero intro (tunable) === */
-  --hero-intro-code-speed: 18ms; /* ms per character typed */
-  --hero-intro-dissolve: 280ms; /* code dissolve duration */
-  --hero-intro-logo-in: 400ms; /* logo scale-in */
+  --hero-intro-code-speed: 18ms;
+  --hero-intro-dissolve: 280ms;
+  --hero-intro-logo-in: 400ms;
   --hero-intro-subtitle-delay: 450ms;
   --hero-intro-cta-delay: 650ms;
   --hero-intro-done-delay: 950ms;
 
   /* === Ambient code flow (tunable) === */
-  --code-flow-speed: 28s; /* vertical scroll cycle */
-  --code-flow-opacity: 0.07; /* column opacity */
-  --code-flow-keyword-color: 215 70 40; /* accent for keywords */
+  --code-flow-speed: 28s;
+  --code-flow-opacity: 0.07;
+  --code-flow-keyword-color: 255 91 41;
 
-  /* === Cursor (tunable) === */
-  --cursor-size: 8px;
-  --cursor-hover-size: 24px;
-  --cursor-lerp: 0.18; /* documented only — used in RAF JS */
+  /* === Cursor — flame, 10px → 32px on magnetic targets === */
+  --cursor-size: 10px;
+  --cursor-hover-size: 32px;
+  --cursor-lerp: 0.22; /* RAF lerp factor; doctrine spec 12ms feel */
+
+  /* === Layout container === */
+  --container-px: 24px;
+  --container-max: 1440px;
+
+  /* === Signature watermark === */
+  --watermark-color: 31 31 31;
+  --watermark-min: 120px;
+  --watermark-max: 360px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --container-px: 48px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --container-px: 64px;
+  }
 }

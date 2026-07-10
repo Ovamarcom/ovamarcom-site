@@ -1,88 +1,129 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextResponse, type NextRequest } from 'next/server'
 import { contactSchema } from '@/components/forms/contactSchema'
+import { env } from '@/lib/env'
+import { rateLimit } from '@/lib/rate-limit'
+import { logger } from '@/lib/logger'
 
-// TODO: replace with Upstash for production
-const rateLimit = new Map<string, { count: number; resetAt: number }>()
+export const runtime = 'nodejs'
+export const dynamic = 'force-dynamic'
 
-function getRateLimitKey(req: NextRequest): string {
-  return req.headers.get('x-forwarded-for') ?? req.headers.get('x-real-ip') ?? 'unknown'
+function clientIdentifier(req: NextRequest): string {
+  return (
+    req.headers.get('cf-connecting-ip') ??
+    req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ??
+    req.headers.get('x-real-ip') ??
+    'unknown'
+  )
 }
 
-function checkRateLimit(ip: string): boolean {
-  const now = Date.now()
-  const limit = rateLimit.get(ip)
-
-  if (!limit || now > limit.resetAt) {
-    rateLimit.set(ip, { count: 1, resetAt: now + 60 * 60 * 1000 })
-    return true
+/**
+ * Contact endpoint — hardened.
+ *
+ * Layers (Poka-Yoke, defence in depth):
+ *   1. Zod schema validation — invalid shapes never reach business logic.
+ *   2. Honeypot — bots filling `website` get a 200 to waste their time.
+ *   3. Rate limit — 3/hour per identifier, backed by Upstash/Redis in prod.
+ *   4. env.ts guarantees RESEND_API_KEY exists in production.
+ *   5. try/catch around the Resend send — failures return 502, never fake success.
+ *   6. Structured logging — every outcome is observable.
+ */
+export async function POST(req: NextRequest): Promise<NextResponse> {
+  let json: unknown
+  try {
+    json = await req.json()
+  } catch {
+    return NextResponse.json({ success: false, error: 'invalid_json' }, { status: 400 })
   }
 
-  if (limit.count >= 3) return false
-
-  limit.count++
-  return true
-}
-
-export async function POST(req: NextRequest) {
-  const json: unknown = await req.json()
   const parsed = contactSchema.safeParse(json)
-
   if (!parsed.success) {
-    return NextResponse.json(
-      { success: false, error: 'Invalid request' },
-      { status: 400, headers: { 'Content-Type': 'application/json' } },
-    )
+    logger.warn('contact.schema_invalid', { issues: parsed.error.flatten().fieldErrors })
+    return NextResponse.json({ success: false, error: 'invalid_request' }, { status: 400 })
   }
 
   const data = parsed.data
 
-  // Honeypot check — return 200 to fool bots
+  // Honeypot — return success quietly so the bot moves on.
   if (data.website && data.website.length > 0) {
-    console.log('[contact] Honeypot triggered')
+    logger.info('contact.honeypot_triggered', { ip: clientIdentifier(req) })
     return NextResponse.json({ success: true }, { status: 200 })
   }
 
-  const ip = getRateLimitKey(req)
-  if (!checkRateLimit(ip)) {
+  const ip = clientIdentifier(req)
+  const verdict = await rateLimit(ip)
+  const baseHeaders = {
+    'X-RateLimit-Limit': String(verdict.limit),
+    'X-RateLimit-Remaining': String(verdict.remaining),
+    'X-RateLimit-Reset': String(Math.floor(verdict.reset / 1000)),
+  }
+  if (!verdict.allowed) {
+    logger.warn('contact.rate_limited', { ip, reset: verdict.reset })
     return NextResponse.json(
-      { success: false, error: 'Too many requests' },
-      { status: 429, headers: { 'Content-Type': 'application/json' } },
+      { success: false, error: 'rate_limited' },
+      { status: 429, headers: baseHeaders },
     )
   }
 
-  const resendKey = process.env.RESEND_API_KEY
-  const toEmail = process.env.CONTACT_EMAIL_TO ?? 'hello@ovamarcom.tech'
+  const resendKey = env.RESEND_API_KEY
+  const toEmail = env.CONTACT_EMAIL_TO
 
-  if (resendKey) {
-    const { Resend } = await import('resend')
-    const resend = new Resend(resendKey)
-    await resend.emails.send({
-      from: 'contact@ovamarcom.tech',
-      to: toEmail,
-      subject: `[Ovamarcom] New project inquiry from ${data.name}`,
-      text: `
-Name: ${data.name}
-Email: ${data.email}
-Company: ${data.company ?? 'N/A'}
-Project type: ${data.projectType}
-Budget: ${data.budget}
-Timeline: ${data.timeline}
-Message:
-${data.message}
-      `.trim(),
-    })
-  } else {
-    console.log('[contact] New submission:', {
+  if (!resendKey || !toEmail) {
+    // Dev/local fallback. In production env validation guarantees these.
+    if (env.NODE_ENV === 'production') {
+      logger.error('contact.misconfigured', { hasKey: Boolean(resendKey), hasTo: Boolean(toEmail) })
+      return NextResponse.json(
+        { success: false, error: 'service_unavailable' },
+        { status: 503, headers: baseHeaders },
+      )
+    }
+    logger.info('contact.dev_submission', {
       name: data.name,
       email: data.email,
       projectType: data.projectType,
-      budget: data.budget,
-      timeline: data.timeline,
     })
+    return NextResponse.json({ success: true }, { status: 200, headers: baseHeaders })
   }
 
-  return NextResponse.json(
-    { success: true },
-    { status: 200, headers: { 'Content-Type': 'application/json' } },
-  )
+  try {
+    const { Resend } = await import('resend')
+    const resend = new Resend(resendKey)
+    const result = await resend.emails.send({
+      from: env.CONTACT_EMAIL_FROM,
+      to: toEmail,
+      replyTo: data.email,
+      subject: `[Ovamarcom] New project inquiry from ${data.name}`,
+      text: [
+        `Name: ${data.name}`,
+        `Email: ${data.email}`,
+        `Company: ${data.company ?? 'N/A'}`,
+        `Project type: ${data.projectType}`,
+        `Budget: ${data.budget}`,
+        `Timeline: ${data.timeline}`,
+        '',
+        'Message:',
+        data.message,
+      ].join('\n'),
+    })
+
+    if (result.error) {
+      logger.error('contact.resend_error', { resendError: result.error })
+      return NextResponse.json(
+        { success: false, error: 'send_failed' },
+        { status: 502, headers: baseHeaders },
+      )
+    }
+
+    logger.info('contact.delivered', {
+      ip,
+      projectType: data.projectType,
+      resendId: result.data?.id,
+    })
+    return NextResponse.json({ success: true }, { status: 200, headers: baseHeaders })
+  } catch (err) {
+    logger.error('contact.unexpected', {}, err)
+    return NextResponse.json(
+      { success: false, error: 'internal_error' },
+      { status: 500, headers: baseHeaders },
+    )
+  }
 }
