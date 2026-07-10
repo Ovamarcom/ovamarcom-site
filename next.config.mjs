@@ -38,6 +38,10 @@ const ContentSecurityPolicy = `
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Static export for Hostinger (PHP shared hosting, no Node.js runtime).
+  // Produces a fully static `out/` directory at build time.
+  output: 'export',
+  trailingSlash: true, // required for Hostinger URL routing (dir/index.html)
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
@@ -47,9 +51,16 @@ const nextConfig = {
     // TODO: ENABLE WHEN STABLE — view transitions API
   },
   images: {
+    // Next's image optimizer is a runtime service — unavailable on static
+    // hosting, so images must be served as-is.
+    unoptimized: true,
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
+  // NOTE: `headers()` below is NOT applied to `output: 'export'` builds — Next
+  // ignores it and the security headers must instead be configured at the web
+  // server (Hostinger .htaccess). Kept here as the source of truth for the
+  // header set; Phase 3 will translate it into .htaccess directives.
   async headers() {
     return [
       {

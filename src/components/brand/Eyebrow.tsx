@@ -22,7 +22,7 @@ export function Eyebrow({ index, children, className }: EyebrowProps) {
       )}
     >
       <span aria-hidden="true" className="text-fg-faint">
-        //
+        {'//'}
       </span>
       {index ? <span className="text-flame">{index}</span> : null}
       <span>{children}</span>

@@ -38,7 +38,7 @@ export function TeamGrid() {
             {t('heading')}
           </h2>
         </div>
-        <p className="max-w-[44ch] text-body text-fg-muted">{t('supporting')}</p>
+        <p className="text-body max-w-[44ch] text-fg-muted">{t('supporting')}</p>
       </div>
 
       <Hairline className="mt-s5" />
@@ -60,11 +60,14 @@ export function TeamGrid() {
         {/* Hiring card — last cell in the grid */}
         <article className="hairline-t flex flex-col justify-between gap-s2 pt-s3">
           <div>
-            <p className="font-mono text-eyebrow uppercase text-fg-faint">// {t('hiring.eyebrow')}</p>
-            <p className="mt-2 font-display text-h6 font-bold tracking-tightest text-foreground">
+            <p className="font-mono text-eyebrow uppercase text-fg-faint">
+              {'// '}
+              {t('hiring.eyebrow')}
+            </p>
+            <p className="text-h6 mt-2 font-display font-bold tracking-tightest text-foreground">
               {t('hiring.title')}
             </p>
-            <p className="mt-2 max-w-[36ch] text-body text-fg-muted">{t('hiring.body')}</p>
+            <p className="text-body mt-2 max-w-[36ch] text-fg-muted">{t('hiring.body')}</p>
           </div>
           <Link
             href="/contact"

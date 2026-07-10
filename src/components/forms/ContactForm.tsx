@@ -24,22 +24,48 @@ export function ContactForm() {
 
   const onSubmit = async (data: ContactInput) => {
     setStatus('loading')
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      })
-      const json = (await res.json()) as { success: boolean; error?: string }
-      if (json.success) {
-        setStatus('success')
-        reset()
-      } else {
-        setStatus('error')
-      }
-    } catch {
-      setStatus('error')
-    }
+
+    // TODO(phase-2): wire up Web3Forms.
+    // The Next.js API route (/api/contact) was removed for the static export —
+    // static hosting (Hostinger) has no server runtime to receive the POST.
+    // Replace the block below with a fetch to https://api.web3forms.com/submit
+    // sending `access_key` + the form fields, e.g.:
+    //   const res = await fetch('https://api.web3forms.com/submit', {
+    //     method: 'POST',
+    //     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    //     body: JSON.stringify({
+    //       access_key: process.env.NEXT_PUBLIC_WEB3FORMS_KEY,
+    //       ...data,
+    //     }),
+    //   })
+    //   const json = await res.json()
+    //   setStatus(json.success ? 'success' : 'error')
+    //   if (json.success) reset()
+    //
+    // --- Original API-route submission (disabled for static export) ---
+    // try {
+    //   const res = await fetch('/api/contact', {
+    //     method: 'POST',
+    //     headers: { 'Content-Type': 'application/json' },
+    //     body: JSON.stringify(data),
+    //   })
+    //   const json = (await res.json()) as { success: boolean; error?: string }
+    //   if (json.success) {
+    //     setStatus('success')
+    //     reset()
+    //   } else {
+    //     setStatus('error')
+    //   }
+    // } catch {
+    //   setStatus('error')
+    // }
+
+    // Placeholder until Web3Forms is wired up: surface an error rather than a
+    // fake success so the form never silently drops a real inquiry.
+    // (`data`/`reset` are referenced so they survive lint until phase 2 uses them.)
+    void data
+    void reset
+    setStatus('error')
   }
 
   const fieldClass = cn(

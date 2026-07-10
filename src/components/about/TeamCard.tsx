@@ -57,9 +57,12 @@ export function TeamCard({ name, role, bio, index, inView }: TeamCardProps) {
       </div>
 
       <div className="mt-s3 space-y-1">
-        <p className="font-mono text-eyebrow uppercase tracking-meta text-flame">// {role}</p>
-        <p className="font-display text-h6 font-bold tracking-tightest text-foreground">{name}</p>
-        <p className="mt-2 text-body leading-relaxed text-fg-muted">{bio}</p>
+        <p className="font-mono text-eyebrow uppercase tracking-meta text-flame">
+          {'// '}
+          {role}
+        </p>
+        <p className="text-h6 font-display font-bold tracking-tightest text-foreground">{name}</p>
+        <p className="text-body mt-2 leading-relaxed text-fg-muted">{bio}</p>
       </div>
     </motion.article>
   )

@@ -1,4 +1,4 @@
-import { getTranslations } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { buildMetadata } from '@/lib/seo'
 import { Container } from '@/components/layout/Container'
 import { BrushDivider } from '@/components/brand/BrushDivider'
@@ -18,6 +18,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
+  setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'store.hero' })
   return buildMetadata({
     title: 'Store',
@@ -28,7 +29,8 @@ export async function generateMetadata({
 }
 
 export default async function StorePage({ params }: { params: Promise<{ locale: string }> }) {
-  await params
+  const { locale } = await params
+  setRequestLocale(locale)
 
   return (
     <main id="main-content">

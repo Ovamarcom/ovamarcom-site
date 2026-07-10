@@ -1,4 +1,4 @@
-import { getTranslations } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { buildMetadata } from '@/lib/seo'
 import { Container } from '@/components/layout/Container'
 import { ContactHero } from '@/components/contact/ContactHero'
@@ -12,6 +12,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
+  setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'contact.hero' })
   return buildMetadata({
     title: 'Contact',
@@ -22,7 +23,8 @@ export async function generateMetadata({
 }
 
 export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
-  await params
+  const { locale } = await params
+  setRequestLocale(locale)
 
   return (
     <main id="main-content">

@@ -42,7 +42,7 @@ export function Manifesto({
       {eyebrow ? (
         <span className="inline-flex items-center gap-2 font-mono text-eyebrow uppercase text-fg-subtle">
           <span aria-hidden className="text-fg-faint">
-            //
+            {'//'}
           </span>
           {index ? <span className="text-flame">{index}</span> : null}
           <span>{eyebrow}</span>

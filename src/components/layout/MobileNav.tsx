@@ -83,7 +83,7 @@ export function MobileNav({ open, onClose, links }: MobileNavProps) {
                 <Link
                   href={link.href as Parameters<typeof Link>[0]['href']}
                   onClick={onClose}
-                  className="block min-h-[44px] py-2 font-display text-h4 font-bold tracking-tightest text-foreground transition-colors duration-fast hover:text-flame focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="text-h4 block min-h-[44px] py-2 font-display font-bold tracking-tightest text-foreground transition-colors duration-fast hover:text-flame focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                   {link.label}
                 </Link>
@@ -92,7 +92,7 @@ export function MobileNav({ open, onClose, links }: MobileNavProps) {
           </nav>
           <div className="border-t border-border px-6 py-s3">
             <p className="font-mono text-eyebrow uppercase text-fg-faint">
-              // EN · GB · MMXXVI
+              {'// EN · GB · MMXXVI'}
             </p>
             <a
               href={`mailto:${CONTACT.email}`}

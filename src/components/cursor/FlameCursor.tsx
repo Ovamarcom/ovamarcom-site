@@ -43,18 +43,11 @@ export function FlameCursor() {
     }
 
     // Event delegation: any matching element anywhere in the document.
-    const isHoverable = (el: Element | null): boolean => {
-      if (!el || el === document.body) return false
-      const tag = el.tagName.toLowerCase()
-      if (tag === 'a' || tag === 'button') return true
-      if (el.getAttribute?.('role') === 'button') return true
-      if (el.getAttribute?.('data-magnetic') === 'true') return true
-      return false
-    }
-
     const onOver = (e: MouseEvent) => {
       const el = e.target as Element | null
-      hovering.current = Boolean(el?.closest?.('a, button, [role="button"], [data-magnetic="true"]'))
+      hovering.current = Boolean(
+        el?.closest?.('a, button, [role="button"], [data-magnetic="true"]'),
+      )
     }
 
     const tick = () => {

@@ -79,7 +79,7 @@ export function CinematicLoad() {
               transition={{ duration: 0.25 }}
               className="font-mono text-eyebrow uppercase text-fg-subtle"
             >
-              // OV — 001 · MMXXVI
+              {'// OV — 001 · MMXXVI'}
             </motion.span>
             <div
               className="font-display font-extrabold tracking-tightest text-foreground"
@@ -106,7 +106,7 @@ export function CinematicLoad() {
               {/* SIG-02 — flame square period */}
               <motion.span
                 aria-hidden
-                className="ml-2 inline-block bg-flame align-baseline"
+                className="ms-2 inline-block bg-flame align-baseline"
                 style={{ width: 12, height: 12, transform: 'translateY(-2px)' }}
                 initial={{ opacity: 0, scale: 0 }}
                 animate={{

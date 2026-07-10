@@ -32,7 +32,13 @@ export function buildMetadata({
   const arUrl = `${BASE_URL}/ar${cleanPath || ''}`
   const canonical = locale === 'es' ? esUrl : locale === 'ar' ? arUrl : enUrl
 
-  const ogUrl = `${BASE_URL}/${locale}/og?title=${encodeURIComponent(fullTitle)}&subtitle=${encodeURIComponent(description)}&locale=${locale}`
+  // Static export (Hostinger) cannot run the dynamic /[locale]/og ImageResponse
+  // route — that route is disabled (route.tsx.bak). Point to a single static
+  // OG image served from /public instead.
+  // TODO(phase-2): generate public/og-image.png (1200×630) — until it exists,
+  // social cards will 404 the image. A per-locale/per-page variant can be added
+  // later as static files (e.g. /og-image-es.png) if needed.
+  const ogUrl = `${BASE_URL}/og-image.png`
 
   return {
     title: fullTitle,

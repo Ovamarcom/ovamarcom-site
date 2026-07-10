@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server'
 import { Hero } from '@/components/sections/Hero'
 import { TrustStrip } from '@/components/sections/TrustStrip'
 import { WhatWeBuild } from '@/components/sections/WhatWeBuild'
@@ -8,7 +9,10 @@ import { Testimonial } from '@/components/sections/Testimonial'
 import { FinalCTA } from '@/components/sections/FinalCTA'
 import { BrushDivider } from '@/components/brand/BrushDivider'
 
-export default function HomePage() {
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params
+  setRequestLocale(locale)
+
   return (
     <>
       <Hero />

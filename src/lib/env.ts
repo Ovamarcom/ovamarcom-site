@@ -12,16 +12,17 @@ import { z } from 'zod'
  * of bug: it succeeds at returning HTTP 200 while doing nothing.
  */
 
-const isProd = process.env.NODE_ENV === 'production'
-
 export const env = createEnv({
   server: {
     NODE_ENV: z.enum(['development', 'production', 'test']),
 
-    // Resend — required in production. In dev/test it stays optional so
-    // contributors can run the site without a key.
-    RESEND_API_KEY: isProd ? z.string().min(1) : z.string().min(1).optional(),
-    CONTACT_EMAIL_TO: isProd ? z.string().email() : z.string().email().optional(),
+    // Resend — now OPTIONAL in every environment. The static export (Hostinger)
+    // has no server runtime, so the Resend-backed /api/contact route was retired
+    // (route.ts.bak). The contact form moves to Web3Forms in phase 2, which uses
+    // a NEXT_PUBLIC_* access key, not these secrets. Kept in the schema so the
+    // API route still type-checks if it is ever restored on a Node host.
+    RESEND_API_KEY: z.string().min(1).optional(),
+    CONTACT_EMAIL_TO: z.string().email().optional(),
     CONTACT_EMAIL_FROM: z.string().email().default('contact@ovamarcom.tech'),
 
     // Upstash KV — optional today (in-memory rate limit still works in dev),

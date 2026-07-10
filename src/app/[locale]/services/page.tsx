@@ -1,5 +1,5 @@
 import { buildMetadata } from '@/lib/seo'
-import { getTranslations } from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import type { Metadata } from 'next'
 import { BrushDivider } from '@/components/brand/BrushDivider'
 import { ServicesHero } from '@/components/sections/services/ServicesHero'
@@ -18,6 +18,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
+  setRequestLocale(locale)
   return buildMetadata({
     title: 'Services',
     locale,
@@ -28,7 +29,8 @@ export async function generateMetadata({
 }
 
 export default async function ServicesPage({ params }: { params: Promise<{ locale: string }> }) {
-  await params
+  const { locale } = await params
+  setRequestLocale(locale)
   const tl = await getTranslations('services.labels')
 
   return (

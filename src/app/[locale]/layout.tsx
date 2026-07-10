@@ -7,7 +7,7 @@ import {
   IBM_Plex_Sans_Arabic,
 } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
-import { getMessages, getTranslations } from 'next-intl/server'
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
@@ -104,6 +104,12 @@ export default async function LocaleLayout({ children, params }: Props) {
   if (!routing.locales.includes(locale as (typeof routing.locales)[number])) {
     notFound()
   }
+
+  // Static export: pin the locale from the route param so next-intl does NOT
+  // fall back to reading it from request headers (which forces dynamic
+  // rendering and breaks `output: 'export'`). Must run before any other
+  // next-intl server call in this render.
+  setRequestLocale(locale)
 
   const messages = await getMessages()
   const tCommon = await getTranslations({ locale, namespace: 'common' })

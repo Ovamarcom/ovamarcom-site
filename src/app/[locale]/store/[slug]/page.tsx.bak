@@ -2,6 +2,15 @@ import { Container } from '@/components/layout/Container'
 import { buildMetadata } from '@/lib/seo'
 import type { Metadata } from 'next'
 
+// Static export requires every dynamic segment to enumerate its params at
+// build time. There is no product data source yet, so no product pages are
+// pre-rendered — the /store listing still builds.
+// TODO(phase-2): return the real product slugs once the store catalog exists,
+// e.g. products.flatMap((p) => LOCALES.map((locale) => ({ locale, slug: p.slug }))).
+export function generateStaticParams(): Array<{ slug: string }> {
+  return []
+}
+
 export async function generateMetadata({
   params,
 }: {
