@@ -1,7 +1,19 @@
 import type { Metadata } from 'next'
 import { BRAND, CONTACT } from './constants'
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://ovamarcom.tech'
+/**
+ * Public origin — the one source for every absolute URL the build emits:
+ * metadataBase, canonical + hreflang tags, OG images, sitemap.xml, robots.txt.
+ *
+ * Static export: read when `next build` runs, so whatever that environment
+ * holds ships. `npm run deploy` builds from `.env.local`, which must carry the
+ * production origin — a dev `http://localhost:3000` there is how localhost
+ * reached the live sitemap and canonicals. `||` so an empty value falls back too.
+ */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://ovamarcom.tech').replace(
+  /\/+$/,
+  '',
+)
 
 interface BuildMetadataOptions {
   title?: string
@@ -16,7 +28,7 @@ interface BuildMetadataOptions {
  * Hreflang rule (Poka-Yoke): `localePrefix: 'as-needed'` means English routes
  * live at the bare URL (no `/en` prefix). The hreflang `en` URL therefore
  * MUST omit `/en` — otherwise Google crawls a 404. The previous shape was
- * `${BASE_URL}/en${path}` and was actively harmful.
+ * `${SITE_URL}/en${path}` and was actively harmful.
  */
 export function buildMetadata({
   title,
@@ -27,9 +39,9 @@ export function buildMetadata({
   const fullTitle = title ? `${title} — ${BRAND.agency}` : `${BRAND.agency} · ${BRAND.subTagline}`
 
   const cleanPath = path.startsWith('/') ? path : `/${path}`.replace(/\/$/, '')
-  const enUrl = `${BASE_URL}${cleanPath || ''}`
-  const esUrl = `${BASE_URL}/es${cleanPath || ''}`
-  const arUrl = `${BASE_URL}/ar${cleanPath || ''}`
+  const enUrl = `${SITE_URL}${cleanPath || ''}`
+  const esUrl = `${SITE_URL}/es${cleanPath || ''}`
+  const arUrl = `${SITE_URL}/ar${cleanPath || ''}`
   const canonical = locale === 'es' ? esUrl : locale === 'ar' ? arUrl : enUrl
 
   // Static export (Hostinger) cannot run the dynamic /[locale]/og ImageResponse
@@ -38,12 +50,12 @@ export function buildMetadata({
   // TODO(phase-2): generate public/og-image.png (1200×630) — until it exists,
   // social cards will 404 the image. A per-locale/per-page variant can be added
   // later as static files (e.g. /og-image-es.png) if needed.
-  const ogUrl = `${BASE_URL}/og-image.png`
+  const ogUrl = `${SITE_URL}/og-image.png`
 
   return {
     title: fullTitle,
     description,
-    metadataBase: new URL(BASE_URL),
+    metadataBase: new URL(SITE_URL),
     alternates: {
       canonical,
       languages: {
