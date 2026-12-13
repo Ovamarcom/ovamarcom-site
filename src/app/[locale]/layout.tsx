@@ -9,8 +9,6 @@ import {
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
 import { notFound } from 'next/navigation'
-import { Analytics } from '@vercel/analytics/react'
-import { SpeedInsights } from '@vercel/speed-insights/next'
 import { routing } from '@/i18n/routing'
 import { RTL_LOCALES, BRAND, COMPANY, CONTACT } from '@/lib/constants'
 import { env } from '@/lib/env'
@@ -184,8 +182,6 @@ export default async function LocaleLayout({ children, params }: Props) {
             <Footer />
           </MotionProvider>
         </NextIntlClientProvider>
-        <Analytics />
-        <SpeedInsights />
       </body>
     </html>
   )

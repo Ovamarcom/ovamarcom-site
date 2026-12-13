@@ -16,8 +16,11 @@ const withBundleAnalyzer = withBundleAnalyzerFactory({
  *     because Next.js 14 inlines runtime hydration scripts and framer-motion
  *     evaluates style strings. They will be removed once we migrate to
  *     strict-dynamic + nonce-based scripts (Next 15 has first-class support).
- *   - Vercel Analytics + Speed Insights need `va.vercel-scripts.com` and
- *     `vitals.vercel-insights.com`. Drop them when we move off Vercel.
+ *   - `connect-src` allows `https://api.web3forms.com` — the contact form POSTs
+ *     there straight from the browser (static export, no API route). Nothing
+ *     else cross-origin is fetched.
+ *   - Vercel Analytics/Speed Insights domains were removed with the move off
+ *     Vercel.
  *   - `frame-ancestors 'none'` is the structural equivalent of X-Frame-Options DENY.
  */
 const ContentSecurityPolicy = `
@@ -26,11 +29,11 @@ const ContentSecurityPolicy = `
   form-action 'self';
   frame-ancestors 'none';
   object-src 'none';
-  script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com https://vitals.vercel-insights.com;
+  script-src 'self' 'unsafe-inline' 'unsafe-eval';
   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
   img-src 'self' data: blob: https:;
   font-src 'self' data: https://fonts.gstatic.com;
-  connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com;
+  connect-src 'self' https://api.web3forms.com;
   upgrade-insecure-requests;
 `
   .replace(/\s{2,}/g, ' ')

@@ -13,6 +13,7 @@
     "test:e2e": "playwright test",
     "size": "size-limit",
     "analyze": "ANALYZE=true next build",
+    "deploy": "bash scripts/deploy.sh",
     "prepare": "husky"
   },
   "dependencies": {
@@ -25,8 +26,6 @@
     "@react-three/drei": "^9.122.0",
     "@react-three/fiber": "^8.18.0",
     "@t3-oss/env-nextjs": "^0.13.11",
-    "@vercel/analytics": "^2.0.1",
-    "@vercel/speed-insights": "^2.0.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",

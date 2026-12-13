@@ -18,9 +18,9 @@ export const env = createEnv({
 
     // Resend — now OPTIONAL in every environment. The static export (Hostinger)
     // has no server runtime, so the Resend-backed /api/contact route was retired
-    // (route.ts.bak). The contact form moves to Web3Forms in phase 2, which uses
-    // a NEXT_PUBLIC_* access key, not these secrets. Kept in the schema so the
-    // API route still type-checks if it is ever restored on a Node host.
+    // (route.ts.bak). The contact form now posts to Web3Forms from the browser
+    // (NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY below). Kept in the schema so the API
+    // route still type-checks if it is ever restored on a Node host.
     RESEND_API_KEY: z.string().min(1).optional(),
     CONTACT_EMAIL_TO: z.string().email().optional(),
     CONTACT_EMAIL_FROM: z.string().email().default('contact@ovamarcom.tech'),
@@ -41,6 +41,16 @@ export const env = createEnv({
   client: {
     NEXT_PUBLIC_SITE_URL: z.string().url().default('https://ovamarcom.tech'),
     NEXT_PUBLIC_PLAUSIBLE_DOMAIN: z.string().min(1).optional(),
+    // Contact form (Web3Forms). Public by design — inlined into the client
+    // bundle. Read directly via process.env in ContactForm; declared here so a
+    // typo'd or malformed value fails the build instead of shipping.
+    NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY: z.string().min(1).optional(),
+    // wa.me needs the full international number, digits only (no "+", spaces,
+    // or leading zero). Unset → the WhatsApp card is not rendered.
+    NEXT_PUBLIC_WHATSAPP_NUMBER: z
+      .string()
+      .regex(/^[1-9]\d{7,14}$/, 'Digits only, international format, no "+" (e.g. 447700900123)')
+      .optional(),
   },
   runtimeEnv: {
     NODE_ENV: process.env.NODE_ENV,
@@ -55,6 +65,8 @@ export const env = createEnv({
     AXIOM_DATASET: process.env.AXIOM_DATASET,
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
     NEXT_PUBLIC_PLAUSIBLE_DOMAIN: process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN,
+    NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY,
+    NEXT_PUBLIC_WHATSAPP_NUMBER: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER,
   },
   emptyStringAsUndefined: true,
 })
