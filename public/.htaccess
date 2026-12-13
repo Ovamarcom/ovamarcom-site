@@ -1,0 +1,54 @@
+# Enable rewrite engine
+RewriteEngine On
+
+# Force HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Redirect www to non-www (canonical: ovamarcom.tech)
+RewriteCond %{HTTP_HOST} ^www\.ovamarcom\.tech$ [NC]
+RewriteRule ^(.*)$ https://ovamarcom.tech/$1 [L,R=301]
+
+# Default locale (English) — rewrite bare paths to /en/
+RewriteCond %{REQUEST_URI} !^/(en|es|ar)/
+RewriteCond %{REQUEST_URI} !^/_next/
+RewriteCond %{REQUEST_URI} !^/api/
+RewriteCond %{REQUEST_URI} !\.(js|css|png|jpg|jpeg|gif|svg|ico|webp|woff|woff2|ttf|eot|xml|txt|json|webmanifest)$
+RewriteCond %{REQUEST_URI} !^/$
+RewriteRule ^(.*)$ /en/$1 [L]
+
+# Root → English homepage
+RewriteRule ^$ /en/ [L]
+
+# Custom 404
+ErrorDocument 404 /404.html
+
+# Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+# Caching
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/html "access plus 1 hour"
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# MIME types
+AddType application/manifest+json .webmanifest
+AddType image/svg+xml .svg
