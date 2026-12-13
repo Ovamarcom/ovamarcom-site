@@ -20,6 +20,7 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false)
 
   const navLinks = [
+    { href: '/' as const, label: t('home') },
     { href: '/services' as const, label: t('services') },
     { href: '/store' as const, label: t('store') },
     { href: '/about' as const, label: t('about') },
@@ -27,8 +28,10 @@ export function Header() {
   ]
 
   function isActive(href: string) {
-    // Strip locale prefix (/es, /ar) then compare
-    const stripped = pathname.replace(/^\/(es|ar)/, '') || '/'
+    // Strip locale prefix (/en, /es, /ar) then compare. Note: the static export
+    // serves the default locale at /en/ (no middleware to drop the prefix), so
+    // `en` must be stripped too — otherwise nothing is ever active on EN pages.
+    const stripped = pathname.replace(/^\/(en|es|ar)/, '') || '/'
     if (href === '/') return stripped === '/'
     return stripped.startsWith(href)
   }

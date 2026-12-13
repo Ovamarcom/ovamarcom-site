@@ -43,7 +43,7 @@ export function Footer() {
               emphasis={tf('manifestoEmphasis')}
               post={tf('manifestoPost')}
             >
-              <p className="mt-s3 max-w-prose text-body-lg text-fg-muted">{BRAND.description}</p>
+              <p className="text-body-lg mt-s3 max-w-prose text-fg-muted">{BRAND.description}</p>
             </Manifesto>
           </div>
           <div className="md:col-span-4 md:flex md:items-end md:justify-end">
@@ -66,6 +66,7 @@ export function Footer() {
             <nav aria-label="Footer studio" className="mt-s3">
               <ul className="flex flex-col gap-2">
                 {[
+                  { href: '/' as const, label: t('home') },
                   { href: '/services' as const, label: t('services') },
                   { href: '/store' as const, label: t('store') },
                   { href: '/about' as const, label: t('about') },

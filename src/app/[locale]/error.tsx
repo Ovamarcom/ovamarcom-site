@@ -11,7 +11,7 @@ export default function Error({
   const t = useTranslations('common')
 
   return (
-    <div className="flex min-h-[60vh] flex-col items-center justify-center gap-6 text-center">
+    <div className="flex min-h-[60dvh] flex-col items-center justify-center gap-6 text-center">
       <h2 className="text-2xl font-semibold text-foreground">{t('error')}</h2>
       <button
         onClick={reset}

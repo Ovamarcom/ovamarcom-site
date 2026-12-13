@@ -46,7 +46,7 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-[92vh] flex-col items-center justify-center overflow-hidden pt-20"
+      className="relative flex min-h-[92dvh] flex-col items-center justify-center overflow-hidden pt-20"
     >
       {/* Radial warmth — restrained flame bleed from centre */}
       <div
@@ -130,7 +130,9 @@ export function Hero() {
             fill="rgb(255 91 41)"
             initial={rm ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={rm ? { duration: 0 } : { delay: 1.1, duration: 0.25, ease: [0.34, 1.56, 0.64, 1] }}
+            transition={
+              rm ? { duration: 0 } : { delay: 1.1, duration: 0.25, ease: [0.34, 1.56, 0.64, 1] }
+            }
             style={{ transformOrigin: '137px 76px' }}
           />
         </motion.svg>
@@ -151,7 +153,9 @@ export function Hero() {
           style={{ fontSize: 'clamp(48px, 9vw, 112px)' }}
           initial={rm ? false : { opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={rm ? { duration: 0 } : { duration: 0.55, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          transition={
+            rm ? { duration: 0 } : { duration: 0.55, delay: 0.25, ease: [0.22, 1, 0.36, 1] }
+          }
         >
           {emphasis ? (
             <>
@@ -188,7 +192,9 @@ export function Hero() {
           className="mt-s4 flex flex-col items-center gap-3 sm:flex-row"
           initial={rm ? false : { opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={rm ? { duration: 0 } : { duration: 0.4, delay: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          transition={
+            rm ? { duration: 0 } : { duration: 0.4, delay: 0.85, ease: [0.22, 1, 0.36, 1] }
+          }
         >
           <Link
             href="/contact"

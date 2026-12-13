@@ -17,7 +17,7 @@ export default function NotFound() {
   ]
 
   return (
-    <main className="flex min-h-[90vh] items-center">
+    <main className="flex min-h-[90dvh] items-center">
       <Container>
         <div className="mx-auto max-w-xl">
           {/* 404 with brushstroke underline */}

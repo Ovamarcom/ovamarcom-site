@@ -86,7 +86,7 @@ export function ServicesHero() {
   return (
     <header
       ref={ref}
-      className="relative flex min-h-[85vh] flex-col justify-center overflow-hidden pb-16 pt-24"
+      className="relative flex min-h-[85dvh] flex-col justify-center overflow-hidden pb-16 pt-24"
     >
       <Container>
         {/* Eyebrow */}
