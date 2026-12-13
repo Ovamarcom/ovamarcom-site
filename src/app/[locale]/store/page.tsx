@@ -3,8 +3,9 @@ import { buildMetadata } from '@/lib/seo'
 import { Container } from '@/components/layout/Container'
 import { BrushDivider } from '@/components/brand/BrushDivider'
 import { StoreHero } from '@/components/store/StoreHero'
+import { QuoteBanner } from '@/components/store/QuoteBanner'
 import { DappLaunchKit } from '@/components/store/packages/DappLaunchKit'
-import { SmartContractAudit } from '@/components/store/packages/SmartContractAudit'
+import { SmartContractReview } from '@/components/store/packages/SmartContractReview'
 import { MvpSprint } from '@/components/store/packages/MvpSprint'
 import { BuildAiAgent } from '@/components/store/packages/BuildAiAgent'
 import { PackageComparison } from '@/components/store/PackageComparison'
@@ -37,28 +38,34 @@ export default async function StorePage({ params }: { params: Promise<{ locale: 
       <StoreHero />
 
       <Container>
-        <div id="packages" className="scroll-mt-24 space-y-32 pb-24">
-          <DappLaunchKit />
+        {/* #packages wraps the banner too, so the hero's "See packages" jump
+            lands on it rather than scrolling past it. */}
+        <div id="packages" className="scroll-mt-24 pb-24">
+          <QuoteBanner className="mb-16 md:mb-20" />
 
-          <BrushDivider className="opacity-20" />
+          <div className="space-y-32">
+            <DappLaunchKit />
 
-          <SmartContractAudit />
+            <BrushDivider className="opacity-20" />
 
-          <BrushDivider className="opacity-20" />
+            <SmartContractReview />
 
-          <MvpSprint />
+            <BrushDivider className="opacity-20" />
 
-          <BrushDivider className="opacity-20" />
+            <MvpSprint />
 
-          <BuildAiAgent />
+            <BrushDivider className="opacity-20" />
 
-          <BrushDivider className="opacity-30" />
+            <BuildAiAgent />
 
-          <PackageComparison />
+            <BrushDivider className="opacity-30" />
 
-          <StoreFaq />
+            <PackageComparison />
 
-          <StoreClosingCta />
+            <StoreFaq />
+
+            <StoreClosingCta />
+          </div>
         </div>
       </Container>
     </main>

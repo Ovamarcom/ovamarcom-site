@@ -3,40 +3,25 @@ import { useTranslations } from 'next-intl'
 export function PackageComparison() {
   const t = useTranslations('store.comparison')
 
-  const rows = [
-    {
-      name: t('rows.0.name'),
-      price: t('rows.0.price'),
-      delivery: t('rows.0.delivery'),
-      stack: t('rows.0.stack'),
-      bestFor: t('rows.0.bestFor'),
-    },
-    {
-      name: t('rows.1.name'),
-      price: t('rows.1.price'),
-      delivery: t('rows.1.delivery'),
-      stack: t('rows.1.stack'),
-      bestFor: t('rows.1.bestFor'),
-    },
-    {
-      name: t('rows.2.name'),
-      price: t('rows.2.price'),
-      delivery: t('rows.2.delivery'),
-      stack: t('rows.2.stack'),
-      bestFor: t('rows.2.bestFor'),
-    },
-    {
-      name: t('rows.3.name'),
-      price: t('rows.3.price'),
-      delivery: t('rows.3.delivery'),
-      stack: t('rows.3.stack'),
-      bestFor: t('rows.3.bestFor'),
-    },
-  ]
+  // No prices on the site: the "Quote" column states the quote turnaround,
+  // identical for every package.
+  const quoteTime = t('quoteTime')
+
+  const rows = [0, 1, 2, 3].map((i) => ({
+    name: t(`rows.${i}.name`),
+    delivery: t(`rows.${i}.delivery`),
+    stack: t(`rows.${i}.stack`),
+    bestFor: t(`rows.${i}.bestFor`),
+  }))
 
   return (
     <section aria-labelledby="comparison-heading">
-      <p className="mb-2 font-mono text-xs uppercase tracking-widest text-accent">{t('heading')}</p>
+      <p
+        id="comparison-heading"
+        className="mb-2 font-mono text-xs uppercase tracking-widest text-accent rtl:font-arabic rtl:text-sm rtl:normal-case rtl:tracking-normal"
+      >
+        {t('heading')}
+      </p>
 
       {/* Desktop table */}
       <div className="hidden overflow-hidden rounded-xl border border-border md:block">
@@ -46,7 +31,7 @@ export function PackageComparison() {
               {(
                 [
                   t('colPackage'),
-                  t('colPrice'),
+                  t('colQuote'),
                   t('colDelivery'),
                   t('colStack'),
                   t('colBestFor'),
@@ -54,7 +39,7 @@ export function PackageComparison() {
               ).map((col) => (
                 <th
                   key={col}
-                  className="px-5 py-4 text-start font-mono text-xs uppercase tracking-widest text-fg-subtle"
+                  className="px-5 py-4 text-start font-mono text-xs uppercase tracking-widest text-fg-subtle rtl:font-arabic rtl:text-sm rtl:normal-case rtl:tracking-normal"
                 >
                   {col}
                 </th>
@@ -68,7 +53,7 @@ export function PackageComparison() {
                 className="border-b border-border/50 transition-colors last:border-0 hover:bg-bg-elevated/30"
               >
                 <td className="px-5 py-4 font-medium">{row.name}</td>
-                <td className="px-5 py-4 font-mono text-accent">{row.price}</td>
+                <td className="px-5 py-4 font-mono text-accent">{quoteTime}</td>
                 <td className="px-5 py-4 font-mono text-fg-muted">{row.delivery}</td>
                 <td className="px-5 py-4 font-mono text-xs text-fg-muted">{row.stack}</td>
                 <td className="px-5 py-4 text-fg-muted">{row.bestFor}</td>
@@ -83,7 +68,9 @@ export function PackageComparison() {
         {rows.map((row, i) => (
           <div key={i} className="rounded-xl border border-border bg-bg-elevated/30 p-5">
             <p className="font-medium">{row.name}</p>
-            <p className="mt-1 font-mono text-lg font-semibold text-accent">{row.price}</p>
+            <p className="mt-1 font-mono text-sm text-accent">
+              {t('colQuote')} · {quoteTime}
+            </p>
             <p className="mt-1 font-mono text-xs text-fg-muted">{row.delivery}</p>
             <p className="mt-3 font-mono text-xs text-fg-subtle">{row.stack}</p>
             <p className="mt-2 text-sm text-fg-muted">{row.bestFor}</p>

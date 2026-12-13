@@ -3,10 +3,10 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { useTranslations } from 'next-intl'
-import { Check, ArrowRight } from 'lucide-react'
-import { Link } from '@/i18n/navigation'
+import { Check } from 'lucide-react'
 import { fadeUp, defaultTransition } from '@/lib/motion'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
+import { PackageQuote } from '@/components/store/PackageQuote'
 
 function FlowArc({ inView, reducedMotion }: { inView: boolean; reducedMotion: boolean }) {
   const t = useTranslations('store.packages.dappLaunchKit')
@@ -90,16 +90,12 @@ export function DappLaunchKit() {
             <p className="mt-2 text-lg text-fg-muted">{t('tagline')}</p>
           </motion.div>
 
-          <motion.div
-            className="flex items-baseline gap-4"
-            initial={reducedMotion ? false : 'hidden'}
-            animate={inView ? 'visible' : 'hidden'}
-            variants={reducedMotion ? {} : fadeUp}
-            transition={{ ...defaultTransition, delay: 0.08 }}
-          >
-            <span className="text-4xl font-semibold tracking-tight">{t('price')}</span>
-            <span className="font-mono text-sm text-fg-muted">{t('deliveryDays')}</span>
-          </motion.div>
+          <PackageQuote
+            slug="dapp-launch-kit"
+            deliveryDays={t('deliveryDays')}
+            inView={inView}
+            reducedMotion={reducedMotion}
+          />
 
           <motion.p
             className="leading-relaxed text-fg-muted"
@@ -134,23 +130,12 @@ export function DappLaunchKit() {
           </motion.div>
 
           <motion.div
-            className="flex flex-wrap items-center gap-4 border-t border-border pt-6"
+            className="border-t border-border pt-6"
             initial={reducedMotion ? false : 'hidden'}
             animate={inView ? 'visible' : 'hidden'}
             variants={reducedMotion ? {} : fadeUp}
             transition={{ ...defaultTransition, delay: 0.2 }}
           >
-            <Link
-              href="/contact?package=dapp-launch-kit"
-              className="group inline-flex items-center gap-2 font-medium text-accent hover:text-accent-hover"
-            >
-              {t('cta')}
-              <ArrowRight
-                size={15}
-                className="transition-transform group-hover:translate-x-1"
-                aria-hidden="true"
-              />
-            </Link>
             <p className="text-xs text-fg-subtle">{t('note')}</p>
           </motion.div>
         </div>
