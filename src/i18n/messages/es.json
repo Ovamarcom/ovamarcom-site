@@ -53,10 +53,6 @@
       "secondaryCta": "Ver tienda",
       "scrollCue": "Desplázate para explorar"
     },
-    "trust": {
-      "eyebrowPrefix": "La confianza de equipos que lanzan",
-      "eyebrowHighlight": "a escala real"
-    },
     "what": {
       "eyebrow": "Qué construimos",
       "heading": "Tres disciplinas. Un estudio.",
@@ -66,7 +62,7 @@
       "saasLabel": "SAAS",
       "itLabel": "SERVICIOS IT",
       "c1title": "Smart Contracts",
-      "c1desc": "Auditados, optimizados en gas y listos para mainnet.",
+      "c1desc": "Probados, revisados y optimizados en gas.",
       "c2title": "Desarrollo de dApps",
       "c2desc": "UX Web3 que el usuario no siente como Web3.",
       "c3title": "Productos SaaS",
@@ -111,21 +107,13 @@
         },
         "security": {
           "title": "Seguridad primero",
-          "body": "Todo sistema Web3 auditado. Todo SaaS con auth, RBAC, rate limits y observabilidad desde el primer día."
+          "body": "Cada contrato probado y revisado antes de mainnet. Todo SaaS con auth, RBAC, rate limits y observabilidad desde el primer día."
         },
         "global": {
           "title": "Construido para el mundo",
           "body": "i18n primero, RTL listo, multi-moneda, multi-tenant. Lanza en cualquier mercado desde el día uno."
         }
       }
-    },
-    "stats": {
-      "projects": "Proyectos entregados",
-      "clients": "Clientes atendidos",
-      "years": "Años construyendo"
-    },
-    "testimonial": {
-      "cta": "Más historias de clientes próximamente."
     },
     "cta": {
       "heading": "¿Listo para lanzar?",
@@ -144,7 +132,7 @@
       "rowSaas": "Desarrollo SaaS",
       "rowSaasMeta": "5 semanas · producción",
       "rowWeb3": "Desarrollo Web3",
-      "rowWeb3Meta": "auditado · mainnet",
+      "rowWeb3Meta": "revisado · mainnet",
       "rowMvp": "Lanzamiento MVP",
       "rowMvpMeta": "6 semanas · usuarios de pago",
       "subline": "Web3, SaaS y los sistemas detrás de ellos.",
@@ -152,7 +140,7 @@
       "saasLabel": "SAAS",
       "itLabel": "SERVICIOS IT",
       "row01": "Smart Contracts",
-      "row01Meta": "Auditado · mainnet",
+      "row01Meta": "Revisado · mainnet",
       "row02": "Desarrollo de dApps",
       "row02Meta": "Wallet UX · on-chain",
       "row03": "Productos SaaS",
@@ -172,10 +160,6 @@
       "stack": "EL STACK",
       "talkToUs": "Hablemos",
       "getMvp": "Lanzar MVP",
-      "viewCases": "Ver casos de éxito",
-      "viewAudits": "Ver auditorías",
-      "viewPlaybook": "Ver guía MVP",
-      "comingSoon": "(próximamente)",
       "viewPackages": "Ver paquetes",
       "stillUndecided": "¿AÚN INDECISO?",
       "closingTitle1": "Cuéntanos tu problema.",
@@ -200,7 +184,7 @@
       "problemHook": "La mayoría de los MVPs SaaS colapsan el día que ganan tracción.",
       "problemBody": "Construidos sin multi-tenancy, observabilidad ni rate limits — se quiebran con sus primeros 100 usuarios. La reescritura cuesta 6 meses y una ronda de Serie A.",
       "solutionTitle": "Ingeniamos SaaS que escala desde el primer día.",
-      "solutionBody": "Arquitectura multi-tenant, autenticación basada en roles, infraestructura de facturación, observabilidad y despliegue en el edge — construido sobre Next.js, Postgres y Vercel. Código auditado, typed de extremo a extremo, listo para tráfico de escala Serie.",
+      "solutionBody": "Arquitectura multi-tenant, autenticación basada en roles, infraestructura de facturación, observabilidad y despliegue en el edge — construido sobre Next.js, Postgres y Vercel. Código revisado, typed de extremo a extremo, listo para tráfico de escala Serie.",
       "outcome1Number": "1.000",
       "outcome1Suffix": "+",
       "outcome1Label": "clientes incorporados sin reescrituras",
@@ -224,14 +208,14 @@
     "web3": {
       "title": "Desarrollo Web3",
       "oneLiner": "Contratos inteligentes y dApps en los que puedes confiar.",
-      "b1": "Contratos auditados (ERC-20, ERC-721, personalizados)",
+      "b1": "Contratos revisados y probados (ERC-20, ERC-721, personalizados)",
       "b2": "Integración de wallets, lógica on-chain, indexers",
       "b3": "Solidity + viem + Foundry",
       "problemHook": "Un exploit puede borrar tu proyecto en una sola transacción.",
-      "problemBody": "La mayoría de los proyectos Web3 lanzan contratos sin auditar, integrados con frontends que filtran claves privadas, en cadenas que no entienden del todo. El costo de un error es permanente.",
+      "problemBody": "La mayoría de los proyectos Web3 lanzan contratos sin una revisión seria, integrados con frontends que filtran claves privadas, en cadenas que no entienden del todo. El costo de un error es permanente.",
       "solutionTitle": "Lanzamos contratos y dApps que puedes defender.",
-      "solutionBody": "Solidity auditado (ERC-20, ERC-721, lógica personalizada), cobertura de tests con Foundry al 100%, frontend integrado vía viem con aislamiento estricto de claves. Indexers, subgraphs y monitoreo on-chain incluidos.",
-      "outcome1Title": "Contratos auditados",
+      "solutionBody": "Solidity con revisión de seguridad (ERC-20, ERC-721, lógica personalizada), cobertura de tests con Foundry al 100%, frontend integrado vía viem con aislamiento estricto de claves. Indexers, subgraphs y monitoreo on-chain incluidos.",
+      "outcome1Title": "Contratos revisados",
       "outcome1Body": "Listos para mainnet. Sin promesas de \"lo arreglamos en producción\".",
       "outcome2Title": "Supervivencia en producción",
       "outcome2Body": "dApps que sobreviven el contacto con usuarios reales y condiciones adversariales.",
@@ -241,11 +225,11 @@
       "process1Desc": "Superficie de ataque, incentivos económicos, casos extremos.",
       "process2Label": "Implementar",
       "process2Desc": "Solidity + Foundry + tests de invariantes.",
-      "process3Label": "Auditar",
-      "process3Desc": "Slither + revisión manual + entrega a auditoría externa.",
+      "process3Label": "Revisar",
+      "process3Desc": "Slither + revisión manual + entrega a revisión de seguridad externa.",
       "process4Label": "Desplegar",
       "process4Desc": "Deploy en mainnet, monitoreo, documentación para la comunidad.",
-      "codePeekLabel": "VaultManager.sol · auditado",
+      "codePeekLabel": "VaultManager.sol · ejemplo",
       "stack": "Solidity · Foundry · viem · wagmi · The Graph · Slither · OpenZeppelin · Hardhat"
     },
     "mvp": {
@@ -282,19 +266,20 @@
     "smartContracts": {
       "title": "Desarrollo de Smart Contracts",
       "problemHook": "La mayoría de los contratos inteligentes se despliegan con vulnerabilidades sutiles.",
-      "problemBody": "Reentrancy, desbordamiento de enteros, manipulación de oráculos — los atacantes encuentran lo que los auditores no ven. Un exploit vacía el protocolo y termina el proyecto.",
-      "solutionTitle": "Escribimos contratos como los auditores escriben revisiones.",
-      "solutionBody": "Máquinas de estado limpias, control de acceso explícito, verificaciones de invariantes en cada frontera. Suite de tests Foundry al 100% de cobertura. Entrega a auditor externo antes de cualquier despliegue en mainnet.",
+      "problemBody": "Reentrancy, desbordamiento de enteros, manipulación de oráculos — los atacantes encuentran lo que los revisores no ven. Un exploit vacía el protocolo y termina el proyecto.",
+      "solutionTitle": "Escribimos contratos como los leen los revisores de seguridad.",
+      "solutionBody": "Máquinas de estado limpias, control de acceso explícito, verificaciones de invariantes en cada frontera. Suite de tests Foundry al 100% de cobertura. Entrega a revisión de seguridad externa antes de cualquier despliegue en mainnet.",
       "process1Label": "Spec y modelo de amenazas",
       "process1Desc": "Superficie de ataque, incentivos económicos, condiciones límite.",
       "process2Label": "Implementación",
       "process2Desc": "Solidity + Foundry + tests de invariantes.",
       "process3Label": "Revisión interna",
       "process3Desc": "Slither + revisión manual + análisis de gas.",
-      "process4Label": "Auditoría y despliegue",
-      "process4Desc": "Entrega a auditor externo. Despliegue en mainnet + monitoreo.",
+      "process4Label": "Revisión y despliegue",
+      "process4Desc": "Entrega a revisión de seguridad externa. Despliegue en mainnet + monitoreo.",
       "stack": "Solidity · Hardhat · Foundry · OpenZeppelin · Slither",
-      "codePeekLabel": "PaymentEscrow.sol · auditado"
+      "codePeekLabel": "PaymentEscrow.sol · ejemplo",
+      "badgeGas": "✓ Optimizado en gas"
     },
     "dapp": {
       "title": "Desarrollo de dApps",
@@ -400,9 +385,6 @@
       }
     ]
   },
-  "trustStrip": {
-    "label": "De confianza para equipos que lanzan a escala"
-  },
   "store": {
     "hero": {
       "eyebrow": "Paquetes Productizados",
@@ -410,12 +392,16 @@
       "subhead": "Alcance fijo. Precio fijo. Sin retainers. Cuatro paquetes diseñados para fundadores que se mueven rápido.",
       "cta": "Ver paquetes"
     },
+    "quote": {
+      "banner": "Alcance fijo. Plazo claro. Cotización en 24 horas.",
+      "note": "Alcance fijo. Precio confirmado en tu cotización.",
+      "cta": "Solicitar cotización"
+    },
     "packages": {
       "dappLaunchKit": {
         "tag": "WEB3",
         "name": "Dapp Launch Kit",
         "tagline": "De la conexión de wallet al mainnet — completamente desplegado.",
-        "price": "$4,800",
         "deliveryDays": "21 días",
         "description": "Todo lo que un producto Web3 necesita para salir en vivo: integración de wallet, despliegue de smart contract y un frontend pulido. Construido con Wagmi, Viem y Hardhat.",
         "includes": "Qué incluye",
@@ -430,34 +416,38 @@
         "visualStep1": "WALLET",
         "visualStep2": "CONTRACT",
         "visualStep3": "LIVE",
-        "cta": "Pedir este paquete",
         "note": "Requiere: brief del proyecto + especificación del contrato"
       },
-      "smartContractAudit": {
+      "smartContractReview": {
         "tag": "WEB3",
-        "name": "Smart Contract Audit",
+        "name": "Revisión de Contratos Inteligentes",
         "tagline": "Revisión línea por línea antes del mainnet.",
-        "price": "$1,200",
         "deliveryDays": "7 días",
-        "description": "Revisión manual de tus contratos Solidity para detectar reentrancy, overflow, control de acceso y fallos lógicos. Entregado como informe estructurado con recomendaciones de corrección.",
+        "description": "Revisión manual y automatizada de tus contratos Solidity para detectar reentrancy, overflow, control de acceso y fallos lógicos. Entregada como informe escrito de hallazgos con recomendaciones de corrección.",
         "includes": "Qué incluye",
         "items": [
-          "Revisión completa del código fuente Solidity (hasta 500 líneas)",
-          "Matriz de severidad: Crítico / Alto / Medio / Bajo",
-          "Verificación de reentrancy, overflow y control de acceso",
-          "Notas de optimización de gas",
-          "Recomendaciones de corrección (no las correcciones — las implementa tu equipo)",
-          "Informe de auditoría en PDF"
+          "Revisión de seguridad (inspección manual del código)",
+          "Verificación de buenas prácticas (estándares OpenZeppelin)",
+          "Escaneo automatizado de vulnerabilidades (Slither + Mythril)",
+          "Informe escrito de hallazgos con niveles de severidad",
+          "Recomendaciones de corrección"
         ],
-        "visualBadge": "Listo para mainnet",
-        "cta": "Pedir este paquete",
+        "visualTitle": "Informe de ejemplo",
+        "visualBadge": "Informe entregado",
+        "visualStack": "Solidity · Slither · Mythril · Revisión manual",
+        "severity": {
+          "critical": "Crítico",
+          "high": "Alto",
+          "medium": "Medio",
+          "low": "Bajo"
+        },
+        "foundCount": "{count, plural, one {# hallazgo} other {# hallazgos}}",
         "note": "Requiere: archivos fuente Solidity + contexto de despliegue"
       },
       "mvpSprint": {
         "tag": "SAAS",
         "name": "MVP Sprint",
         "tagline": "De cero a SaaS en vivo en seis semanas.",
-        "price": "$7,200",
         "deliveryDays": "42 días",
         "description": "Un producto SaaS full-stack: autenticación, base de datos, pagos y un frontend desplegado en producción. Construido con Next.js, Postgres y Stripe. Lanza algo real.",
         "includes": "Qué incluye",
@@ -475,14 +465,12 @@
         "week4": "Pagos",
         "week5": "Pulido",
         "week6": "Despliegue",
-        "cta": "Pedir este paquete",
         "note": "Requiere: brief del producto + 2 llamadas de 30 min"
       },
       "buildAiAgent": {
         "tag": "AI",
         "name": "Build AI Agent",
         "tagline": "Un agente IA funcionando en tu stack.",
-        "price": "$3,600",
         "deliveryDays": "14 días",
         "description": "Agente IA personalizado construido con LangChain o Claude API. Se integra en tu producto existente o se entrega como herramienta independiente. Gestiona flujos de trabajo reales — no demos.",
         "includes": "Qué incluye",
@@ -497,42 +485,38 @@
         "visualStep1": "OBSERVE",
         "visualStep2": "THINK",
         "visualStep3": "ACT",
-        "cta": "Pedir este paquete",
         "note": "Requiere: brief del caso de uso + acceso a API"
       }
     },
     "comparison": {
       "heading": "Comparar paquetes",
       "colPackage": "Paquete",
-      "colPrice": "Precio",
+      "colQuote": "Cotización",
+      "quoteTime": "En 24h",
       "colDelivery": "Entrega",
       "colStack": "Stack",
       "colBestFor": "Ideal para",
       "rows": [
         {
           "name": "Dapp Launch Kit",
-          "price": "$4,800",
           "delivery": "21 días",
           "stack": "Wagmi · Viem · Hardhat",
           "bestFor": "Fundadores Web3 que necesitan una Dapp en vivo"
         },
         {
-          "name": "Smart Contract Audit",
-          "price": "$1,200",
+          "name": "Revisión de Contratos Inteligentes",
           "delivery": "7 días",
-          "stack": "Solidity · Slither",
+          "stack": "Solidity · Slither · Mythril",
           "bestFor": "Equipos antes del lanzamiento en mainnet"
         },
         {
           "name": "MVP Sprint",
-          "price": "$7,200",
           "delivery": "42 días",
           "stack": "Next.js · Postgres · Stripe",
           "bestFor": "Fundadores validando una idea SaaS"
         },
         {
           "name": "Build AI Agent",
-          "price": "$3,600",
           "delivery": "14 días",
           "stack": "LangChain · Claude API",
           "bestFor": "Equipos añadiendo IA a productos existentes"
@@ -594,7 +578,7 @@
       "hiring": {
         "eyebrow": "Contratando",
         "title": "Estamos construyendo. Únete.",
-        "body": "Ingenieros senior, arquitectos contratistas, especialistas en auditoría.",
+        "body": "Ingenieros senior, arquitectos de smart contracts, revisores de seguridad.",
         "cta": "Aplica"
       },
       "members": [
@@ -628,35 +612,18 @@
     "stats": {
       "eyebrow": "En números",
       "items": [
-        { "value": "19+", "label": "Clientes atendidos" },
-        { "value": "3", "label": "Disciplinas principales" },
-        { "value": "6", "label": "Servicios productizados" },
-        { "value": "5", "label": "Ingenieros en plantilla" }
-      ]
-    },
-    "clients": {
-      "eyebrow": "Clientes",
-      "heading": "Equipos con los que hemos trabajado",
-      "names": [
-        "Mohamed Shamery",
-        "Ibrahim Saleh",
-        "Mustafa Assayed",
-        "Yacine Rahmani",
-        "Karim Mansouri",
-        "Fatima Zahra",
-        "Omar Benali",
-        "Amir Khalil",
-        "Nadia Ouali",
-        "Sofiane Cherif",
-        "Rania Mrad",
-        "Tarek Bouali",
-        "Lamine Sid",
-        "Selma Hadjadj",
-        "Bilal Menad",
-        "Yasmine Ferhat",
-        "Rachid Touil",
-        "Amira Bensalem",
-        "Houssam Keddari"
+        {
+          "value": "3",
+          "label": "Disciplinas principales"
+        },
+        {
+          "value": "6",
+          "label": "Servicios productizados"
+        },
+        {
+          "value": "5",
+          "label": "Miembros del equipo"
+        }
       ]
     },
     "why": {
@@ -694,6 +661,27 @@
       "heading": "Hablemos de tu proyecto.",
       "subhead": "Envía un mensaje o contáctanos directamente. Respondemos en un día hábil."
     },
+    "methods": {
+      "heading": "Construyamos algo juntos",
+      "sub": "Elige tu canal — respondemos en 24 horas.",
+      "email": {
+        "title": "Correo",
+        "sub": "Respuesta directa",
+        "value": "contact@ovamarcom.tech"
+      },
+      "whatsapp": {
+        "title": "WhatsApp",
+        "sub": "Respuesta rápida",
+        "value": "Chatea con nosotros",
+        "prefill": "Hola Ovamarcom, me gustaría hablar sobre un proyecto."
+      },
+      "linkedin": {
+        "title": "LinkedIn",
+        "sub": "Conectemos",
+        "value": "Ver perfil"
+      },
+      "moreLabel": "También en"
+    },
     "form": {
       "heading": "Enviar un mensaje",
       "namePlaceholder": "Tu nombre",
@@ -720,8 +708,23 @@
       "timelineFlexible": "Flexible",
       "messagePlaceholder": "Describe tu proyecto en pocas frases.",
       "submitLabel": "Enviar mensaje",
-      "successMessage": "Mensaje enviado. Te respondemos en un día hábil.",
-      "errorMessage": "Algo salió mal. Inténtalo de nuevo o escríbenos directamente."
+      "successMessage": "Gracias. Te respondemos en un día hábil.",
+      "errorMessage": "Algo salió mal. Inténtalo de nuevo o escríbenos directamente.",
+      "intro": "Un brief corto es suficiente. Cuéntanos qué estás construyendo y respondemos en un día hábil.",
+      "nameLabel": "Nombre",
+      "emailLabel": "Correo",
+      "companyLabel": "Empresa",
+      "messageLabel": "Mensaje",
+      "selectPlaceholder": "Elegir...",
+      "privacyNote": "Usamos tus datos solo para responder a este mensaje.",
+      "privacyLink": "Política de privacidad",
+      "sendingLabel": "Enviando...",
+      "sendAnother": "Enviar otro mensaje",
+      "successTitle": "Mensaje enviado",
+      "errorName": "Escribe tu nombre.",
+      "errorEmail": "Escribe un correo válido.",
+      "errorProjectType": "Elige un tipo de proyecto.",
+      "errorMessageField": "Añade un mensaje (10 caracteres como mínimo)."
     },
     "channels": {
       "heading": "O contáctanos directamente",
