@@ -1,10 +1,8 @@
 import { setRequestLocale } from 'next-intl/server'
 import { Hero } from '@/components/sections/Hero'
-import { TrustStrip } from '@/components/sections/TrustStrip'
 import { WhatWeBuild } from '@/components/sections/WhatWeBuild'
 import { Process } from '@/components/sections/Process'
 import { WhyUs } from '@/components/sections/WhyUs'
-import { Stats } from '@/components/sections/Stats'
 import { Testimonial } from '@/components/sections/Testimonial'
 import { FinalCTA } from '@/components/sections/FinalCTA'
 import { BrushDivider } from '@/components/brand/BrushDivider'
@@ -17,13 +15,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       <Hero />
       <BrushDivider className="mx-auto max-w-2xl opacity-40" />
-      <TrustStrip />
+      {/* TrustStrip (client-name marquee) and Stats (project / client
+          / year counters) removed: no written permission or proof on file. Restore
+          from git history only for names/figures that can be backed up. */}
       <WhatWeBuild />
       <BrushDivider className="mx-auto max-w-2xl opacity-40" />
       <Process />
       <WhyUs />
       <BrushDivider className="mx-auto max-w-2xl opacity-40" />
-      <Stats />
       <Testimonial />
       <BrushDivider className="mx-auto max-w-2xl opacity-40" />
       <FinalCTA />

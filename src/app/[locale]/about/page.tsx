@@ -6,7 +6,6 @@ import { AboutHero } from '@/components/about/AboutHero'
 import { MissionVision } from '@/components/about/MissionVision'
 import { TeamGrid } from '@/components/about/TeamGrid'
 import { AboutStats } from '@/components/about/AboutStats'
-import { ClientShowcase } from '@/components/about/ClientShowcase'
 import { WhyOvamarcom } from '@/components/about/WhyOvamarcom'
 import { AboutClosingCta } from '@/components/about/AboutClosingCta'
 import type { Metadata } from 'next'
@@ -47,9 +46,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
           <AboutStats />
 
-          <BrushDivider className="opacity-20" />
-
-          <ClientShowcase />
+          {/* ClientShowcase (19 client names) removed: no written permission on
+              file. Restore from git history only for clients who agreed. */}
 
           <BrushDivider className="opacity-20" />
 

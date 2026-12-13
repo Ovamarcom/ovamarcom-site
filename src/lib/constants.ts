@@ -28,12 +28,6 @@ export const CHANNELS = {
   signal: 'https://t.me/ovasignal',
 } as const
 
-export const STATS = {
-  projects: { value: 30, suffix: '+' },
-  clients: { value: 19, suffix: '+' },
-  years: { value: 3, suffix: '+' },
-} as const
-
 export const COLORS = {
   // Doctrine OV—001 · flame is the sole accent
   accent: '#FF5B29',

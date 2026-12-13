@@ -27,7 +27,15 @@ const CODE_LINES: Array<{ line: string; accent: boolean }> = [
   { line: '}', accent: false },
 ]
 
-function SolidityReveal({ inView, reducedMotion }: { inView: boolean; reducedMotion: boolean }) {
+function SolidityReveal({
+  inView,
+  reducedMotion,
+  badge,
+}: {
+  inView: boolean
+  reducedMotion: boolean
+  badge: string
+}) {
   return (
     <div className="rounded-xl border border-border bg-bg-elevated/40 p-6 md:p-8">
       <div className="mb-4 flex items-center gap-2">
@@ -61,13 +69,10 @@ function SolidityReveal({ inView, reducedMotion }: { inView: boolean; reducedMot
           </motion.div>
         ))}
       </div>
-      {/* Audit badges */}
+      {/* Badge — no third-party verification claims without a public report */}
       <div className="mt-6 flex gap-3">
         <span className="rounded border border-border px-3 py-1 font-mono text-xs text-fg-muted">
-          ✓ Audited
-        </span>
-        <span className="rounded border border-border px-3 py-1 font-mono text-xs text-fg-muted">
-          ✓ Gas optimised
+          {badge}
         </span>
       </div>
     </div>
@@ -133,7 +138,11 @@ export function SmartContractSection() {
           <p className="mb-4 font-mono text-xs uppercase tracking-widest text-accent">
             {ts('codePeekLabel')}
           </p>
-          <SolidityReveal inView={codeInView} reducedMotion={reducedMotion} />
+          <SolidityReveal
+            inView={codeInView}
+            reducedMotion={reducedMotion}
+            badge={ts('badgeGas')}
+          />
         </div>
 
         {/* Process */}
@@ -167,9 +176,6 @@ export function SmartContractSection() {
               aria-hidden="true"
             />
           </Link>
-          <span className="text-sm text-fg-muted">
-            {tl('viewAudits')} <span className="text-xs text-fg-subtle">{tl('comingSoon')}</span>
-          </span>
         </div>
       </div>
     </ServiceSectionShell>

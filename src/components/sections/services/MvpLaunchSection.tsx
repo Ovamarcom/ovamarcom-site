@@ -192,9 +192,6 @@ export function MvpLaunchSection() {
               aria-hidden="true"
             />
           </Link>
-          <span className="text-sm text-fg-muted">
-            {tl('viewPlaybook')} <span className="text-xs text-fg-subtle">{tl('comingSoon')}</span>
-          </span>
         </div>
       </div>
     </ServiceSectionShell>

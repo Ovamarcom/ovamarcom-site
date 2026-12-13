@@ -6,25 +6,22 @@ import { useTranslations } from 'next-intl'
 import { fadeUp, defaultTransition } from '@/lib/motion'
 import { useReducedMotion } from '@/hooks/useReducedMotion'
 
+// Only figures the site itself can back up (disciplines, services, team size).
+// Counts that cannot be backed up (e.g. number of clients) were removed.
 export function AboutStats() {
   const t = useTranslations('about.stats')
   const reducedMotion = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, margin: '-10%' })
 
-  const items = [
-    { value: t('items.0.value'), label: t('items.0.label') },
-    { value: t('items.1.value'), label: t('items.1.label') },
-    { value: t('items.2.value'), label: t('items.2.label') },
-    { value: t('items.3.value'), label: t('items.3.label') },
-  ]
+  const items = t.raw('items') as Array<{ value: string; label: string }>
 
   return (
     <section ref={ref} aria-label={t('eyebrow')}>
       <p className="mb-10 font-mono text-xs uppercase tracking-widest text-accent">
         {t('eyebrow')}
       </p>
-      <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
+      <div className="grid grid-cols-3 gap-6 md:gap-8">
         {items.map((item, i) => (
           <motion.div
             key={i}

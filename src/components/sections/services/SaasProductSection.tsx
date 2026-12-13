@@ -200,9 +200,6 @@ export function SaasProductSection() {
               aria-hidden="true"
             />
           </Link>
-          <span className="text-sm text-fg-muted">
-            {tl('viewCases')} <span className="text-xs text-fg-subtle">{tl('comingSoon')}</span>
-          </span>
         </div>
       </div>
     </ServiceSectionShell>
