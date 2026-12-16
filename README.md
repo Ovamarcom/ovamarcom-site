@@ -1,134 +1,91 @@
 # Ovamarcom Web
 
-Production-grade website for Ovamarcom — "Best in MENA" tier. Built with Next.js 14 App Router, next-intl, Tailwind CSS, and framer-motion.
+The production site for [ovamarcom.tech](https://ovamarcom.tech).
+
+Next.js 14 (App Router) exported as a fully static site and served from Hostinger shared hosting, with next-intl for three locales (`en`, `es`, `ar`), Tailwind CSS, framer-motion for motion, React Three Fiber for the lazy-loaded scene shell, and shadcn/radix primitives for the UI.
+
+Because the build is a static export (`output: 'export'`), production has no Node runtime:
+
+- no API routes (`src/app/api/contact/route.ts` is kept as `route.ts.bak`),
+- no Next middleware (`src/middleware.ts.bak`),
+- no image optimizer (`images.unoptimized`),
+- security headers are applied by `public/.htaccess`, not by `headers()` in `next.config.mjs`.
+
+## Requirements
+
+- Node 20 (`.nvmrc`)
+- pnpm
 
 ## Setup
 
 ```bash
 pnpm install
 cp .env.example .env.local
-# Fill NEXT_PUBLIC_SITE_URL, optionally RESEND_API_KEY
+# fill NEXT_PUBLIC_SITE_URL, and NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY for the contact form
 pnpm dev
 ```
 
 ## Scripts
 
-| Script           | Description              |
-| ---------------- | ------------------------ |
-| `pnpm dev`       | Start development server |
-| `pnpm build`     | Production build         |
-| `pnpm start`     | Start production server  |
-| `pnpm lint`      | ESLint check             |
-| `pnpm typecheck` | TypeScript type check    |
-| `pnpm format`    | Prettier format          |
-| `pnpm test`      | Unit tests (Vitest)      |
-| `pnpm test:e2e`  | E2E tests (Playwright)   |
-| `pnpm size`      | Bundle size check        |
-| `pnpm analyze`   | Bundle analyzer          |
+| Script           | Description                       |
+| ---------------- | --------------------------------- |
+| `pnpm dev`       | Start the development server      |
+| `pnpm build`     | Production build (static `out/`)  |
+| `pnpm lint`      | ESLint check                      |
+| `pnpm typecheck` | TypeScript type check             |
+| `pnpm format`    | Prettier format                   |
+| `pnpm test`      | Unit tests (Vitest)               |
+| `pnpm test:e2e`  | End-to-end tests (Playwright)     |
+| `pnpm size`      | Bundle size check (size-limit)    |
+| `pnpm analyze`   | Bundle analyzer                   |
+| `npm run deploy` | Build and deploy, gated (DEPLOY.md) |
 
 ## Structure
 
 ```
 src/
-├── app/[locale]/      # Next.js App Router pages
+├── app/[locale]/      # App Router pages, one tree for all locales
 ├── components/
 │   ├── brand/         # Wordmark, SymbolMark, BrushDivider, Underline
 │   ├── layout/        # Header, Footer, Container, LanguageSwitcher, MobileNav
 │   ├── cursor/        # Custom cursor (desktop only)
-│   ├── command/       # ⌘K Command Palette
+│   ├── command/       # ⌘K command palette
 │   ├── motion/        # MotionProvider (reduced-motion context)
-│   ├── three/         # R3F SceneShell (lazy-loaded, Prompt 2+)
+│   ├── three/         # R3F SceneShell, lazy-loaded
 │   ├── forms/         # ContactForm + contactSchema
 │   └── ui/            # shadcn primitives
-├── i18n/              # next-intl config + messages (en, es, ar)
+├── i18n/              # next-intl config, routing and messages (en, es, ar)
 ├── lib/               # utils, constants, env, motion, seo, analytics
 ├── hooks/             # useScrolled, useReducedMotion, useMediaQuery
-├── data/              # Type stubs (content added in Prompt 2+)
+├── data/              # Typed content stubs
 ├── styles/            # tokens.css (CSS variables)
 └── types/             # Shared TypeScript types
+public/                # static assets and .htaccess (security headers)
+scripts/               # deploy.sh
+deploy/                # nginx and server-side configuration
+docs/                  # engineering notes and doctrine
 ```
 
-## Environment Variables
+## Environment variables
 
-| Variable               | Required | Description                                       |
-| ---------------------- | -------- | ------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL` | Yes      | Full URL (`https://ovamarcom.tech`)               |
-| `RESEND_API_KEY`       | No       | Email sending from contact form                   |
-| `CONTACT_EMAIL_TO`     | No       | Destination email (default: hello@ovamarcom.tech) |
+| Variable                            | Required | Description                                                                                              |
+| ----------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`              | Yes      | Production origin, e.g. `https://ovamarcom.tech`. Baked in at build time into canonical tags, sitemap, robots and JSON-LD. |
+| `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`  | For the contact form | Web3Forms key. Public by design: the form posts to `api.web3forms.com` from the browser, since a static export has no server route. |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER`       | No       | International format, digits only. Empty hides the WhatsApp card on `/contact` so no dead link ships.     |
+| `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`      | No       | Analytics domain.                                                                                        |
 
-## Post-Launch Setup
+Legacy, Node-only: `RESEND_API_KEY`, `CONTACT_EMAIL_TO`, `CONTACT_EMAIL_FROM`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `REDIS_URL`, `SENTRY_DSN`, `AXIOM_TOKEN`, `AXIOM_DATASET`. They only matter if the app is ever redeployed to a Node host.
 
-Complete these steps after first deploy to Vercel.
+## Deploy
 
-### 1. Set environment variables
+`npm run deploy` runs `scripts/deploy.sh`: build, rsync dry-run, a mandatory confirmation gate, the real rsync over SSH, then an HTTP check against the live origin. The dry-run and the preserved server folders (`fox/`, `ovacar/`, which share the same `public_html`) are documented in [DEPLOY.md](DEPLOY.md).
 
-```bash
-# Contact form email delivery
-vercel env add RESEND_API_KEY production
-# → paste your key from resend.com/api-keys
+There is no CI/CD auto-deploy. A commit and a deploy are separate, deliberate steps.
 
-vercel env add CONTACT_EMAIL_TO production
-# → contact@ovamarcom.tech
+## Decisions log
 
-vercel env add NEXT_PUBLIC_SITE_URL production
-# → https://ovamarcom.tech
-```
-
-### 2. Upgrade rate limiter (important for multi-instance)
-
-The contact form uses an in-memory rate limiter (`src/app/api/contact/route.ts:4`).
-Under Vercel's serverless model each cold-start gets its own Map — the limit is ineffective across instances.
-
-Replace with [Upstash Redis](https://upstash.com) for production reliability:
-
-```bash
-pnpm add @upstash/ratelimit @upstash/redis
-vercel env add UPSTASH_REDIS_REST_URL production
-vercel env add UPSTASH_REDIS_REST_TOKEN production
-```
-
-Then update `route.ts` following the TODO comment at line 4.
-
-### 3. Connect domain in Vercel
-
-1. Vercel Dashboard → Project → Settings → Domains → Add `ovamarcom.tech`
-2. Add DNS records at your registrar:
-
-| Type  | Name | Value                  |
-| ----- | ---- | ---------------------- |
-| A     | @    | `76.76.21.21`          |
-| CNAME | www  | `cname.vercel-dns.com` |
-
-3. Wait for propagation (~5 min), Vercel auto-provisions TLS.
-
-### 4. Verify after deploy
-
-```bash
-curl -I https://ovamarcom.tech          # 200
-curl -I https://ovamarcom.tech/ar       # 200, dir=rtl
-curl -I https://ovamarcom.tech/api/contact  # 405 (GET not allowed — correct)
-```
-
----
-
-## Decisions Log
-
-- **Fonts**: Geist Mono loaded as local font (not exported by next/font/google in Next.js 14)
-- **Social icons**: lucide-react v1 removed Twitter/Github brand icons; replaced with ExternalLink/Code2
-- **vitest**: Pinned to v2 (v4 requires rolldown native binary not available in this env)
-- **jsdom**: Pinned to v24 (v29 has ESM incompatibility with @exodus/bytes)
-- **eslint-plugin-tailwindcss**: Pinned to 3.17.5 (3.18.x has resolution bug in pnpm)
-- **shamefully-hoist**: Required for eslint-plugin-tailwindcss to resolve tailwindcss
-- **Tailwind classnames-order**: Disabled in ESLint (handled by prettier-plugin-tailwindcss)
-- **R3F**: @react-three/fiber@8 + @react-three/drei@9 (React 18 compatible builds)
-
-## Brand
-
-- Primary: `#D74628` (vermilion — pixel-verified). Use sparingly: CTAs, stats, wordmark dot.
-- Dark only. No light mode in v1.
-- Logical CSS properties throughout: `ms-/me-/ps-/pe-/text-start/text-end`
-
-## i18n
-
-- `en` (default, no prefix) / `/es` / `/ar` (RTL, IBM Plex Sans Arabic)
-- All components tested in Arabic before declaring done.
+- **Fonts**: Geist Mono loaded as a local font (Next.js 14 does not export it through `next/font/google`).
+- **Social icons**: lucide-react v1 dropped the Twitter/GitHub brand icons, so `ExternalLink` / `Code2` are used instead.
+- **vitest**: pinned to v2; v4 needs a rolldown native binary that is not available in this environment.
+- **Static export**: moving off Vercel removed the API route, the middleware and the image optimizer, and moved the contact form to a browser-side Web3Forms POST.
