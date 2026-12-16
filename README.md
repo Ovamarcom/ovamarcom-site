@@ -27,17 +27,17 @@ pnpm dev
 
 ## Scripts
 
-| Script           | Description                       |
-| ---------------- | --------------------------------- |
-| `pnpm dev`       | Start the development server      |
-| `pnpm build`     | Production build (static `out/`)  |
-| `pnpm lint`      | ESLint check                      |
-| `pnpm typecheck` | TypeScript type check             |
-| `pnpm format`    | Prettier format                   |
-| `pnpm test`      | Unit tests (Vitest)               |
-| `pnpm test:e2e`  | End-to-end tests (Playwright)     |
-| `pnpm size`      | Bundle size check (size-limit)    |
-| `pnpm analyze`   | Bundle analyzer                   |
+| Script           | Description                         |
+| ---------------- | ----------------------------------- |
+| `pnpm dev`       | Start the development server        |
+| `pnpm build`     | Production build (static `out/`)    |
+| `pnpm lint`      | ESLint check                        |
+| `pnpm typecheck` | TypeScript type check               |
+| `pnpm format`    | Prettier format                     |
+| `pnpm test`      | Unit tests (Vitest)                 |
+| `pnpm test:e2e`  | End-to-end tests (Playwright)       |
+| `pnpm size`      | Bundle size check (size-limit)      |
+| `pnpm analyze`   | Bundle analyzer                     |
 | `npm run deploy` | Build and deploy, gated (DEPLOY.md) |
 
 ## Structure
@@ -68,12 +68,12 @@ docs/                  # engineering notes and doctrine
 
 ## Environment variables
 
-| Variable                            | Required | Description                                                                                              |
-| ----------------------------------- | -------- | -------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`              | Yes      | Production origin, e.g. `https://ovamarcom.tech`. Baked in at build time into canonical tags, sitemap, robots and JSON-LD. |
-| `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`  | For the contact form | Web3Forms key. Public by design: the form posts to `api.web3forms.com` from the browser, since a static export has no server route. |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER`       | No       | International format, digits only. Empty hides the WhatsApp card on `/contact` so no dead link ships.     |
-| `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`      | No       | Analytics domain.                                                                                        |
+| Variable                           | Required             | Description                                                                                                                         |
+| ---------------------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`             | Yes                  | Production origin, e.g. `https://ovamarcom.tech`. Baked in at build time into canonical tags, sitemap, robots and JSON-LD.          |
+| `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` | For the contact form | Web3Forms key. Public by design: the form posts to `api.web3forms.com` from the browser, since a static export has no server route. |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER`      | No                   | International format, digits only. Empty hides the WhatsApp card on `/contact` so no dead link ships.                               |
+| `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`     | No                   | Analytics domain.                                                                                                                   |
 
 Legacy, Node-only: `RESEND_API_KEY`, `CONTACT_EMAIL_TO`, `CONTACT_EMAIL_FROM`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`, `REDIS_URL`, `SENTRY_DSN`, `AXIOM_TOKEN`, `AXIOM_DATASET`. They only matter if the app is ever redeployed to a Node host.
 
