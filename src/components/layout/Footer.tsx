@@ -252,7 +252,7 @@ export function Footer() {
       {/* 6 · Giant wordmark watermark — bleeds beyond the container by design */}
       <div
         aria-hidden="true"
-        className="pointer-events-none -mb-[5%] flex items-end justify-center overflow-hidden"
+        className="pointer-events-none mb-[-5%] flex items-end justify-center overflow-hidden"
       >
         <span className="ova-watermark">OVAMARCOM</span>
       </div>
