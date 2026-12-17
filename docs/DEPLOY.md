@@ -101,13 +101,13 @@ sudo systemctl list-timers | grep certbot
 
 ## 5 · GitHub Secrets (Settings → Secrets and variables → Actions)
 
-| Secret | Value |
-|--------|-------|
-| `HOSTINGER_HOST` | VPS IP or hostname |
-| `HOSTINGER_USER` | non-root sudo user |
-| `HOSTINGER_SSH_KEY` | private key with deploy access |
-| `HOSTINGER_PORT` | SSH port (22 unless changed) |
-| `NEXT_PUBLIC_SITE_URL` | `https://ovamarcom.tech` |
+| Secret                 | Value                          |
+| ---------------------- | ------------------------------ |
+| `HOSTINGER_HOST`       | VPS IP or hostname             |
+| `HOSTINGER_USER`       | non-root sudo user             |
+| `HOSTINGER_SSH_KEY`    | private key with deploy access |
+| `HOSTINGER_PORT`       | SSH port (22 unless changed)   |
+| `NEXT_PUBLIC_SITE_URL` | `https://ovamarcom.tech`       |
 
 ## 6 · DNS cutover from Vercel
 
@@ -133,12 +133,12 @@ sudo systemctl list-timers | grep certbot
 
 ## 8 · Operating notes
 
-| Task | Command |
-|------|---------|
+| Task                 | Command                                        |
+| -------------------- | ---------------------------------------------- |
 | Zero-downtime reload | `pm2 reload ecosystem.config.cjs --update-env` |
-| Tail logs | `pm2 logs ovamarcom-web` |
-| Process monitor | `pm2 monit` |
+| Tail logs            | `pm2 logs ovamarcom-web`                       |
+| Process monitor      | `pm2 monit`                                    |
 | Restart Nginx safely | `sudo nginx -t && sudo systemctl reload nginx` |
-| Test cert renewal | `sudo certbot renew --dry-run` |
-| Rotate Redis | `sudo systemctl restart redis-server` |
-| Update Node | `nvm install --lts && pm2 restart all` |
+| Test cert renewal    | `sudo certbot renew --dry-run`                 |
+| Rotate Redis         | `sudo systemctl restart redis-server`          |
+| Update Node          | `nvm install --lts && pm2 restart all`         |
