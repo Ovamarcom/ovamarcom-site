@@ -31,7 +31,12 @@ function memVerdict(key: string): Verdict {
   const entry = memMap.get(key)
   if (!entry || now > entry.resetAt) {
     memMap.set(key, { count: 1, resetAt: now + HOURLY_WINDOW_MS })
-    return { allowed: true, limit: HOURLY_LIMIT, remaining: HOURLY_LIMIT - 1, reset: now + HOURLY_WINDOW_MS }
+    return {
+      allowed: true,
+      limit: HOURLY_LIMIT,
+      remaining: HOURLY_LIMIT - 1,
+      reset: now + HOURLY_WINDOW_MS,
+    }
   }
   if (entry.count >= HOURLY_LIMIT) {
     return { allowed: false, limit: HOURLY_LIMIT, remaining: 0, reset: entry.resetAt }
