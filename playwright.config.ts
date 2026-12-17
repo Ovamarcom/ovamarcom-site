@@ -25,8 +25,14 @@ export default defineConfig({
   },
   projects: [
     { name: 'en-desktop', use: { ...devices['Desktop Chrome'] } },
-    { name: 'es-desktop', use: { ...devices['Desktop Chrome'], baseURL: 'http://127.0.0.1:3000/es' } },
-    { name: 'ar-desktop', use: { ...devices['Desktop Chrome'], baseURL: 'http://127.0.0.1:3000/ar' } },
+    {
+      name: 'es-desktop',
+      use: { ...devices['Desktop Chrome'], baseURL: 'http://127.0.0.1:3000/es' },
+    },
+    {
+      name: 'ar-desktop',
+      use: { ...devices['Desktop Chrome'], baseURL: 'http://127.0.0.1:3000/ar' },
+    },
     { name: 'en-mobile', use: { ...devices['iPhone 14'] } },
     { name: 'ar-mobile', use: { ...devices['iPhone 14'], baseURL: 'http://127.0.0.1:3000/ar' } },
   ],
