@@ -551,44 +551,6 @@
       "heading": "Software that outlives the sprint.",
       "body": "We want every product we touch to still be running — and scaling — three years after handoff. That means no shortcuts on architecture, no throwaway code, no vanity features."
     },
-    "team": {
-      "eyebrow": "The Builders",
-      "heading": "Engineers and architects. Not consultants.",
-      "supporting": "We write production code. Every system has an author.",
-      "hiring": {
-        "eyebrow": "Hiring",
-        "title": "We're Building. Join us.",
-        "body": "Senior engineers, contract architects, security reviewers.",
-        "cta": "Apply"
-      },
-      "members": [
-        {
-          "name": "Mr. Ghali",
-          "role": "Chief Executive Officer",
-          "bio": "Founder. Sets direction, closes deals, and keeps the studio accountable to quality."
-        },
-        {
-          "name": "Abdenour",
-          "role": "VP of Operations",
-          "bio": "Keeps every project on track. Owns delivery, client communication, and studio process."
-        },
-        {
-          "name": "Sayed",
-          "role": "Chief Technology Officer",
-          "bio": "Architecture, infrastructure, and technical standards. Reviews every system before it ships."
-        },
-        {
-          "name": "Med Amine Brighal",
-          "role": "Engineering",
-          "bio": "Full-stack engineer. Builds the frontend and backend systems that power client products."
-        },
-        {
-          "name": "Rama",
-          "role": "Content & Brand",
-          "bio": "Voice, copy, and visual consistency. Keeps the brand honest across every touchpoint."
-        }
-      ]
-    },
     "stats": {
       "eyebrow": "By the numbers",
       "items": [
@@ -599,10 +561,6 @@
         {
           "value": "6",
           "label": "Productized services"
-        },
-        {
-          "value": "5",
-          "label": "Team members"
         }
       ]
     },

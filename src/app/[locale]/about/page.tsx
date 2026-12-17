@@ -4,7 +4,6 @@ import { Container } from '@/components/layout/Container'
 import { BrushDivider } from '@/components/brand/BrushDivider'
 import { AboutHero } from '@/components/about/AboutHero'
 import { MissionVision } from '@/components/about/MissionVision'
-import { TeamGrid } from '@/components/about/TeamGrid'
 import { AboutStats } from '@/components/about/AboutStats'
 import { WhyOvamarcom } from '@/components/about/WhyOvamarcom'
 import { AboutClosingCta } from '@/components/about/AboutClosingCta'
@@ -40,9 +39,9 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
           <BrushDivider className="opacity-20" />
 
-          <TeamGrid />
-
-          <BrushDivider className="opacity-20" />
+          {/* TeamGrid (five team cards) removed: the roster, roles and bios
+              could not be confirmed as the real team, and the "5 team members"
+              figure went with it. Restore only with real names, roles and bios. */}
 
           <AboutStats />
 

@@ -551,44 +551,6 @@
       "heading": "Software que sobrevive al sprint.",
       "body": "Queremos que cada producto que tocamos siga funcionando — y escalando — tres años después del handoff. Eso significa no tomar atajos en la arquitectura, no escribir código desechable, no añadir funcionalidades de vanidad."
     },
-    "team": {
-      "eyebrow": "Los Constructores",
-      "heading": "Ingenieros y arquitectos. No consultores.",
-      "supporting": "Escribimos código de producción. Cada sistema tiene un autor.",
-      "hiring": {
-        "eyebrow": "Contratando",
-        "title": "Estamos construyendo. Únete.",
-        "body": "Ingenieros senior, arquitectos de smart contracts, revisores de seguridad.",
-        "cta": "Aplica"
-      },
-      "members": [
-        {
-          "name": "Mr. Ghali",
-          "role": "Director Ejecutivo",
-          "bio": "Fundador. Define la dirección, cierra acuerdos y mantiene al estudio comprometido con la calidad."
-        },
-        {
-          "name": "Abdenour",
-          "role": "VP de Operaciones",
-          "bio": "Mantiene cada proyecto en marcha. Responsable de la entrega, la comunicación con clientes y el proceso del estudio."
-        },
-        {
-          "name": "Sayed",
-          "role": "Director de Tecnología",
-          "bio": "Arquitectura, infraestructura y estándares técnicos. Revisa cada sistema antes de que salga."
-        },
-        {
-          "name": "Med Amine Brighal",
-          "role": "Ingeniería",
-          "bio": "Ingeniero full-stack. Construye los sistemas frontend y backend que impulsan los productos de los clientes."
-        },
-        {
-          "name": "Rama",
-          "role": "Contenido y Marca",
-          "bio": "Voz, copy y consistencia visual. Mantiene la marca honesta en cada punto de contacto."
-        }
-      ]
-    },
     "stats": {
       "eyebrow": "En números",
       "items": [
@@ -599,10 +561,6 @@
         {
           "value": "6",
           "label": "Servicios productizados"
-        },
-        {
-          "value": "5",
-          "label": "Miembros del equipo"
         }
       ]
     },
