@@ -3,9 +3,9 @@ set -euo pipefail
 
 # ===== Config =====
 SSH_HOST="ovamarcom-hostinger"
-REMOTE_PATH="/home/u885331414/domains/ovamarcom.tech/public_html"
+REMOTE_PATH="/home/USER/domains/example.com/public_html"
 LOCAL_BUILD="./out"
-PRESERVE=("fox" "ovacar")  # folders on server to NEVER touch
+PRESERVE=("other-project-a" "other-project-b")  # folders on the server to NEVER touch
 
 # ===== Colors =====
 GREEN='\033[0;32m'; RED='\033[0;31m'; YELLOW='\033[1;33m'; NC='\033[0m'

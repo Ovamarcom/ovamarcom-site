@@ -31,40 +31,43 @@ Anything other than exactly `yes` at Step 3 cancels the deploy (exit 0, no chang
 
 - **Confirmation gate is mandatory.** No `--yes` flag, no auto-push. You always
   see the dry-run diff _before_ deciding.
-- **Preserved folders — never touched:** `fox/` and `ovacar/` (other projects
-  living under the same `public_html`). They are passed to rsync as
-  `--exclude=/fox --exclude=/ovacar`, so `--delete` cannot remove them and they
-  are never re-uploaded. Verified via dry-run: they appear in neither the
+- **Preserved folders — never touched:** the entries in `PRESERVE` in
+  `scripts/deploy.sh` (shown here as `other-project-a/` and `other-project-b/`,
+  other projects living under the same `public_html`). Each one is passed to
+  rsync as `--exclude=/<name>`, so `--delete` cannot remove it and it is never
+  re-uploaded. Verified via dry-run: they appear in neither the
   transfer nor the deletion set.
 - **`--delete` is intentional.** It removes stale files from previous builds
   (e.g. old hashed `_next/static/*` chunks) so the server exactly mirrors `out/`.
   Because of the excludes above, deletion is scoped to the app's own files only.
 
-> To preserve additional server folders, add them to the `PRESERVE=("fox" "ovacar")`
-> array near the top of `scripts/deploy.sh`. Each entry becomes an `--exclude=/<name>`.
+> To preserve additional server folders, add them to the `PRESERVE=(...)` array
+> near the top of `scripts/deploy.sh`. Each entry becomes an `--exclude=/<name>`.
 
 ---
 
 ## Connection details
 
-The script connects via the SSH alias **`ovamarcom-hostinger`** (defined in
-`~/.ssh/config`), so no host/port/user lives in the repo.
+The script connects through the SSH alias **`ovamarcom-hostinger`**. The alias is
+defined in `~/.ssh/config` on the deploying machine, so the host, port and user
+stay out of the repo. The values below are placeholders: replace them with the
+ones from your hosting account.
 
-|             |                                                       |
-| ----------- | ----------------------------------------------------- |
-| Host        | `82.29.191.41`                                        |
-| Port        | `65002`                                               |
-| User        | `u885331414`                                          |
-| Remote path | `/home/u885331414/domains/ovamarcom.tech/public_html` |
-| Local build | `./out`                                               |
+|             |                                              |
+| ----------- | -------------------------------------------- |
+| Host        | `SERVER_IP`                                  |
+| Port        | `SSH_PORT`                                   |
+| User        | `USER`                                       |
+| Remote path | `/home/USER/domains/example.com/public_html` |
+| Local build | `./out`                                      |
 
 `~/.ssh/config` entry:
 
 ```sshconfig
 Host ovamarcom-hostinger
-  HostName 82.29.191.41
-  Port 65002
-  User u885331414
+  HostName SERVER_IP
+  Port SSH_PORT
+  User USER
   IdentityFile ~/.ssh/id_ed25519
   ServerAliveInterval 60
 ```
@@ -82,10 +85,10 @@ If setting up a **new machine**, reproduce the passwordless flow:
 ssh-keygen -t ed25519 -C "ovamarcom-deploy" -f ~/.ssh/id_ed25519 -N ""
 
 # 2. Install the public key on the server (enter the SSH password once)
-ssh-copy-id -p 65002 u885331414@82.29.191.41
+ssh-copy-id -p SSH_PORT USER@SERVER_IP
 
 # 3. Confirm passwordless login
-ssh -p 65002 u885331414@82.29.191.41 "echo connected"   # → "connected", no prompt
+ssh -p SSH_PORT USER@SERVER_IP "echo connected"   # → "connected", no prompt
 
 # 4. Add the ~/.ssh/config block shown above, then:
 ssh ovamarcom-hostinger "echo connected"                 # → works via the alias
@@ -110,7 +113,7 @@ ssh ovamarcom-hostinger "echo connected"                 # → works via the ali
 | Prompts for an SSH password          | Public key not installed — rerun `ssh-copy-id` (setup step 2).                                       |
 | `Host ovamarcom-hostinger not found` | Missing `~/.ssh/config` block — add it (setup step 4).                                               |
 | `✗ Build failed — ./out not found`   | `next build` errored above; fix the build, then rerun.                                               |
-| Dry-run lists `fox/` or `ovacar/`    | **Stop.** The excludes aren't applying — do not type `yes`; check `PRESERVE` in `scripts/deploy.sh`. |
+| Dry-run lists a preserved folder     | **Stop.** The excludes aren't applying — do not type `yes`; check `PRESERVE` in `scripts/deploy.sh`. |
 | Step 5 HTTP not `200`/`3xx`          | Hostinger/DNS/`.htaccess` issue — files uploaded, but check the server config.                       |
 
 ---
