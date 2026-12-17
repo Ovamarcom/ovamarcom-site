@@ -1,5 +1,7 @@
 # Rollback playbook
 
+> **Status note.** This playbook covers the VPS/PM2 deployment described in [DEPLOY.md](DEPLOY.md). The current deployment is a static export uploaded with `scripts/deploy.sh`; for that path the rollback is re-uploading a previous build. See [DEPLOY.md](../DEPLOY.md) at the repository root.
+
 If the new release is broken or degraded, follow these — in order of preference.
 
 ## Option A · Git revert + redeploy (cleanest)

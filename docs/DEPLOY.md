@@ -1,5 +1,7 @@
 # Deployment · Hostinger VPS
 
+> **Status note.** This document describes an earlier plan to run the site on a Hostinger VPS with Node, PM2 and Nginx. The site now ships as a Next.js static export to Hostinger shared hosting, uploaded with `scripts/deploy.sh`. See [DEPLOY.md](../DEPLOY.md) at the repository root for the current process.
+
 Production runtime: Hostinger VPS · Ubuntu LTS · Node 20 · pnpm 9 · PM2 cluster · Nginx · Let's Encrypt.
 
 This document is the only acceptable source of truth for deployment. If a step here is wrong, fix the document — never the live server out-of-band.

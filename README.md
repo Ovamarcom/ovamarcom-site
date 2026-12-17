@@ -79,9 +79,20 @@ Legacy, Node-only: `RESEND_API_KEY`, `CONTACT_EMAIL_TO`, `CONTACT_EMAIL_FROM`, `
 
 ## Deploy
 
-`npm run deploy` runs `scripts/deploy.sh`: build, rsync dry-run, a mandatory confirmation gate, the real rsync over SSH, then an HTTP check against the live origin. The dry-run and the preserved server folders (`fox/`, `ovacar/`, which share the same `public_html`) are documented in [DEPLOY.md](DEPLOY.md).
+`npm run deploy` runs `scripts/deploy.sh`: build, rsync dry-run, a mandatory confirmation gate, the real rsync over SSH, then an HTTP check against the live origin. The dry-run, the SSH alias and the preserved server folders (other projects sharing the same `public_html`) are documented in [DEPLOY.md](DEPLOY.md).
+
+The server details in `DEPLOY.md` and `scripts/deploy.sh` are placeholders (`USER`, `SERVER_IP`, `SSH_PORT`, `example.com`, `other-project-a`). Put the real values in `~/.ssh/config` and in your local copy of the script; nothing here points at a live account.
 
 There is no CI/CD auto-deploy. A commit and a deploy are separate, deliberate steps.
+
+## What is intentionally not in this repository
+
+- **Internal working notes.** Assistant and editor notes, session state and local permission files are not part of the site and are not published. `.claude/` is ignored.
+- **Client names, testimonials and metrics.** The site carries no client-name marquee, client-count figures or named quotes: none of them had written permission or proof on file. The sections are removed in the page components with a note saying so; restore them only for names and figures that can be backed up.
+- **Server identity.** The hosting account id, server IP, SSH port and the names of the other projects on the same host are replaced with placeholders, in `DEPLOY.md` and in `scripts/deploy.sh`.
+- **Secrets.** No `.env` files, keys or tokens. `.env.example` lists the variable names only.
+
+`docs/DEPLOY.md` and `docs/ROLLBACK.md` describe an earlier plan to run the site on a VPS with Node, PM2 and Nginx. That plan is not what runs today; the current process is the static export plus rsync described above. They are kept for the rollback notes and the security-header reference.
 
 ## Decisions log
 
