@@ -70,11 +70,7 @@ function ParticleField({ intensity = 1 }: { intensity: number }) {
           args={[positions, 3]}
           count={positions.length / 3}
         />
-        <bufferAttribute
-          attach="attributes-color"
-          args={[colors, 3]}
-          count={colors.length / 3}
-        />
+        <bufferAttribute attach="attributes-color" args={[colors, 3]} count={colors.length / 3} />
       </bufferGeometry>
       <pointsMaterial
         size={0.04 * intensity}
