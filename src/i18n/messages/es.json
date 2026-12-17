@@ -365,26 +365,6 @@
       "phoneCta": "Comenzar"
     }
   },
-  "testimonial": {
-    "items": [
-      {
-        "quote": "Trabajar con Ova Agency fue un placer. Su atención al detalle y comunicación proactiva hicieron que el proyecto fluyera sin problemas de principio a fin.",
-        "author": "Abu Hachem"
-      },
-      {
-        "quote": "Trabajo increíble el de Ova Agency. Transformaron nuestra visión en realidad con sus habilidades excepcionales y dedicación.",
-        "author": "Mohamed Shamery"
-      },
-      {
-        "quote": "Muy impresionado con el profesionalismo y la experiencia de Ova Agency. Entregaron más de lo esperado y nos ayudaron a lograr resultados sobresalientes.",
-        "author": "Ibrahim Saleh"
-      },
-      {
-        "quote": "Felicitaciones a Ova Agency por sus soluciones innovadoras y su apoyo constante durante todo el proyecto. Sin duda son nuestra agencia de referencia.",
-        "author": "Mustafa Assayed"
-      }
-    ]
-  },
   "store": {
     "hero": {
       "eyebrow": "Paquetes Productizados",
@@ -559,7 +539,7 @@
     "hero": {
       "eyebrow": "Sobre Ovamarcom",
       "heading": "Construimos software que se lanza.",
-      "subhead": "Un estudio de ingeniería de cinco personas con sede en Londres. Sin equipos hinchados. Sin gestores de cuentas. Trabajas directamente con los ingenieros que construyen tu producto."
+      "subhead": "Un estudio de ingeniería con sede en Londres. Sin equipos hinchados. Sin gestores de cuentas. Trabajas directamente con los ingenieros que construyen tu producto."
     },
     "mission": {
       "eyebrow": "Misión",

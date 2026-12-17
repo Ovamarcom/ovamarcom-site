@@ -3,7 +3,6 @@ import { Hero } from '@/components/sections/Hero'
 import { WhatWeBuild } from '@/components/sections/WhatWeBuild'
 import { Process } from '@/components/sections/Process'
 import { WhyUs } from '@/components/sections/WhyUs'
-import { Testimonial } from '@/components/sections/Testimonial'
 import { FinalCTA } from '@/components/sections/FinalCTA'
 import { BrushDivider } from '@/components/brand/BrushDivider'
 
@@ -23,8 +22,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <Process />
       <WhyUs />
       <BrushDivider className="mx-auto max-w-2xl opacity-40" />
-      <Testimonial />
-      <BrushDivider className="mx-auto max-w-2xl opacity-40" />
+      {/* Testimonial (four named client quotes) removed: the quotes could not be
+          attributed to the agency with the author's permission on file. Restore
+          from git history only for quotes that can be backed up. */}
       <FinalCTA />
     </>
   )

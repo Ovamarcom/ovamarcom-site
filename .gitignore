@@ -32,7 +32,7 @@ next-env.d.ts
 
 # Local tooling and personal settings
 .vercel
-.claude/settings.local.json
+.claude/
 .DS_Store
 
 # Logs
